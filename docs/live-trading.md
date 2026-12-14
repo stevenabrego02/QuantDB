@@ -67,9 +67,9 @@ not contain secrets.
 | --- | --- |
 | max contracts per order / per underlying | 5 / 10 |
 | max open positions | 10 |
-| max cost of one order (debit x 100 + fees) | $2,000 |
-| max total premium at risk in open longs | $10,000 |
-| daily loss limit (blocks new opening orders; `watch` also trips the kill switch) | $500 |
+| max cost of one order (debit x 100 + fees) | $750 |
+| max total premium at risk in open longs | $2,500 (half of a $5K account) |
+| daily loss limit (blocks new opening orders; `watch` also trips the kill switch) | $250 (5% of $5K) |
 | orders per minute | 30 |
 | market orders | off: limit orders only |
 | selling to open uncovered options | off |

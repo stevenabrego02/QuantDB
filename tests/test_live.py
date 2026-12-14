@@ -200,7 +200,7 @@ def test_kill_switch_and_daily_loss(tmp_path):
         t.place(single(C500, 1, 1.0))
     t.kill_switch.release()
     t.place(single(C500, 1, 1.0))
-    t2, _ = make(tmp_path / "b", live=True, fake=FakeSchwab(balances=(100_000, 99_400)))
+    t2, _ = make(tmp_path / "b", live=True, fake=FakeSchwab(balances=(100_000, 99_700)))
     with pytest.raises(RiskViolation, match="daily loss limit"):
         t2.place(single(C500, 1, 1.0))
 

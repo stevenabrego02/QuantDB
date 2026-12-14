@@ -27,14 +27,14 @@ DEFAULT_HOME = Path(os.environ.get("QUANTDB_HOME", Path.home() / ".quantdb"))
 
 @dataclass
 class RiskLimits:
-    """Hard limits checked before every order. All defaults are GUESSES sized for a small account:
+    """Hard limits checked before every order. All defaults are GUESSES sized for a $5K account:
     review them before going live."""
     max_contracts_per_order: int = 5
     max_contracts_per_underlying: int = 10
     max_open_positions: int = 10
-    max_order_cost: float = 2_000.0          # max debit (premium x 100 x qty + fees) for one order
-    max_total_premium_at_risk: float = 10_000.0  # sum of debits paid for open long options
-    daily_loss_limit: float = 500.0          # stop opening trades once today's P&L <= -this
+    max_order_cost: float = 750.0            # max debit (premium x 100 x qty + fees) for one order
+    max_total_premium_at_risk: float = 2_500.0  # sum of debits paid for open long options
+    daily_loss_limit: float = 250.0          # stop opening trades once today's P&L <= -this
     max_orders_per_minute: int = 30          # Schwab allows up to 120/min per app; stay well under
     allow_market_orders: bool = False        # options spreads are wide; force limit orders by default
     allow_naked_short: bool = False          # block selling to open uncovered options

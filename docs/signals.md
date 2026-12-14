@@ -3,6 +3,14 @@
 `quantdb.signals` brings "what is going on in the world" into backtests and live decisions without
 leaking the future. Install with `pip install -e .[signals]` (add `.[nlp]` for FinBERT).
 
+## Scope: SPY and QQQ
+
+The default universe is SPY and QQQ, to keep the database small and fast. For index ETFs the signals
+that matter are macro events (FOMC, CPI, jobs, OPEX), the volatility regime, and market and global
+news. Per-company SEC filings and earnings are off by default (`--filings` turns them on for single
+stocks). The store has about 700 calendar rows plus about 4 rows per day per series, so years of
+history stay at a few MB.
+
 ## The one rule: point-in-time
 
 Every row in the signal store has an `event_time` (when it happened or is scheduled) and an
@@ -42,11 +50,11 @@ The cloud sandbox can't reach CBOE, FRED, SEC, GDELT or Yahoo, so the fetchers w
 against saved file formats only. On your machine:
 
 ```
-set SEC_USER_AGENT=Your Name your-email          (SEC requires contact info)
+set SEC_USER_AGENT=Your Name your-email          (only with --filings; SEC requires contact info)
 set FRED_API_KEY=...                              (free; gives exact CPI/jobs dates)
-python -m quantdb.signals backfill --start 2015-01-01 --tickers SPY,QQQ,AAPL,NVDA
-python -m quantdb.signals collect --tickers SPY,QQQ,AAPL,NVDA     (daily, after the close)
-python -m quantdb.signals show --ticker AAPL
+python -m quantdb.signals backfill --start 2015-01-01        (SPY and QQQ by default)
+python -m quantdb.signals collect                           (daily, after the close)
+python -m quantdb.signals show --ticker SPY
 ```
 
 Schedule `collect` daily (Windows Task Scheduler, 17:00 ET). Headlines from RSS only cover the last
@@ -60,9 +68,8 @@ class MyStrategy(Algorithm):
     def on_data(self, data):
         sig = self.signals                                  # point-in-time view at self.time
         if sig.event_before("event.fomc", expiry): return   # FOMC inside the trade's life
-        if sig.days_until("event.earnings", "AAPL") <= 1: ...
         if sig.feature("vix_term_ratio", 0.9) > 1: ...      # curve in backwardation
-        for h in sig.news(hours=24, entity="AAPL"): h.value, h.payload["headline"]
+        for h in sig.news(hours=24, entity="SPY"): h.value, h.payload["headline"]
 
 run_backtest(MyStrategy, signals=store, signal_features=FeatureBuilder(store).build(dates, entity="SPY"))
 ```

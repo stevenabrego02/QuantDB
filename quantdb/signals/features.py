@@ -183,7 +183,7 @@ class SignalView:
             return                       # don't sell premium through a macro event
         if sig.feature("vix_term_ratio", 0.9) > 1.0:
             size = 0                     # VIX curve in backwardation: stand aside
-        if sig.days_until("event.earnings", entity="AAPL") <= 2: ...
+        if sig.days_until("event.cpi") <= 1: ...
     """
 
     def __init__(self, store: SignalStore, when: datetime, features=None):

@@ -37,6 +37,7 @@ class EngineConfig:
     slippage: float | None = None  # overrides the algorithm's fill model slippage
     broker: str | None = None  # commission preset: schwab, ibkr, tastytrade, zero
     settlement: str | None = None  # close, physical or cash
+    margin: str | None = None  # cash or portfolio
 
 
 class BacktestCancelled(Exception):
@@ -77,6 +78,8 @@ class BacktestEngine:
             if preset is None or cfg.broker.startswith("_") or cfg.broker == "fee":
                 raise ValueError(f"unknown broker {cfg.broker!r}")
             algo.commission_model = preset()
+        if cfg.margin:
+            algo.set_margin_model(cfg.margin)
         if cfg.settlement:
             algo.set_settlement(cfg.settlement, algo.close_days_before_expiry)
         if cfg.fees is not None:
@@ -207,6 +210,10 @@ class BacktestEngine:
 
     def _update_marks(self, sl: Slice) -> None:
         pf = self.algo.portfolio
+        pf.as_of, pf.rate = sl.time, self.algo.risk_free_rate
+        for c, q in sl.quotes.items():
+            if q.iv:
+                pf.ivs[c] = q.iv
         for s, b in sl.bars.items():
             pf.marks[s] = b.close
         for s in pf.positions:
@@ -216,6 +223,8 @@ class BacktestEngine:
                     pf.marks[s] = q.mid
                     if q.greeks:
                         pf.greeks[s] = q.greeks
+                    if q.iv:
+                        pf.ivs[s] = q.iv
 
     def _process_open_orders(self, sl: Slice) -> None:
         for o in list(self.open_orders):
@@ -270,8 +279,14 @@ class BacktestEngine:
         fees = sum(self.algo.commission_model.fee(s, q, px) for (s, q), px in zip(legs, prices))
         before = pf.margin_requirement()
         after = pf.margin_requirement(extra=legs)
-        old_excess = pf.cash - before
-        new_excess = pf.cash - cost - fees - after
+        if pf.margin_mode == "portfolio":
+            # equity-based: what you pay above mark (spread, fees) comes out of equity
+            mark_value = sum(q * pf.marks.get(s, px) * multiplier_of(s) for (s, q), px in zip(legs, prices))
+            old_excess = pf.total_value - before
+            new_excess = pf.total_value - fees - (cost - mark_value) - after
+        else:
+            old_excess = pf.cash - before
+            new_excess = pf.cash - cost - fees - after
         # allowed if it stays within buying power, or at least does not make things worse
         return new_excess >= -1e-6 or new_excess >= old_excess
 

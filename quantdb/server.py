@@ -142,6 +142,7 @@ class BacktestRequest(BaseModel):
     parameters: dict = Field(default_factory=dict)  # read with Algorithm.get_parameter
     broker: str | None = None  # fee preset: schwab (default), ibkr, tastytrade, zero
     settlement: str | None = None  # close (default: never exercise), physical, cash
+    margin: str | None = None  # cash (default) or portfolio
 
 
 def _summary(run: dict) -> dict:
@@ -157,7 +158,7 @@ def _worker(run_id: str, req: BacktestRequest) -> None:
 
     try:
         res = run_backtest(code=req.code, dataset=req.dataset, start=req.start, end=req.end, cash=req.cash,
-                           fees=req.fees, parameters=req.parameters, broker=req.broker, settlement=req.settlement, slippage=req.slippage, data_dir=DATA_DIR, progress=progress,
+                           fees=req.fees, parameters=req.parameters, broker=req.broker, settlement=req.settlement, margin=req.margin, slippage=req.slippage, data_dir=DATA_DIR, progress=progress,
                            should_stop=lambda: run.get("cancel_requested", False))
         run["result"] = res.to_dict()
         run["html"] = res.to_html()

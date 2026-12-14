@@ -58,6 +58,12 @@ class Portfolio:
         self.realized_pnl = 0.0
         self.trades: list[Trade] = []
         self._groups: dict[int, _Group] = {}
+        # margin: "cash" (no leverage, worst case at expiry) or "portfolio" (risk-based, +/- pm_move)
+        self.margin_mode = "cash"
+        self.pm_move = 0.15
+        self.ivs: dict[OptionContract, float] = {}
+        self.rate = 0.04
+        self.as_of: datetime | None = None
 
     # ------------------------------------------------------------------ queries
     def __getitem__(self, symbol: Symbol) -> Position:
@@ -100,6 +106,48 @@ class Portfolio:
     # ------------------------------------------------------------------ margin
     def margin_requirement(self, extra: list[tuple[Symbol, int]] | None = None,
                            spot: dict[str, float] | None = None) -> float:
+        if self.margin_mode == "portfolio":
+            return self._portfolio_margin(extra, spot)
+        return self._cash_requirement(extra, spot)
+
+    def _portfolio_margin(self, extra, spot) -> float:
+        """Approximate portfolio margin (TIMS-style): the largest loss when each underlying moves
+        within +/- ``pm_move`` (default 15%, 11 points), options revalued with Black-Scholes at
+        their last implied vol. GUESS: no vol shocks, no per-contract minimums, no
+        concentration add-ons, so it is looser than a real broker's PM for small accounts."""
+        from .greeks import bs_price
+
+        qty: dict[Symbol, int] = {s: p.quantity for s, p in self.positions.items() if p.quantity}
+        for s, q in extra or []:
+            qty[s] = qty.get(s, 0) + q
+        by_und: dict[str, list[tuple[Symbol, int]]] = {}
+        for s, q in qty.items():
+            if q:
+                by_und.setdefault(s.underlying if isinstance(s, OptionContract) else s, []).append((s, q))
+        today = self.as_of.date() if self.as_of else None
+        total = 0.0
+        for und, legs in by_und.items():
+            px = (spot or {}).get(und) or self.marks.get(und)
+            if not px:
+                continue
+
+            def value(S: float) -> float:
+                v = 0.0
+                for s, q in legs:
+                    if isinstance(s, OptionContract):
+                        t = max((s.expiry - today).days, 0) / 365 if today else 0.0
+                        v += q * s.multiplier * bs_price(S, s.strike, t, self.rate, self.ivs.get(s, 0.25), s.is_call)
+                    else:
+                        v += q * S
+                return v
+
+            base = value(px)
+            worst = max(base - value(px * (1 + self.pm_move * k / 5)) for k in range(-5, 6))
+            total += max(worst, 0.0)
+        return total
+
+    def _cash_requirement(self, extra: list[tuple[Symbol, int]] | None = None,
+                          spot: dict[str, float] | None = None) -> float:
         """Worst-case loss at expiry over an underlying price grid (0% .. 200% of spot).
 
         GUESS: a stand-in for broker margin (cash account, no leverage). Held stock counts as
@@ -137,6 +185,8 @@ class Portfolio:
         return total
 
     def buying_power(self) -> float:
+        if self.margin_mode == "portfolio":
+            return self.total_value - self.margin_requirement()
         return self.cash - self.margin_requirement()
 
     # ------------------------------------------------------------------ updates

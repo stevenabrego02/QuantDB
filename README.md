@@ -15,7 +15,7 @@ what QuantConnect does, for free. No required dependencies (pure Python); option
 | Fills | Mid + configurable fraction of the half-spread (`slippage` 0..1); equity slippage in bps |
 | Costs | Broker presets (default **Charles Schwab / thinkorswim**: $0.65/contract, buy-to-close waiver at $0.05 or less, plus ORF, FINRA TAF and SEC fees); IBKR, tastytrade and zero-fee presets |
 | Expiration | Default: never exercise, options still held are sold/bought back on expiry day (or N days before). Optional OCC-style exercise/assignment into shares, or cash settlement |
-| Margin | Risk-based buying power check (worst loss at expiry over a price grid): cash-secured puts, covered calls, defined-risk spreads, naked shorts |
+| Margin | `cash` (default, no leverage: worst loss at expiry over a price grid) or `portfolio` (approximate portfolio margin: largest loss on a ±15% move, Black-Scholes revaluation) |
 | Strategies | `OptionStrategies`: covered call, protective put, straddle, strangle, vertical spreads, iron condor, iron butterfly, butterflies, calendar, custom |
 | Reports | Sharpe, Sortino, CAGR, max drawdown, Calmar, win rate, profit factor, alpha/beta vs benchmark, trade log, JSON export, self-contained HTML report |
 | Data | Yahoo prices, DoltHub free historical chains, your own CSVs, or modeled (synthetic) chains |

@@ -85,6 +85,14 @@ class Algorithm:
         self.settlement = mode
         self.close_days_before_expiry = close_days_before_expiry
 
+    def set_margin_model(self, mode: str, move: float = 0.15) -> None:
+        """"cash" (default): no leverage, short options secured by their worst case at expiry.
+        "portfolio": approximate portfolio margin, largest loss over a +/- ``move`` price shock."""
+        if mode not in ("cash", "portfolio"):
+            raise ValueError("margin model must be 'cash' or 'portfolio'")
+        self.portfolio.margin_mode = mode
+        self.portfolio.pm_move = move
+
     def set_risk_free_rate(self, rate: float) -> None:
         self.risk_free_rate = rate
 

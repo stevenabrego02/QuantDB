@@ -57,13 +57,13 @@ def run_backtest(algorithm: type[Algorithm] | str | Path | None = None, start: d
                  data_dir: str | None = None, progress: Callable[[float], None] | None = None,
                  data: DataSource | None = None, chains: ChainSource | None = None,
                  should_stop: Callable[[], bool] | None = None, broker: str | None = None,
-                 settlement: str | None = None, *,
+                 settlement: str | None = None, margin: str | None = None, *,
                  code: str | None = None, path: str | Path | None = None) -> BacktestResult:
     """Run one backtest in-process.
 
     ``algorithm`` is an Algorithm subclass, a path to a .py file, or (via ``code=``) source text.
     ``broker`` picks a fee preset (schwab, ibkr, tastytrade, zero); ``settlement`` is
-    close | physical | cash (see Algorithm.settlement).
+    close | physical | cash (see Algorithm.settlement); ``margin`` is cash | portfolio.
     ``start``/``end``/``cash`` override what ``initialize`` sets. ``parameters`` are readable
     with ``Algorithm.get_parameter``. Pass ``data``/``chains`` to use custom sources instead of
     a named ``dataset``.
@@ -76,7 +76,7 @@ def run_backtest(algorithm: type[Algorithm] | str | Path | None = None, start: d
         cls = load_algorithm_class(code)
     algo = cls()
     algo.parameters = dict(parameters or {})
-    overrides = {"broker": broker, "settlement": settlement}
+    overrides = {"broker": broker, "settlement": settlement, "margin": margin}
     if data is None or chains is None:
         d, c = make_sources(dataset, data_dir, algo.risk_free_rate)
         data, chains = data or d, chains or c

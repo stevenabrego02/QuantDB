@@ -55,7 +55,8 @@ def run_backtest(algorithm: type[Algorithm] | str | Path | None = None, start: d
                  end: date | None = None, cash: float | None = None, dataset: str = "synthetic",
                  parameters: dict | None = None, fees: float | None = None, slippage: float | None = None,
                  data_dir: str | None = None, progress: Callable[[float], None] | None = None,
-                 data: DataSource | None = None, chains: ChainSource | None = None, *,
+                 data: DataSource | None = None, chains: ChainSource | None = None,
+                 should_stop: Callable[[], bool] | None = None, *,
                  code: str | None = None, path: str | Path | None = None) -> BacktestResult:
     """Run one backtest in-process.
 
@@ -75,5 +76,5 @@ def run_backtest(algorithm: type[Algorithm] | str | Path | None = None, start: d
     if data is None or chains is None:
         d, c = make_sources(dataset, data_dir, algo.risk_free_rate)
         data, chains = data or d, chains or c
-    engine = BacktestEngine(algo, data, chains, progress=progress, config=EngineConfig(start, end, cash, fees, slippage))
+    engine = BacktestEngine(algo, data, chains, progress=progress, should_stop=should_stop, config=EngineConfig(start, end, cash, fees, slippage))
     return engine.run()

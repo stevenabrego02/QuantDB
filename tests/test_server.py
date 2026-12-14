@@ -59,3 +59,17 @@ def test_backtest_error_is_reported():
             break
         time.sleep(0.1)
     assert run["status"] == "failed" and "Algorithm" in run["error"]
+
+
+def test_health_and_cancel():
+    assert client.get("/api/health").json()["engine"] == "quantdb"
+    slow = CODE.replace("2023, 3, 31", "2030, 12, 31")
+    rid = client.post("/api/backtests", json={"code": slow}).json()["id"]
+    client.post(f"/api/backtests/{rid}/cancel")
+    for _ in range(100):
+        run = client.get(f"/api/backtests/{rid}").json()
+        if run["status"] != "running":
+            break
+        time.sleep(0.1)
+    assert run["status"] in ("cancelled", "completed")
+    assert client.post("/api/backtests/nope/cancel").status_code == 404

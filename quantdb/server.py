@@ -21,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from .engine import BacktestCancelled
 from .runner import DATASETS, make_sources, run_backtest
 
 HOME = Path(os.environ.get("QUANTDB_HOME", Path.home() / ".quantdb"))
@@ -42,7 +43,8 @@ _lock = threading.Lock()
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    from . import __version__
+    return {"ok": True, "version": __version__, "engine": "quantdb"}
 
 
 @app.get("/api/datasets")
@@ -146,11 +148,14 @@ def _worker(run_id: str, req: BacktestRequest) -> None:
 
     try:
         res = run_backtest(code=req.code, dataset=req.dataset, start=req.start, end=req.end, cash=req.cash,
-                           fees=req.fees, parameters=req.parameters, slippage=req.slippage, data_dir=DATA_DIR, progress=progress)
+                           fees=req.fees, parameters=req.parameters, slippage=req.slippage, data_dir=DATA_DIR, progress=progress,
+                           should_stop=lambda: run.get("cancel_requested", False))
         run["result"] = res.to_dict()
         run["html"] = res.to_html()
         run["status"] = "completed"
         run["progress"] = 1.0
+    except BacktestCancelled:
+        run["status"] = "cancelled"
     except Exception as e:
         run["status"] = "failed"
         run["error"] = f"{type(e).__name__}: {e}"
@@ -217,12 +222,21 @@ def backtest_report(run_id: str):
     return run["html"]
 
 
+@app.post("/api/backtests/{run_id}/cancel")
+def cancel_backtest(run_id: str):
+    run = _get(run_id)
+    if run.get("status") == "running":
+        run["cancel_requested"] = True
+    return _summary(run)
+
+
 @app.delete("/api/backtests/{run_id}")
 def delete_backtest(run_id: str):
     _get(run_id)
     _runs.pop(run_id, None)
     (RUNS_DIR / f"{run_id}.json").unlink(missing_ok=True)
-    return {"ok": True}
+    from . import __version__
+    return {"ok": True, "version": __version__, "engine": "quantdb"}
 
 
 @app.get("/api/backtests/{run_id}/stream")

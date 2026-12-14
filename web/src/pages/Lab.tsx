@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { useAsync } from '../components/hooks';
 import { Badge, Empty, ErrorBox } from '../components/ui';
 import { RunItem } from '../components/RunItem';
+import SymbolToggle from '../components/SymbolToggle';
 import { useSettings } from '../lib/settings';
 import { deleteStrategy, newStrategyFrom, saveStrategy, type Strategy, useStrategies } from '../lib/strategies';
 import { templates } from '../lib/templates';
@@ -64,6 +65,7 @@ export default function Lab() {
         settlement: saved.settlement,
         margin: saved.margin,
         benchmark: saved.symbols[0],
+        parameters: { symbol: saved.symbols[0] ?? 'SPY' },
       });
       nav(`/backtests/${btId}`);
     } catch (e) {
@@ -125,8 +127,8 @@ export default function Lab() {
       <aside className="lab-run">
         <h2>Backtest</h2>
         <label>
-          Symbols
-          <input value={draft.symbols.join(', ')} onChange={(e) => set('symbols', e.target.value.toUpperCase().split(/[,\s]+/).filter(Boolean))} />
+          Underlying
+          <SymbolToggle value={draft.symbols[0] ?? 'SPY'} onChange={(s) => set('symbols', [s])} />
         </label>
         <div className="row2">
           <label>
@@ -195,7 +197,7 @@ export default function Lab() {
             <input type="number" min={0} max={1} step={0.1} value={draft.slippage} onChange={(e) => set('slippage', Number(e.target.value))} />
           </label>
         </div>
-        <p className="note">Dates, cash and symbols here override the ones in initialize().</p>
+        <p className="note">Dates and cash here override the ones in initialize(). The underlying is passed as the "symbol" parameter (read it with get_parameter).</p>
         <button className="primary block" onClick={run} disabled={running}>
           {running ? 'Starting…' : '▶ Run backtest'}
         </button>

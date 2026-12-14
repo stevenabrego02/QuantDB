@@ -21,7 +21,7 @@ import { computeStats, withDrawdown } from '../lib/stats';
 
 const delay = (ms = 120) => new Promise((r) => setTimeout(r, ms));
 
-const UNIVERSE: { symbol: string; name: string; price: number; vol: number; drift: number }[] = [
+const ALL: { symbol: string; name: string; price: number; vol: number; drift: number }[] = [
   { symbol: 'SPY', name: 'SPDR S&P 500 ETF', price: 270, vol: 0.18, drift: 0.1 },
   { symbol: 'QQQ', name: 'Invesco QQQ Trust', price: 160, vol: 0.23, drift: 0.14 },
   { symbol: 'IWM', name: 'iShares Russell 2000 ETF', price: 155, vol: 0.24, drift: 0.05 },
@@ -37,6 +37,8 @@ const UNIVERSE: { symbol: string; name: string; price: number; vol: number; drif
   { symbol: 'GLD', name: 'SPDR Gold Shares', price: 125, vol: 0.14, drift: 0.07 },
   { symbol: 'TLT', name: 'iShares 20+ Year Treasury', price: 125, vol: 0.16, drift: -0.02 },
 ];
+
+const UNIVERSE = ALL.filter((u) => u.symbol === 'SPY' || u.symbol === 'QQQ');
 
 const DATASETS: Dataset[] = [
   {
@@ -60,7 +62,7 @@ const DATASETS: Dataset[] = [
     source: 'https://www.dolthub.com/repositories/post-no-preference/options',
     start: '2019-02-09',
     end: null,
-    symbols: 2000,
+    symbols: 2,
     status: 'not_configured',
     notes: 'Coverage and symbol count are guesses until the data-sources thread confirms them.',
   },
@@ -72,7 +74,7 @@ const DATASETS: Dataset[] = [
     source: 'https://finance.yahoo.com',
     start: '1993-01-29',
     end: null,
-    symbols: 10000,
+    symbols: 2,
     status: 'ready',
   },
   {
@@ -386,6 +388,10 @@ function tick(b: Backtest): Backtest {
   return next;
 }
 
+function guard(symbol: string) {
+  if (!UNIVERSE.some((u) => u.symbol === symbol)) throw new Error(`400: only SPY and QQQ are supported, not ${symbol}`);
+}
+
 export const mockApi: Api = {
   mode: 'stub',
   async info() {
@@ -417,14 +423,17 @@ export const mockApi: Api = {
   },
   async bars(symbol, start, end) {
     await delay();
+    guard(symbol);
     return allBars(symbol).filter((b) => b.t >= start && b.t <= end);
   },
-  async expiries(_symbol, date) {
+  async expiries(symbol, date) {
     await delay(60);
+    guard(symbol);
     return expiriesFor(date);
   },
   async chain(symbol, date, expiry) {
     await delay();
+    guard(symbol);
     return buildChain(symbol, date, expiry);
   },
   async createBacktest(req) {

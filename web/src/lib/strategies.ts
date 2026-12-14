@@ -21,7 +21,7 @@ export interface Strategy {
   margin: 'cash' | 'portfolio';
 }
 
-const KEY = 'quantdb.strategies.v2';
+const KEY = 'quantdb.strategies.v3';
 const listeners = new Set<() => void>();
 
 function seed(): Strategy[] {

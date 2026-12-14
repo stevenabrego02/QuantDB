@@ -7,6 +7,7 @@ import { useAsync } from '../components/hooks';
 import { Badge, DataTable, Empty, ErrorBox, Panel, Stat, type Column } from '../components/ui';
 import { compact, download, num, pct, toCsv, usd } from '../lib/format';
 import { useSettings } from '../lib/settings';
+import SymbolToggle from '../components/SymbolToggle';
 
 const statusTone: Record<Dataset['status'], string> = { ready: 'good', not_configured: 'muted', syncing: 'info', error: 'bad' };
 const statusLabel: Record<Dataset['status'], string> = { ready: '✓ ready', not_configured: 'not set up', syncing: '◌ syncing', error: '✕ error' };
@@ -15,8 +16,6 @@ export default function DataBrowser() {
   const settings = useSettings();
   const datasets = useAsync(() => api().datasets(), [settings.apiUrl]);
   const [ds, setDs] = useState('synthetic');
-  const [q, setQ] = useState('');
-  const symbols = useAsync(() => api().symbols(q), [q, settings.apiUrl]);
   const [sym, setSym] = useState('SPY');
   const [start, setStart] = useState('2023-01-01');
   const [end, setEnd] = useState('2024-12-31');
@@ -80,25 +79,12 @@ export default function DataBrowser() {
         ))}
       </div>
 
-      <div className="data-split">
-        <Panel title="Symbols">
-          <input className="search block" placeholder="Search symbols…" value={q} onChange={(e) => setQ(e.target.value)} />
-          <ul className="sym-list">
-            {symbols.data?.map((s) => (
-              <li key={s.symbol} className={s.symbol === sym ? 'active' : ''} onClick={() => setSym(s.symbol)}>
-                <strong>{s.symbol}</strong> <span className="dim">{s.name}</span>
-                {s.has_options && <Badge tone="info">options</Badge>}
-              </li>
-            ))}
-            {symbols.data?.length === 0 && <li className="dim">No matches</li>}
-          </ul>
-        </Panel>
-
-        <div className="data-main">
+      <div className="data-main">
           <Panel
             title={`${sym} daily bars`}
             actions={
               <div className="toolbar">
+                <SymbolToggle value={sym} onChange={setSym} />
                 <input type="date" value={start} onChange={(e) => setStart(e.target.value)} aria-label="Start" />
                 <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} aria-label="End" />
                 <Link className="button" to={`/chain?symbol=${sym}&date=${end}`}>
@@ -130,7 +116,6 @@ export default function DataBrowser() {
               <DataTable rows={[...bars.data].reverse()} columns={cols} rowKey={(b) => b.t} pageSize={25} />
             </Panel>
           )}
-        </div>
       </div>
     </div>
   );

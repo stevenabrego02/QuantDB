@@ -8,6 +8,7 @@ import { Badge, Empty, ErrorBox, Panel, Stat, Tabs } from '../components/ui';
 import { blackScholes } from '../lib/blackscholes';
 import { compact, num, pct, usd } from '../lib/format';
 import { useSettings } from '../lib/settings';
+import SymbolToggle from '../components/SymbolToggle';
 
 interface Leg {
   q: OptionQuote;
@@ -24,14 +25,12 @@ export default function OptionChain() {
   const symbol = params.get('symbol') ?? 'SPY';
   const date = params.get('date') ?? '2024-06-14';
   const [expiry, setExpiry] = useState<string | null>(params.get('expiry'));
-  const [symInput, setSymInput] = useState(symbol);
   const [range, setRange] = useState(10);
   const [side, setSide] = useState<Side>('both');
   const [showGreeks, setShowGreeks] = useState(true);
   const [legs, setLegs] = useState<Leg[]>([]);
   const [chartTab, setChartTab] = useState<ChartTab>('smile');
 
-  const symbols = useAsync(() => api().symbols(''), [settings.apiUrl]);
   const expiries = useAsync(() => api().expiries(symbol, date), [symbol, date, settings.apiUrl]);
   useEffect(() => {
     if (expiries.data?.length && (!expiry || !expiries.data.includes(expiry))) {
@@ -65,25 +64,16 @@ export default function OptionChain() {
       <div className="page-head">
         <h1>Option chain</h1>
         <div className="spacer" />
-        <form
-          className="toolbar"
-          onSubmit={(e) => {
-            e.preventDefault();
-            update({ symbol: symInput.toUpperCase() });
-            setLegs([]);
-          }}
-        >
-          <input list="symbols" className="sym-input" value={symInput} onChange={(e) => setSymInput(e.target.value.toUpperCase())} aria-label="Symbol" />
-          <datalist id="symbols">
-            {symbols.data?.map((s) => (
-              <option key={s.symbol} value={s.symbol}>
-                {s.name}
-              </option>
-            ))}
-          </datalist>
+        <div className="toolbar">
+          <SymbolToggle
+            value={symbol}
+            onChange={(s) => {
+              update({ symbol: s });
+              setLegs([]);
+            }}
+          />
           <input type="date" value={date} onChange={(e) => update({ date: e.target.value })} aria-label="As-of date" />
-          <button type="submit">Load</button>
-        </form>
+        </div>
       </div>
 
       {expiries.error && <ErrorBox>{expiries.error}</ErrorBox>}

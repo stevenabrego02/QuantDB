@@ -160,6 +160,12 @@ label.check { flex-direction: row; align-items: center; gap: 6px; }
 .chain .spot-row td { background: rgba(51, 140, 237, 0.22); color: #cfe4fb; font-size: 11px; padding: 2px 8px; text-align: center; }
 .held-dot { position: absolute; right: 4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--warning); }
 .spot { font-weight: 600; margin-left: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.seg button { border: none; border-radius: 0; background: var(--surface-2); padding: 6px 14px; font-weight: 600; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button.active { background: var(--accent); color: #fff; }
+.lab-run .seg { width: 100%; }
+.lab-run .seg button { flex: 1; justify-content: center; }
 .sym-input { width: 90px; text-transform: uppercase; font-weight: 600; }
 input.qty { width: 64px; text-align: right; }
 

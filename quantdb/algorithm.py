@@ -41,6 +41,8 @@ class Algorithm:
         self.portfolio = Portfolio(self.starting_cash)
         self.time: datetime | None = None
         self.parameters: dict = {}
+        self.signal_store = None  # quantdb.signals.SignalStore, see add_signals
+        self.signal_features = None
         self._engine: BacktestEngine | None = None
 
     # ------------------------------------------------------------------ lifecycle hooks
@@ -100,6 +102,23 @@ class Algorithm:
         underlying = self.add_equity(underlying)
         self.option_filters[underlying] = chain_filter or (lambda c: c)
         return underlying
+
+    def add_signals(self, store, features=None) -> None:
+        """Attach news/event/regime signals (``quantdb.signals``). Read them in ``on_data`` through
+        ``self.signals``, which only shows what was known at the current time. ``features`` is an
+        optional ``FeatureBuilder.build`` DataFrame for ``self.signals.feature(name)``."""
+        self.signal_store = store
+        self.signal_features = features
+
+    @property
+    def signals(self):
+        from .signals.features import SignalView
+        from .signals.store import SignalStore
+
+        if self.time is None:
+            raise RuntimeError("signals are only available while the backtest runs")
+        return SignalView(self.signal_store if self.signal_store is not None else SignalStore(), self.time,
+                          self.signal_features)
 
     # ------------------------------------------------------------------ trading
     def _submit(self, order: Order) -> Order:

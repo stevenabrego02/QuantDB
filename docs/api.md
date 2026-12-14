@@ -14,7 +14,7 @@ The UI reads responses through `web/src/api/normalize.ts`, so small naming diffe
 
 | Route | Returns |
 |---|---|
-| `GET /api/health` | `{ok: true, version?, engine?}` |
+| `GET /api/health` | `{ok: true, version, engine}` |
 | `GET /api/datasets` | `Dataset[]` |
 | `GET /api/symbols?q=` | `SymbolInfo[]` (engine sends `string[]`) |
 | `GET /api/bars?symbol=&start=&end=&dataset=` | `Bar[]` |
@@ -47,7 +47,7 @@ modeled chains), `dolthub` (real end-of-day chains from DoltHub `post-no-prefere
 | `GET /api/backtests/{id}` | `Backtest` (poll while `status` is `running`) |
 | `GET /api/backtests/{id}/stream` | SSE of `{status, progress, error}` until done |
 | `GET /api/backtests/{id}/report` | Standalone HTML report |
-| `POST /api/backtests/{id}/cancel` | Stop a running backtest. *Planned: the UI's Stop button calls it; the engine doesn't have it yet.* |
+| `POST /api/backtests/{id}/cancel` | Stop a running backtest; returns its summary. Ends as `cancelled` within one simulated day. No-op if finished, 404 if unknown. |
 | `DELETE /api/backtests/{id}` | Delete |
 
 ```ts
@@ -76,6 +76,11 @@ Stats { start_equity, final_equity, total_return, cagr, volatility, sharpe, sort
 
 ## CSV dataset format
 
-Guess, to be confirmed by the engine: `QUANTDB_DATA_DIR/<SYMBOL>.csv` with columns
-`date,open,high,low,close,volume`, and `<SYMBOL>_options.csv` with
-`date,expiry,strike,type,bid,ask,last,volume,open_interest,iv,delta,gamma,theta,vega`.
+Set `QUANTDB_DATA_DIR` to a folder holding:
+
+- `<SYMBOL>.csv`: `date, open, high, low, close, volume` (optional `adj close`)
+- `<SYMBOL>_options.csv`, one file for all dates: `date, expiration, strike, right` (`C`/`P` or
+  `call`/`put`), `bid, ask`, optional `last, volume, open_interest, iv, delta, gamma, theta, vega, rho`
+
+Headers are case-insensitive. Dates may be `YYYY-MM-DD`, `MM/DD/YYYY` or `YYYYMMDD`.
+Missing IV and Greeks are computed from the mid price.

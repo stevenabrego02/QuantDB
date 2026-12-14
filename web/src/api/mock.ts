@@ -78,7 +78,7 @@ const DATASETS: Dataset[] = [
   {
     id: 'csv',
     name: 'Your CSV files',
-    description: 'Bring your own chains or bars as CSV in the data/ folder. Columns are listed in docs/api.md.',
+    description: 'Bring your own bars and chains as CSV files in QUANTDB_DATA_DIR. Columns are listed in docs/api.md.',
     kind: 'mixed',
     source: 'local',
     start: null,

@@ -15,6 +15,9 @@ Install with `pip install -e .[optimize]` (add `.[rl]` for stable-baselines3/PyT
 | `metrics` | Sharpe, Sortino, CAGR, max drawdown, Calmar, CVaR, log growth, PSR/DSR. Any of `sharpe, sortino, cagr, calmar, log_growth, total_return, mean_return` can be the objective. |
 | `rl` | `StrategyAllocationEnv` (Gymnasium), `make_features`, `time_splits`, `build_sleeves`, `train_cem` (numpy, no GPU), `train_sb3` (PPO/SAC/A2C), `baselines`, `evaluate`. |
 
+Examples: `examples/optimize/demo_synthetic.py` (all features, about 30 s) and
+`examples/optimize/iron_condor_walkforward.py` (real engine, about 3 min).
+
 ## Workflow
 
 1. Write the strategy with `self.get_parameter("name", default)` for anything tunable.

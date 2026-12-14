@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.quantdb_cache/
+*.html
+!docs/**/*.html
+node_modules/
+.env
+*.token.json
+schwab_token.json
+.quantdb/

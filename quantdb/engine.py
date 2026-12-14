@@ -36,13 +36,19 @@ class EngineConfig:
     slippage: float | None = None  # overrides the algorithm's fill model slippage
 
 
+class BacktestCancelled(Exception):
+    """Raised by ``run`` when ``should_stop`` returns true."""
+
+
 class BacktestEngine:
     def __init__(self, algorithm: Algorithm, data: DataSource | None = None, chains: ChainSource | None = None,
-                 progress: Callable[[float], None] | None = None, config: EngineConfig | None = None):
+                 progress: Callable[[float], None] | None = None, config: EngineConfig | None = None,
+                 should_stop: Callable[[], bool] | None = None):
         self.algo = algorithm
         self.data = data or GBMSource()
         self.chains = chains if chains is not None else SyntheticChainSource()
         self.progress = progress
+        self.should_stop = should_stop
         self.config = config or EngineConfig()
         self.open_orders: list[Order] = []
         self.orders: list[Order] = []
@@ -89,6 +95,9 @@ class BacktestEngine:
         bench = algo.benchmark
         bench_start = None
         for i, d in enumerate(days):
+            if self.should_stop and self.should_stop():
+                algo._engine = None
+                raise BacktestCancelled(f"cancelled at {d}")
             sl = self._build_slice(d, bars)
             self._slice = sl
             algo.time = sl.time

@@ -2,6 +2,7 @@
 // GUESS: a later version may store them on the server or in the repo.
 import { useSyncExternalStore } from 'react';
 import { templates } from './templates';
+import type { Settlement } from '../api/types';
 
 export interface Strategy {
   id: string;
@@ -13,8 +14,10 @@ export interface Strategy {
   end: string;
   cash: number;
   dataset: string;
-  fees: number;
+  fees: number | null; // null = broker's schedule
   slippage: number;
+  broker: string;
+  settlement: Settlement;
 }
 
 const KEY = 'quantdb.strategies.v2';
@@ -45,14 +48,16 @@ export function newStrategyFrom(name: string, code: string, now = new Date().toI
     end: d(end, '2023-12-31'),
     cash: cash ? Number(cash[1].replace(/_/g, '')) : 100_000,
     dataset: 'synthetic',
-    fees: 0.65,
+    fees: null,
     slippage: 0.5,
+    broker: 'schwab',
+    settlement: 'close',
   };
 }
 
 let cache: Strategy[] = (() => {
   const raw = localStorage.getItem(KEY);
-  if (raw) return JSON.parse(raw) as Strategy[];
+  if (raw) return (JSON.parse(raw) as Strategy[]).map((s) => ({ ...s, broker: s.broker ?? 'schwab', settlement: s.settlement ?? ('close' as Settlement) }));
   const s = seed();
   localStorage.setItem(KEY, JSON.stringify(s));
   return s;

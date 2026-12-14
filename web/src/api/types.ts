@@ -2,6 +2,14 @@
 
 export type OptionType = 'call' | 'put';
 
+/** close: buy back / sell options on expiry day, never exercise. physical: deliver shares. cash: cash-settle intrinsic. */
+export type Settlement = 'close' | 'physical' | 'cash';
+
+export interface Broker {
+  id: string;
+  description: string;
+}
+
 export interface Dataset {
   id: string; // "synthetic" | "dolthub" | "csv" | ...
   name: string;
@@ -64,7 +72,9 @@ export interface BacktestRequest {
   cash: number;
   symbols: string[];
   dataset: string;
-  fees: number; // per contract, USD
+  fees: number | null; // per contract, USD; null = the broker's fee schedule
+  broker?: string; // fee preset: schwab (default) | ibkr | tastytrade | zero
+  settlement?: Settlement;
   slippage: number; // fraction of the bid-ask spread paid, 0..1
   benchmark?: string;
   parameters?: Record<string, number | string>;

@@ -16,6 +16,7 @@ The UI reads responses through `web/src/api/normalize.ts`, so small naming diffe
 |---|---|
 | `GET /api/health` | `{ok: true, version, engine}` |
 | `GET /api/datasets` | `Dataset[]` |
+| `GET /api/brokers` | `{id, description}[]`: fee presets `schwab`, `ibkr`, `tastytrade`, `zero` |
 | `GET /api/symbols?q=` | `SymbolInfo[]` (engine sends `string[]`) |
 | `GET /api/bars?symbol=&start=&end=&dataset=` | `Bar[]` |
 | `GET /api/expiries?symbol=&date=&dataset=` | `string[]` of expiry dates listed on `date` |
@@ -53,7 +54,10 @@ modeled chains), `dolthub` (real end-of-day chains from DoltHub `post-no-prefere
 ```ts
 BacktestRequest { name, code /* Python defining one Algorithm subclass */, start, end, cash,
                   symbols: string[], dataset, fees /* $ per contract */,
-                  slippage /* 0 = mid, 1 = far side of spread */, benchmark?, parameters?: {} }
+                  slippage /* 0 = mid, 1 = far side of spread */, benchmark?, parameters?: {},
+                  broker? /* fee preset, default 'schwab'; `fees` overrides the per-contract rate */,
+                  settlement? /* 'close' (default): options are closed on expiry day, never exercised
+                                 (those orders are tagged "close before expiry"); 'physical'; 'cash' */ }
 BacktestSummary { id, name, status: 'queued'|'running'|'completed'|'failed'|'cancelled',
                   progress /* 0..1 */, created_at, finished_at?, start, end, dataset,
                   stats: Stats | null, error? }

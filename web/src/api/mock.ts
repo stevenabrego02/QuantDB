@@ -250,7 +250,7 @@ function simulate(req: BacktestRequest): Omit<Backtest, keyof BacktestSummary | 
   const points: { t: string; equity: number; benchmark: number }[] = [];
   const b0 = bars[0].close;
   logs.push({ t: bars[0].t, level: 'info', msg: `Initialized ${sym} with cash ${req.cash.toLocaleString()}` });
-  logs.push({ t: bars[0].t, level: 'debug', msg: `Dataset: ${req.dataset}; fees $${req.fees}/contract; slippage ${req.slippage}` });
+  logs.push({ t: bars[0].t, level: 'debug', msg: `Dataset: ${req.dataset}; broker ${req.broker ?? 'schwab'}; settlement ${req.settlement ?? 'close'}; slippage ${req.slippage}` });
 
   for (let i = 0; i < bars.length; i++) {
     const S = bars[i].close;
@@ -267,7 +267,7 @@ function simulate(req: BacktestRequest): Omit<Backtest, keyof BacktestSummary | 
         credit: isShortPremium ? credit : -credit,
         tag: isShortPremium ? 'iron condor' : 'long straddle',
       };
-      const fee = req.fees * 4 * contracts;
+      const fee = (req.fees ?? 0.65) * 4 * contracts;
       cash += open.credit - fee;
       const exp = bars[open.exitIdx].t;
       orders.push({
@@ -305,7 +305,7 @@ function simulate(req: BacktestRequest): Omit<Backtest, keyof BacktestSummary | 
       });
       const takeProfit = isShortPremium && liability < Math.abs(open.credit) * 0.5 && elapsed > 0.3;
       if (i === open.exitIdx || takeProfit) {
-        const fee = req.fees * 4 * contracts;
+        const fee = (req.fees ?? 0.65) * 4 * contracts;
         const slip = req.slippage * 0.02 * Math.abs(open.credit);
         cash += -liability - fee - slip;
         const pnl = open.credit - liability - fee * 2 - slip;
@@ -395,6 +395,15 @@ export const mockApi: Api = {
   async datasets() {
     await delay();
     return DATASETS;
+  },
+  async brokers() {
+    await delay(30);
+    return [
+      { id: 'schwab', description: 'Charles Schwab / thinkorswim: $0.65 per option contract plus regulatory fees.' },
+      { id: 'ibkr', description: 'Interactive Brokers tiered pricing (stub guess).' },
+      { id: 'tastytrade', description: 'tastytrade: $1 to open, free to close, capped per leg (stub guess).' },
+      { id: 'zero', description: 'No commissions.' },
+    ];
   },
   async symbols(q = '') {
     await delay(60);

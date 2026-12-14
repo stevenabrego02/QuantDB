@@ -39,7 +39,8 @@ export default function BacktestResult() {
           </div>
           <h1>{b.name}</h1>
           <div className="sub">
-            <StatusBadge status={b.status} /> {b.request.symbols.length > 0 && `${b.request.symbols.join(', ')} · `}{b.start} → {b.end} · {b.dataset} data · started{' '}
+            <StatusBadge status={b.status} /> {b.request.symbols.length > 0 && `${b.request.symbols.join(', ')} · `}{b.start} → {b.end} · {b.dataset} data{b.request.broker ? ` · ${b.request.broker} fees` : ''}
+            {b.request.settlement ? ` · ${b.request.settlement === 'close' ? 'closed before expiry' : b.request.settlement + ' settlement'}` : ''} · started{' '}
             {dateTime(b.created_at)}
           </div>
         </div>

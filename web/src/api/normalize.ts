@@ -49,6 +49,8 @@ export function backtest(b: any): Backtest {
     dataset: b.dataset,
     fees: b.fees ?? 0,
     slippage: b.slippage ?? 0,
+    broker: b.broker,
+    settlement: b.settlement,
   };
   const trades: Trade[] = (b.trades ?? []).map((t: any) => ({
     ...t,

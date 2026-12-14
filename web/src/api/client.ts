@@ -1,5 +1,6 @@
 import type {
   ApiInfo,
+  Broker,
   Backtest,
   BacktestRequest,
   BacktestSummary,
@@ -16,6 +17,7 @@ export interface Api {
   mode: 'stub' | 'http';
   info(): Promise<ApiInfo>;
   datasets(): Promise<Dataset[]>;
+  brokers(): Promise<Broker[]>;
   symbols(q?: string): Promise<SymbolInfo[]>;
   bars(symbol: string, start: string, end: string, dataset?: string): Promise<Bar[]>;
   expiries(symbol: string, date: string, dataset?: string): Promise<string[]>;
@@ -56,6 +58,7 @@ function httpApi(base: string): Api {
       return { version: h.version ?? '', engine: h.engine ?? 'quantdb' };
     },
     datasets: async () => (await call<unknown[]>('/api/datasets')).map(N.dataset),
+    brokers: () => call('/api/brokers'),
     symbols: async (q = '') => (await call<unknown[]>(`/api/symbols?${qs({ q })}`)).map(N.symbol),
     bars: (symbol, start, end, dataset) => call(`/api/bars?${qs({ symbol, start, end, ...ds(dataset) })}`),
     expiries: (symbol, date, dataset) => call(`/api/expiries?${qs({ symbol, date, ...ds(dataset) })}`),

@@ -21,6 +21,7 @@ export default function Lab() {
   const [err, setErr] = useState<string | null>(null);
   const settings = useSettings();
   const datasets = useAsync(() => api().datasets(), [settings.apiUrl]);
+  const brokers = useAsync(() => api().brokers(), [settings.apiUrl]);
   const history = useAsync(() => api().listBacktests(), [settings.apiUrl, current?.id]);
 
   useEffect(() => {
@@ -59,6 +60,8 @@ export default function Lab() {
         dataset: saved.dataset,
         fees: saved.fees,
         slippage: saved.slippage,
+        broker: saved.broker,
+        settlement: saved.settlement,
         benchmark: saved.symbols[0],
       });
       nav(`/backtests/${btId}`);
@@ -149,10 +152,35 @@ export default function Lab() {
             ))}
           </select>
         </label>
+        <label title={brokers.data?.find((b) => b.id === draft.broker)?.description}>
+          Broker fees
+          <select value={draft.broker} onChange={(e) => set('broker', e.target.value)}>
+            {(brokers.data ?? [{ id: 'schwab', description: '' }]).map((b) => (
+              <option key={b.id} value={b.id}>
+                {BROKER_NAMES[b.id] ?? b.id}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          At expiry
+          <select value={draft.settlement} onChange={(e) => set('settlement', e.target.value as Strategy['settlement'])}>
+            <option value="close">Close on expiry day</option>
+            <option value="physical">Exercise and assign</option>
+            <option value="cash">Cash-settle</option>
+          </select>
+        </label>
         <div className="row2">
-          <label title="Commission per option contract, in dollars">
-            Fee / contract
-            <input type="number" min={0} step={0.05} value={draft.fees} onChange={(e) => set('fees', Number(e.target.value))} />
+          <label title="Leave empty to use the broker's fee schedule">
+            Fee override
+            <input
+              type="number"
+              min={0}
+              step={0.05}
+              placeholder="Broker's"
+              value={draft.fees ?? ''}
+              onChange={(e) => set('fees', e.target.value === '' ? null : Number(e.target.value))}
+            />
           </label>
           <label title="0 fills at the mid price, 1 fills at the far side of the bid-ask spread">
             Slippage
@@ -181,6 +209,13 @@ export default function Lab() {
     </div>
   );
 }
+
+const BROKER_NAMES: Record<string, string> = {
+  schwab: 'Charles Schwab',
+  ibkr: 'Interactive Brokers',
+  tastytrade: 'tastytrade',
+  zero: 'No fees',
+};
 
 function confirmDelete(name: string) {
   // A browser confirm keeps this simple; swap for a styled dialog later.

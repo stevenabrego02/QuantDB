@@ -228,3 +228,40 @@ def test_schwab_fees():
     assert m.fee(C, -1, 2.00) == pytest.approx(0.65 + 0.002 + 0.00279 + 200 * 20.60 / 1e6, abs=1e-4)
     assert m.fee(C, 2, 0.05, closing=True) == pytest.approx(2 * 0.002)  # buy-to-close waiver
     assert m.fee("XYZ", 100, 50.0) == 0.0
+
+
+def test_portfolio_margin_is_looser_and_allows_hedges():
+    pf = Portfolio(100_000)
+    pf.marks["XYZ"] = 100
+    pf.as_of = T0
+    pf.ivs[C] = 0.3
+    cash_req = pf.margin_requirement([(C, -1)])
+    pf.margin_mode = "portfolio"
+    pm_req = pf.margin_requirement([(C, -1)])
+    assert 0 < pm_req < cash_req
+    # short call hedged with 50 shares needs less than the naked call
+    assert pf.margin_requirement([(C, -1), ("XYZ", 50)]) < pm_req
+    # short stock: loss on a 15% rally
+    assert pf.margin_requirement([("XYZ", -100)]) == pytest.approx(1500)
+
+
+def test_dolthub_store_and_symbol_limit(tmp_path):
+    from quantdb.data.sources import DoltHubOptionsSource
+
+    calls = []
+
+    class Fake(DoltHubOptionsSource):
+        def _query(self, sql):
+            calls.append(sql)
+            return [{"date": "2024-01-02", "act_symbol": "SPY", "expiration": "2024-01-19", "strike": 470,
+                     "call_put": "Call", "bid": 5.1, "ask": 5.3, "vol": 0.13, "delta": 0.52, "gamma": 0.03,
+                     "theta": -0.2, "vega": 0.3, "rho": 0.1}]
+
+    src = Fake(store=tmp_path / "o.sqlite")
+    t = datetime(2024, 1, 2, 16)
+    ch = src.option_chain("SPY", t, 472.0)
+    assert len(ch) == 1 and ch.quotes[0].contract.is_call and ch.quotes[0].delta == 0.52
+    src.option_chain("SPY", t, 472.0)
+    assert len(calls) == 1  # second read comes from the local store
+    with pytest.raises(ValueError):
+        src.option_chain("AAPL", t, 190.0)

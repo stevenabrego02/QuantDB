@@ -5,7 +5,10 @@ __pycache__/
 build/
 dist/
 .venv/
-.quantdb_cache/
 *.html
 !docs/**/*.html
 node_modules/
+.env
+*.token.json
+schwab_token.json
+.quantdb/

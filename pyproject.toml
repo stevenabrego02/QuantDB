@@ -15,6 +15,7 @@ dependencies = []
 yahoo = ["yfinance>=0.2"]
 server = ["fastapi>=0.110", "uvicorn>=0.29"]
 dev = ["pytest>=8", "httpx"]
+live = ["tzdata; platform_system == 'Windows'"]
 all = ["yfinance>=0.2", "fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.scripts]

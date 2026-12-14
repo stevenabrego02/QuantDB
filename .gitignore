@@ -9,3 +9,4 @@ dist/
 *.html
 !docs/**/*.html
 node_modules/
+!web/index.html

@@ -228,3 +228,18 @@ def test_schwab_fees():
     assert m.fee(C, -1, 2.00) == pytest.approx(0.65 + 0.002 + 0.00279 + 200 * 20.60 / 1e6, abs=1e-4)
     assert m.fee(C, 2, 0.05, closing=True) == pytest.approx(2 * 0.002)  # buy-to-close waiver
     assert m.fee("XYZ", 100, 50.0) == 0.0
+
+
+def test_portfolio_margin_is_looser_and_allows_hedges():
+    pf = Portfolio(100_000)
+    pf.marks["XYZ"] = 100
+    pf.as_of = T0
+    pf.ivs[C] = 0.3
+    cash_req = pf.margin_requirement([(C, -1)])
+    pf.margin_mode = "portfolio"
+    pm_req = pf.margin_requirement([(C, -1)])
+    assert 0 < pm_req < cash_req
+    # short call hedged with 50 shares needs less than the naked call
+    assert pf.margin_requirement([(C, -1), ("XYZ", 50)]) < pm_req
+    # short stock: loss on a 15% rally
+    assert pf.margin_requirement([("XYZ", -100)]) == pytest.approx(1500)

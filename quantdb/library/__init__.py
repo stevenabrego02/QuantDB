@@ -13,11 +13,13 @@ from .base import LibraryStrategy, Position
 from .params import Param, Tunable
 from .strategies.classic import CoveredCall, CreditSpread, IronButterfly, IronCondor, Wheel
 from .strategies.cross_asset import Dispersion, EarningsVol
+from .strategies.long_premium import DebitSpread, LongStraddle, PreEarningsRunup
 from .strategies.relative_value import ImpliedVsRealized, SkewTrade, TermStructure
 from .strategies.vol_premium import DeltaHedgedStraddle, VolRiskPremium
 
 _ALL = [VolRiskPremium, DeltaHedgedStraddle, ImpliedVsRealized, TermStructure, SkewTrade,
-        Dispersion, EarningsVol, IronCondor, IronButterfly, CreditSpread, CoveredCall, Wheel]
+        Dispersion, EarningsVol, IronCondor, IronButterfly, CreditSpread, CoveredCall, Wheel,
+        LongStraddle, DebitSpread, PreEarningsRunup]
 
 REGISTRY: dict[str, type[LibraryStrategy]] = {c.NAME: c for c in _ALL}
 
@@ -26,10 +28,23 @@ def get_strategy(name: str) -> type[LibraryStrategy]:
     return REGISTRY[name]
 
 
-def list_strategies() -> list[dict]:
-    return [{"name": c.NAME, "class": c.__name__, "style": c.STYLE, "description": c.DESCRIPTION,
-             "feasibility": c.FEASIBILITY, "params": c.param_space()} for c in _ALL]
+def small_account(cls: type[LibraryStrategy], mode: str = "debit_only", **overrides) -> type[LibraryStrategy]:
+    """Variant for a small buy-to-open account: premium guard rail on, no stock hedges,
+    and one contract allowed when it costs at most 35% of equity."""
+    params = cls.all_params()
+    base = {"premium_mode": mode, "allow_hedge": False}
+    if "min_one_max_pct" in params:
+        base["min_one_max_pct"] = 0.35
+    if "risk_per_trade" in params and cls.PREMIUM != "long":
+        base["risk_per_trade"] = min(params["risk_per_trade"].high or 0.1, 0.10)
+    return cls.with_params(**{**base, **overrides})
 
 
-__all__ = ["REGISTRY", "get_strategy", "list_strategies", "LibraryStrategy", "Position", "Param",
+def list_strategies(premium: str | None = None) -> list[dict]:
+    return [{"name": c.NAME, "class": c.__name__, "style": c.STYLE, "premium": c.PREMIUM, "description": c.DESCRIPTION,
+             "feasibility": c.FEASIBILITY, "params": c.param_space()} for c in _ALL
+            if premium is None or c.PREMIUM == premium]
+
+
+__all__ = ["REGISTRY", "get_strategy", "list_strategies", "small_account", "LibraryStrategy", "Position", "Param",
            "Tunable"] + [c.__name__ for c in _ALL]

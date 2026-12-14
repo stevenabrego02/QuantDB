@@ -1,6 +1,6 @@
 # Strategy library (`quantdb.library`)
 
-Twelve options strategies in the style of systematic volatility desks, written for the
+Fifteen options strategies in the style of systematic volatility desks, written for the
 QuantDB engine and **daily end-of-day data** (DoltHub `post-no-preference/options`, 2019+,
 or Schwab snapshots). Every strategy exposes its knobs as typed, bounded parameters so the
 optimizer can search them.
@@ -42,6 +42,35 @@ and pass parameter overrides in `parameters` (read through `get_parameter`).
 * `quantdb.library.list_strategies()` lists every strategy with style, description, feasibility note and parameters.
 
 Shared parameters (all strategies): `risk_per_trade` (max-loss budget for defined-risk trades), `margin_per_trade` (budget for undefined-risk trades, using a 20%-of-notional Reg-T style proxy), `max_positions`, `entry_every_days`, `exit_dte`, `profit_take`, `stop_loss`, `max_spread_pct`, `hedge_band`. Sizing is also capped by the engine's own buying-power model, and hedged books keep half the buying power free for the stock hedge. Multi-leg entries and exits go out as one combo order, so a position is either fully on or not on at all.
+
+## Small accounts and buy-to-open trading
+
+Most of what vol desks harvest is *selling* premium, which needs margin and more capital than
+a ~$5K account that buys to open and sells to close. Three guard rails make the library safe
+for that style:
+
+* `premium_mode` on every strategy: `any` (default), `debit_only` (net-debit trades whose short
+  legs are covered: debit spreads, calendars, long options) or `long_only` (bought options only).
+  Anything that breaks the mode is skipped and logged, never sent.
+* `allow_hedge=False` turns off stock delta hedges a small account cannot fund.
+* `min_one_max_pct` lets a strategy take one contract when its risk is at most that share of
+  equity, so $5K accounts are not sized to zero.
+
+`quantdb.library.small_account(cls)` applies all three (debit_only, no hedges, 35% one-contract
+cap). `list_strategies(premium="long")` lists the strategies built for this style:
+
+| Name | Idea | Main knobs |
+| --- | --- | --- |
+| `long_straddle` | Buy an ATM straddle or cheaper strangle when IV is cheap vs a realized-vol forecast and low in its 1-year range | `max_vrp`, `max_iv_rank`, `structure`, `leg_delta`, `target_dte`, `exit_dte` |
+| `debit_spread` | Bull call / bear put vertical in the direction of a moving-average trend or breakout, skipping expensive-IV days; exits on signal flip | `signal`, `fast`, `slow`, `direction`, `long_delta`, `width_pct`, `max_iv_rank` |
+| `pre_earnings_runup` | Buy a straddle some days before earnings and sell before the announcement, trading the IV run-up without holding the crush | `entry_days_before`, `exit_days_before`, `max_entry_iv_premium`, `min_dte_after_event` (+ `event_dates`) |
+
+Mixed strategies work in `debit_only` too: `implied_vs_realized` then only takes its long-vol
+side, `term_structure` its debit calendars, `skew_trade` its covered put structures. Pure
+short-premium strategies open nothing in these modes, by design.
+
+On a $5K account one SPY straddle costs $1,500 to $2,000, so position counts are small and
+results lumpy; cheaper underlyings (IWM, single names) give finer sizing.
 
 ## The strategies
 
@@ -89,6 +118,7 @@ Upgrade path for intraday: Databento OPRA or ThetaData.
 
 ## Marked guesses to revisit
 
+* `margin_model` (`engine`, `cash`, `portfolio`) sets the engine's margin model; `portfolio` suits delta-hedged books.
 * `margin_proxy` 20% of notional for naked shorts (Reg-T style); the engine's own cash-account margin model is stricter and caps sizes further.
 * Default thresholds (`min_vrp`, `z_entry`, `contango_entry`, `min_spread`, `infer_kink`) are starting points for the optimizer, not fitted values.
 * Dispersion default weights are rough top-of-SPY sizes; supply real weights for your period.

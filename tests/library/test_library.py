@@ -213,3 +213,76 @@ def test_bs_fallback_matches_engine():
     theirs = eng(100, 105, 0.25, 0.03, 0.3, True)
     assert ours["delta"] == pytest.approx(theirs.delta, rel=1e-6)
     assert ours["gamma"] == pytest.approx(theirs.gamma, rel=1e-6)
+
+
+# ------------------------------------------------------------ small accounts / long premium
+
+def test_premium_mode_guard_rails():
+    class Probe(L.IronCondor):
+        def maybe_enter(self, data):
+            ch = self.chain(); exp = self.expiry()
+            if exp is None:
+                return False
+            c = self.atm(ch, exp, True); p = self.atm(ch, exp, False)
+            far = self.by_strike(ch, exp, self.spot() * 1.05, True)
+            out["naked"] = self.allowed_structure([(c, -1), (p, -1)])
+            out["long"] = self.allowed_structure([(c, 1), (p, 1)])
+            out["bull_call"] = self.allowed_structure([(c, 1), (far, -1)])
+            return False
+
+    out = {}
+    run(Probe.with_params(premium_mode="debit_only"), end=dt.date(2022, 1, 10))
+    assert out["naked"] and out["long"] is None and out["bull_call"] is None
+    out.clear()
+    run(Probe.with_params(premium_mode="long_only"), end=dt.date(2022, 1, 10))
+    assert out["naked"] and out["long"] is None and out["bull_call"]
+
+
+def _only_long_or_debit(result):
+    return [str(l) for l in result.logs if " OPEN " in str(l) and "premium=-" in str(l)]
+
+
+@pytest.mark.parametrize("name", ["long_straddle", "debit_spread"])
+def test_long_premium_strategies_trade_on_5k(name):
+    r5 = run_backtest(L.REGISTRY[name], start=dt.date(2021, 1, 4), end=dt.date(2023, 12, 29), cash=5_000)
+    assert opens(r5), name
+    assert not _only_long_or_debit(r5)            # never a net credit
+    assert not [l for l in r5.logs if "rejected" in str(l)]
+
+
+@pytest.mark.parametrize("name", ["vol_risk_premium", "iron_condor", "delta_hedged_straddle"])
+def test_small_account_blocks_short_premium(name):
+    r = run_backtest(L.small_account(L.REGISTRY[name]), start=dt.date(2021, 1, 4), end=dt.date(2022, 12, 30), cash=5_000)
+    assert not opens(r)
+
+
+def test_small_account_mixed_strategy_only_buys():
+    r = run_backtest(L.small_account(L.ImpliedVsRealized), start=dt.date(2021, 1, 4), end=dt.date(2022, 12, 30), cash=5_000)
+    assert opens(r) and not _only_long_or_debit(r)
+    assert not [l for l in r.logs if "rejected" in str(l)]
+
+
+def test_pre_earnings_runup_exits_before_event():
+    evs = _fridays_after(dt.date(2022, 2, 1), 4)
+    spec = "AAPL:" + ",".join(d.isoformat() for d in evs)
+    r = run_backtest(L.PreEarningsRunup.with_params(event_dates=spec), start=START, end=END, cash=5_000,
+                     data=GBMSource(s0=150, sigma=0.25), chains=ShapedChains(events={"AAPL": evs}, move=0.05))
+    assert opens(r)
+    held_over = []
+    book_open = {}
+    for l in r.logs:
+        m = str(l["message"] if isinstance(l, dict) else l)
+        day = dt.date.fromisoformat(m[:10]) if m[:4].isdigit() else None
+        if " OPEN " in m:
+            book_open["x"] = day
+        elif " CLOSE " in m:
+            book_open.pop("x", None)
+        for ev in evs:
+            if day and day >= ev and "x" in book_open and book_open["x"] < ev:
+                held_over.append((m, ev))
+    assert not held_over
+
+
+def test_list_strategies_filters_by_premium():
+    longs = {s["name"] for s in L.list_strategies(premium="long")}
+    assert longs == {"long_straddle", "debit_spread", "pre_earnings_runup"}

@@ -16,6 +16,7 @@ from .vol_premium import VOL_PARAMS, VolSignalMixin
 class ImpliedVsRealized(VolSignalMixin, LibraryStrategy):
     NAME = "implied_vs_realized"
     STYLE = "long/short vol, delta-neutral"
+    PREMIUM = "mixed"
     DESCRIPTION = ("Z-score the spread between IV30 and a realized-vol forecast. Rich IV: sell a "
                    "delta-hedged straddle. Cheap IV: buy one and gamma-scalp daily. Exit when the "
                    "z-score mean-reverts.")
@@ -68,6 +69,7 @@ class ImpliedVsRealized(VolSignalMixin, LibraryStrategy):
 class TermStructure(VolSignalMixin, LibraryStrategy):
     NAME = "term_structure"
     STYLE = "relative value, vega-hedged"
+    PREMIUM = "mixed"
     DESCRIPTION = ("Trade the slope of ATM IV between a front and a back maturity with calendar "
                    "spreads. Steep contango: sell front, buy back (roll-down carry). Inverted "
                    "curve: buy front, sell back, betting on normalization.")
@@ -162,6 +164,7 @@ class TermStructure(VolSignalMixin, LibraryStrategy):
 class SkewTrade(VolSignalMixin, LibraryStrategy):
     NAME = "skew_trade"
     STYLE = "relative value, delta-hedged"
+    PREMIUM = "mixed"
     DESCRIPTION = ("Z-score normalized 25-delta skew ((put25 - call25) / ATM). Steep skew: sell the "
                    "25d put, buy the 25d call (risk reversal), delta-hedged. Flat skew: the reverse.")
     FEASIBILITY = ("Feasible on EOD chains with IVs. Skew is sticky and crash-linked: the short-skew "

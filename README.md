@@ -96,6 +96,6 @@ tests/
 
 ## Strategy library
 
-`quantdb.library` ships 12 tunable, institutional-style options strategies (variance risk
+`quantdb.library` ships 15 tunable options strategies (variance risk
 premium, delta-hedged straddles, implied vs realized, term structure, skew, dispersion,
-earnings vol, condors, spreads, covered calls, the wheel). See [docs/strategies.md](docs/strategies.md).
+earnings vol, condors, spreads, covered calls, the wheel, plus long straddles, debit spreads and pre-earnings run-ups for small buy-to-open accounts). See [docs/strategies.md](docs/strategies.md).

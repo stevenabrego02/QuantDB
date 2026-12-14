@@ -20,6 +20,7 @@ DEFAULT_WEIGHTS = "1,0.07,0.065,0.06,0.04,0.04,0.025"
 class Dispersion(LibraryStrategy):
     NAME = "dispersion"
     STYLE = "correlation, relative value"
+    PREMIUM = "mixed"
     DESCRIPTION = ("Sell index straddles and buy component straddles, vega-weighted by index "
                    "weight, when implied correlation exceeds realized correlation by a margin. "
                    "Harvests the correlation risk premium (Driessen, Maenhout & Vilkov 2009).")

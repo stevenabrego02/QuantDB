@@ -67,6 +67,7 @@ class LibraryStrategy(C.Algorithm, Tunable):
     DESCRIPTION = ""
     FEASIBILITY = ""   # what EOD data can and cannot capture for this idea
     STYLE = ""         # short label, e.g. "short vol", "relative value"
+    PREMIUM = "short"  # short | long | mixed: whether it mainly sells or buys options
 
     PARAMS = {
         "symbol": Param("SPY", kind="str", tunable=False, description="Underlying ticker"),
@@ -82,6 +83,15 @@ class LibraryStrategy(C.Algorithm, Tunable):
         "hedge_band": Param(0.10, 0.0, 0.5, description="Re-hedge when hedge error exceeds this fraction of gross option delta"),
         "margin_per_trade": Param(0.10, 0.02, 0.50,
                                   description="Fraction of equity committed as margin per undefined-risk position (short straddles, strangles, naked puts)"),
+        "premium_mode": Param("any", kind="choice", choices=["any", "debit_only", "long_only"], tunable=False,
+                              description="any: all structures. debit_only: net-debit trades whose short legs are covered "
+                                          "(debit spreads, calendars, long options). long_only: buy options only"),
+        "margin_model": Param("engine", kind="choice", choices=["engine", "cash", "portfolio"], tunable=False,
+                              description="engine: leave the engine/API setting. cash or portfolio: set it (portfolio = approximate portfolio margin, suits delta-hedged books)"),
+        "allow_hedge": Param(True, kind="bool", tunable=False,
+                             description="Allow stock delta hedges (turn off for small accounts that cannot fund them)"),
+        "min_one_max_pct": Param(0.0, 0.0, 0.6, tunable=False,
+                                 description="Small accounts: if sizing gives 0 units, still take 1 when one unit's risk is at most this fraction of equity (0 = off)"),
         "max_contracts": Param(50, 1, 500, kind="int", tunable=False, description="Hard cap on contracts per position"),
         "margin_proxy": Param(0.20, 0.05, 1.0, tunable=False, description="Margin per short option as a fraction of underlying notional (Reg-T style approximation)"),
     }
@@ -99,6 +109,8 @@ class LibraryStrategy(C.Algorithm, Tunable):
             self.set_cash(self.p.cash)
         except Exception:
             pass
+        if self.p.margin_model != "engine" and callable(getattr(self, "set_margin_model", None)):
+            self.set_margin_model(self.p.margin_model)
         lo, hi = self.option_window()
         for sym in self.underlyings():
             self.add_equity(sym)
@@ -199,8 +211,28 @@ class LibraryStrategy(C.Algorithm, Tunable):
         if risk_per_unit <= 0:
             return 0
         budget = self.p.margin_per_trade if undefined else self.p.risk_per_trade
-        n = int(self.equity() * budget // risk_per_unit)
+        eq = self.equity()
+        n = int(eq * budget // risk_per_unit)
+        if n == 0 and self.p.min_one_max_pct > 0 and risk_per_unit <= eq * self.p.min_one_max_pct:
+            n = 1
         return max(0, min(n, int(self.p.max_contracts)))
+
+    def allowed_structure(self, legs: list[tuple[Any, int]]) -> str | None:
+        """Why `legs` breaks premium_mode, or None if allowed."""
+        mode = self.p.premium_mode
+        if mode == "any":
+            return None
+        if mode == "long_only":
+            return None if all(n > 0 for _, n in legs) else "long_only allows bought options only"
+        debit = sum(n * C.c_mid(q) for q, n in legs)
+        if debit <= 0:
+            return "debit_only needs a net debit"
+        for call in (True, False):
+            shorts = -sum(n for q, n in legs if n < 0 and C.c_is_call(q) == call)
+            longs = sum(n for q, n in legs if n > 0 and C.c_is_call(q) == call)
+            if shorts > longs:
+                return "debit_only does not allow uncovered short options"
+        return None
 
     def naked_risk(self, sym: str | None = None, short_legs: int = 1) -> float:
         return (self.spot(sym) or 0.0) * C.MULTIPLIER * self.p.margin_proxy * short_legs
@@ -211,6 +243,11 @@ class LibraryStrategy(C.Algorithm, Tunable):
         """legs: [(quote, signed qty per unit)]. Sends one market order per leg."""
         if units <= 0 or any(q is None for q, _ in legs):
             return None
+        why = self.allowed_structure(legs)
+        if why:
+            self.log(f"{self.today} SKIP {tag}: {why}")
+            return None
+        hedged = hedged and self.p.allow_hedge
         # cap by the engine's own margin model so orders are not rejected
         per_unit = C.marginal_margin(self, [(C.c_tradable(q), per) for q, per in legs])
         bp = C.buying_power(self)
@@ -221,6 +258,12 @@ class LibraryStrategy(C.Algorithm, Tunable):
             fit = int(usable // max(per_unit - max(premium, 0.0), 1.0))
             if fit < units:
                 units = fit
+                if units <= 0:
+                    return None
+        if bp is not None:
+            debit = sum(per * (C.c_ask(q) if per > 0 else C.c_bid(q)) for q, per in legs) * C.MULTIPLIER
+            if debit > 0:   # cash needed to pay for a debit trade
+                units = min(units, int(max(bp, 0.0) * 0.95 // debit))
                 if units <= 0:
                     return None
         order_legs = [(C.c_tradable(q), per * units) for q, per in legs]
@@ -340,7 +383,7 @@ class LibraryStrategy(C.Algorithm, Tunable):
 
     def _rehedge(self, data) -> None:
         for sym in self.underlyings():
-            hedged = [p for p in self.book if p.hedged and p.underlying == sym]
+            hedged = [p for p in self.book if p.hedged and p.underlying == sym] if self.p.allow_hedge else []
             target = -int(round(sum(p.delta for p in hedged)))
             have = C.held(self, sym)
             cur = int(have) if have is not None else self.hedge_shares.get(sym, 0)
@@ -348,6 +391,8 @@ class LibraryStrategy(C.Algorithm, Tunable):
             diff = target - cur
             gross = sum(abs(l.qty) for p in hedged for l in p.legs) * C.MULTIPLIER * 0.5
             band = max(10.0, self.p.hedge_band * gross)
+            if not self.p.allow_hedge:
+                continue
             if not hedged and cur != 0:
                 diff = -cur
             elif abs(diff) < band:

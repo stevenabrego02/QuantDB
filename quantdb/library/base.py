@@ -68,9 +68,11 @@ class LibraryStrategy(C.Algorithm, Tunable):
     FEASIBILITY = ""   # what EOD data can and cannot capture for this idea
     STYLE = ""         # short label, e.g. "short vol", "relative value"
     PREMIUM = "short"  # short | long | mixed: whether it mainly sells or buys options
+    IN_SCOPE = True    # False: needs single stocks, outside the SPY/QQQ universe for now
 
     PARAMS = {
-        "symbol": Param("SPY", kind="str", tunable=False, description="Underlying ticker"),
+        "symbol": Param("SPY", kind="choice", choices=["SPY", "QQQ"], tunable=False,
+                         description="Underlying: SPY or QQQ (the project's data universe)"),
         "cash": Param(100_000.0, kind="float", tunable=False, description="Starting cash (engine body overrides)"),
         "risk_per_trade": Param(0.02, 0.0025, 0.10, log_scale=True,
                                 description="Fraction of equity risked per new position (max loss, or margin proxy for undefined risk)"),

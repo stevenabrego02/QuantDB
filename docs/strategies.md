@@ -11,6 +11,17 @@ optimizer can search them.
 > daily data are the systematic premia their vol desks also trade: variance risk premium,
 > term structure, skew, correlation and event vol.
 
+## Universe: SPY and QQQ
+
+The project trades **SPY and QQQ only**, to keep the options database small and fast. Every
+in-scope strategy takes `symbol` as a choice of `SPY` or `QQQ` (default SPY), and
+`quantdb.library.REGISTRY` holds only those 12 strategies, so the optimizer sees just them.
+
+Three strategies need single stocks and are **parked, not deleted**: `dispersion` (index vs
+components), `earnings_vol` and `pre_earnings_runup` (index ETFs have no earnings). They are in
+`ALL_STRATEGIES` and `list_strategies(include_out_of_scope=True)`, and still run if you pass
+tickers.
+
 ## Quick use
 
 ```python
@@ -63,14 +74,14 @@ cap). `list_strategies(premium="long")` lists the strategies built for this styl
 | --- | --- | --- |
 | `long_straddle` | Buy an ATM straddle or cheaper strangle when IV is cheap vs a realized-vol forecast and low in its 1-year range | `max_vrp`, `max_iv_rank`, `structure`, `leg_delta`, `target_dte`, `exit_dte` |
 | `debit_spread` | Bull call / bear put vertical in the direction of a moving-average trend or breakout, skipping expensive-IV days; exits on signal flip | `signal`, `fast`, `slow`, `direction`, `long_delta`, `width_pct`, `max_iv_rank` |
-| `pre_earnings_runup` | Buy a straddle some days before earnings and sell before the announcement, trading the IV run-up without holding the crush | `entry_days_before`, `exit_days_before`, `max_entry_iv_premium`, `min_dte_after_event` (+ `event_dates`) |
+| `pre_earnings_runup` *(parked: needs single stocks)* | Buy a straddle some days before earnings and sell before the announcement, trading the IV run-up without holding the crush | `entry_days_before`, `exit_days_before`, `max_entry_iv_premium`, `min_dte_after_event` (+ `event_dates`) |
 
 Mixed strategies work in `debit_only` too: `implied_vs_realized` then only takes its long-vol
 side, `term_structure` its debit calendars, `skew_trade` its covered put structures. Pure
 short-premium strategies open nothing in these modes, by design.
 
 On a $5K account one SPY straddle costs $1,500 to $2,000, so position counts are small and
-results lumpy; cheaper underlyings (IWM, single names) give finer sizing.
+results lumpy. QQQ straddles cost a bit less than SPY's at similar vol.
 
 ## The strategies
 
@@ -81,8 +92,8 @@ results lumpy; cheaper underlyings (IWM, single names) give finer sizing.
 | `implied_vs_realized` | long/short vol | Z-score of IV30 minus RV forecast; short rich vol, buy cheap vol and gamma-scalp; exit on mean reversion | `z_entry`, `z_exit`, `allow_long`, `allow_short`, `rv_forecast` |
 | `term_structure` | relative value | Calendar straddles on the 30d/90d IV slope: carry in contango, optional reverse calendar when inverted | `front_dte`, `back_dte`, `contango_entry`, `backwardation_entry`, `allow_reverse`, `vega_neutral` |
 | `skew_trade` | relative value | Z-score of normalized 25Δ skew; sell rich puts vs calls (risk reversal) or a 1x2 put ratio, delta-hedged | `z_entry`, `z_exit`, `leg_delta`, `structure`, `allow_long_skew` |
-| `dispersion` | correlation | Short index straddle, long vega-weighted component straddles when implied correlation exceeds realized | `min_spread`, `exit_spread`, `corr_window`, `target_dte` (+ `symbol`, `weights`) |
-| `earnings_vol` | event vol | Sell front straddle / iron fly / calendar at the close before earnings, exit next close; filter on implied vs past realized moves | `structure`, `min_ratio`, `wing_pct`, `max_front_dte` (+ `event_dates`, `timing`) |
+| `dispersion` *(parked: needs single stocks)* | correlation | Short index straddle, long vega-weighted component straddles when implied correlation exceeds realized | `min_spread`, `exit_spread`, `corr_window`, `target_dte` (+ `symbol`, `weights`) |
+| `earnings_vol` *(parked: needs single stocks)* | event vol | Sell front straddle / iron fly / calendar at the close before earnings, exit next close; filter on implied vs past realized moves | `structure`, `min_ratio`, `wing_pct`, `max_front_dte` (+ `event_dates`, `timing`) |
 | `iron_condor` | defined-risk short vol | Delta-targeted short strikes, fixed-width wings | `put_delta`, `call_delta`, `wing_pct`, filters |
 | `iron_butterfly` | defined-risk short vol | Short ATM straddle with wings | `wing_pct`, filters |
 | `credit_spread` | directional short vol | Put or call vertical with optional moving-average trend filter | `side`, `short_delta`, `wing_pct`, `trend_filter` |

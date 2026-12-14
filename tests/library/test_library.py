@@ -24,10 +24,10 @@ def opens(result):
 # ------------------------------------------------------------ parameter contract
 
 def test_registry_and_param_space_are_json():
-    listing = L.list_strategies()
-    assert len(listing) == len(L.REGISTRY) >= 12
+    listing = L.list_strategies(include_out_of_scope=True)
+    assert len(listing) == len(L.ALL_STRATEGIES) == 15
     json.dumps(listing)
-    for cls in L.REGISTRY.values():
+    for cls in L.ALL_STRATEGIES.values():
         for name, spec in cls.param_space().items():
             assert set(spec) >= {"default", "low", "high", "kind", "choices", "log_scale", "description"}
             if spec["kind"] in ("int", "float") and spec["low"] is not None:
@@ -64,9 +64,9 @@ def test_engine_parameters_reach_strategy():
 
 # ------------------------------------------------------------ every strategy runs
 
-@pytest.mark.parametrize("name", sorted(L.REGISTRY))
+@pytest.mark.parametrize("name", sorted(L.ALL_STRATEGIES))
 def test_strategy_runs_on_synthetic(name):
-    r = run(L.REGISTRY[name], end=dt.date(2022, 9, 30))
+    r = run(L.ALL_STRATEGIES[name], end=dt.date(2022, 9, 30))
     assert r.stats is not None
 
 
@@ -284,5 +284,20 @@ def test_pre_earnings_runup_exits_before_event():
 
 
 def test_list_strategies_filters_by_premium():
-    longs = {s["name"] for s in L.list_strategies(premium="long")}
+    longs = {s["name"] for s in L.list_strategies(premium="long", include_out_of_scope=True)}
     assert longs == {"long_straddle", "debit_spread", "pre_earnings_runup"}
+
+
+def test_universe_is_spy_and_qqq():
+    out = {"dispersion", "earnings_vol", "pre_earnings_runup"}
+    assert set(L.ALL_STRATEGIES) - set(L.REGISTRY) == out
+    assert {s["name"] for s in L.list_strategies()} == set(L.REGISTRY)
+    for cls in L.REGISTRY.values():
+        assert cls.param_space()["symbol"]["choices"] == ["SPY", "QQQ"]
+    with pytest.raises(ValueError):
+        L.IronCondor.with_params(symbol="AAPL")
+
+
+def test_runs_on_qqq():
+    r = run(L.IronCondor.with_params(symbol="QQQ"), data=GBMSource(s0=350, sigma=0.22))
+    assert opens(r) and all("QQQ" in str(o) or "iron_condor" in str(o) for o in opens(r))

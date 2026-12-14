@@ -21,11 +21,17 @@ _ALL = [VolRiskPremium, DeltaHedgedStraddle, ImpliedVsRealized, TermStructure, S
         Dispersion, EarningsVol, IronCondor, IronButterfly, CreditSpread, CoveredCall, Wheel,
         LongStraddle, DebitSpread, PreEarningsRunup]
 
-REGISTRY: dict[str, type[LibraryStrategy]] = {c.NAME: c for c in _ALL}
+UNIVERSE = ("SPY", "QQQ")
+
+#: Strategies for the project's SPY/QQQ universe (what the optimizer treats as sleeves).
+REGISTRY: dict[str, type[LibraryStrategy]] = {c.NAME: c for c in _ALL if c.IN_SCOPE}
+#: Everything, including strategies parked because they need single stocks
+#: (dispersion, earnings_vol, pre_earnings_runup). They still work if you pass tickers.
+ALL_STRATEGIES: dict[str, type[LibraryStrategy]] = {c.NAME: c for c in _ALL}
 
 
 def get_strategy(name: str) -> type[LibraryStrategy]:
-    return REGISTRY[name]
+    return ALL_STRATEGIES[name]
 
 
 def small_account(cls: type[LibraryStrategy], mode: str = "debit_only", **overrides) -> type[LibraryStrategy]:
@@ -40,11 +46,11 @@ def small_account(cls: type[LibraryStrategy], mode: str = "debit_only", **overri
     return cls.with_params(**{**base, **overrides})
 
 
-def list_strategies(premium: str | None = None) -> list[dict]:
-    return [{"name": c.NAME, "class": c.__name__, "style": c.STYLE, "premium": c.PREMIUM, "description": c.DESCRIPTION,
+def list_strategies(premium: str | None = None, include_out_of_scope: bool = False) -> list[dict]:
+    return [{"name": c.NAME, "class": c.__name__, "style": c.STYLE, "premium": c.PREMIUM, "in_scope": c.IN_SCOPE, "description": c.DESCRIPTION,
              "feasibility": c.FEASIBILITY, "params": c.param_space()} for c in _ALL
-            if premium is None or c.PREMIUM == premium]
+            if (premium is None or c.PREMIUM == premium) and (c.IN_SCOPE or include_out_of_scope)]
 
 
-__all__ = ["REGISTRY", "get_strategy", "list_strategies", "small_account", "LibraryStrategy", "Position", "Param",
+__all__ = ["REGISTRY", "ALL_STRATEGIES", "UNIVERSE", "get_strategy", "list_strategies", "small_account", "LibraryStrategy", "Position", "Param",
            "Tunable"] + [c.__name__ for c in _ALL]

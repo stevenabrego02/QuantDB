@@ -20,6 +20,7 @@ DEFAULT_WEIGHTS = "1,0.07,0.065,0.06,0.04,0.04,0.025"
 class Dispersion(LibraryStrategy):
     NAME = "dispersion"
     STYLE = "correlation, relative value"
+    IN_SCOPE = False   # needs single stocks; the project universe is SPY and QQQ for now
     PREMIUM = "mixed"
     DESCRIPTION = ("Sell index straddles and buy component straddles, vega-weighted by index "
                    "weight, when implied correlation exceeds realized correlation by a margin. "
@@ -171,6 +172,7 @@ def parse_event_dates(spec: str) -> dict[str, list[dt.date]]:
 class EarningsVol(LibraryStrategy):
     NAME = "earnings_vol"
     STYLE = "event vol"
+    IN_SCOPE = False   # needs single stocks; the project universe is SPY and QQQ for now
     DESCRIPTION = ("Sell the front-expiry straddle or iron fly at the close before earnings and buy "
                    "it back at the next close, harvesting the post-event IV crush when the implied "
                    "move is rich versus history. Optionally buys the next expiry (calendar) to "

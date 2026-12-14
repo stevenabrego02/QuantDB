@@ -28,6 +28,8 @@ pip install -e ".[all,dev]"
 python -m quantdb run examples/iron_condor.py --html report.html          # offline, synthetic data
 python -m quantdb run examples/wheel.py --dataset yahoo --start 2022-01-01  # real SPY prices, modeled chains
 python -m quantdb run examples/iron_condor.py --dataset dolthub            # real EOD chains (slow first run, cached)
+python -m quantdb run examples/iron_condor.py --param symbol=QQQ            # same strategy on QQQ
+python -m quantdb fetch --start 2020-01-01                                  # preload SPY/QQQ chains from DoltHub
 python -m quantdb serve                                                     # HTTP API on 127.0.0.1:8000
 pytest
 ```
@@ -62,7 +64,11 @@ read parameters inside the strategy with `self.get_parameter("name", default)`.
   Black-Scholes using trailing realized vol x a premium plus put skew. Yahoo has no
   historical option chains, so these are a model, not market quotes.
 * **dolthub**: real end-of-day chains (bid/ask/IV/Greeks) from the public DoltHub
-  `post-no-preference/options` database, roughly 2019 onward, cached under `.quantdb_cache/`.
+  `post-no-preference/options` database, roughly 2019 onward. Stored in one SQLite file
+  (`~/.quantdb/options.sqlite`); preload with `python -m quantdb fetch --start 2020-01-01`.
+
+The platform focuses on **SPY and QQQ**: real-data loaders and the API only serve those two
+(override with `QUANTDB_SYMBOLS=SPY,QQQ,IWM`). Examples take `--param symbol=QQQ`.
 * **csv**: bring your own: `<dir>/SPY.csv` (date, open, high, low, close, volume) and
   `<dir>/SPY_options.csv` (date, expiration, strike, right, bid, ask, optional iv/Greeks).
 

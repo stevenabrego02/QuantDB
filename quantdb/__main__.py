@@ -31,6 +31,10 @@ def main(argv=None) -> None:
     s.add_argument("--port", type=int, default=8000)
     from .live.cli import add_parser as add_live_parser
     add_live_parser(sub)
+    f = sub.add_parser("fetch", help="download DoltHub option chains for SPY/QQQ into the local store")
+    f.add_argument("--start", type=date.fromisoformat, required=True)
+    f.add_argument("--end", type=date.fromisoformat, default=date.today())
+    f.add_argument("--symbols", nargs="*", help="default: SPY QQQ")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         res = run_backtest(a.strategy, dataset=a.dataset, start=a.start, end=a.end, cash=a.cash,
@@ -45,6 +49,12 @@ def main(argv=None) -> None:
     elif a.cmd == "live":
         from .live.cli import run as run_live
         run_live(a)
+    elif a.cmd == "fetch":
+        from .data.sources import DoltHubOptionsSource
+        src = DoltHubOptionsSource()
+        n = src.fetch(a.start, a.end, tuple(a.symbols) if a.symbols else None,
+                      progress=lambda s, d, i, k: print(f"\r{s} {d} ({i}/{k})", end="", flush=True))
+        print(f"\nstored {n:,} option rows in {src.store}")
     elif a.cmd == "serve":
         import uvicorn
         uvicorn.run("quantdb.server:app", host=a.host, port=a.port)

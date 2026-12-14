@@ -29,8 +29,7 @@ RUNS_DIR = HOME / "backtests"
 RUNS_DIR.mkdir(parents=True, exist_ok=True)
 DATA_DIR = os.environ.get("QUANTDB_DATA_DIR")  # for the csv dataset
 
-DEFAULT_SYMBOLS = ["SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "TSLA", "AMD",
-                   "NFLX", "JPM", "XLF", "XLE", "GLD", "TLT", "SLV", "USO"]
+from .data.sources import SUPPORTED_SYMBOLS  # noqa: E402  (SPY, QQQ unless QUANTDB_SYMBOLS says otherwise)
 
 app = FastAPI(title="QuantDB", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -61,14 +60,14 @@ def brokers():
 
 @app.get("/api/symbols")
 def symbols(q: str = ""):
-    syms = set(DEFAULT_SYMBOLS)
-    if DATA_DIR and Path(DATA_DIR).is_dir():
-        syms |= {p.stem.upper() for p in Path(DATA_DIR).glob("*.csv") if not p.stem.endswith("_options")}
+    syms = set(SUPPORTED_SYMBOLS)
     q = q.upper()
     return sorted(s for s in syms if q in s)
 
 
 def _bars(symbol: str, start: date, end: date, dataset: str):
+    if symbol.upper() not in SUPPORTED_SYMBOLS:
+        raise HTTPException(400, f"only {', '.join(SUPPORTED_SYMBOLS)} are supported")
     data, chains = make_sources(dataset, DATA_DIR)
     return data, chains, data.underlying_bars(symbol.upper(), start, end)
 
@@ -77,6 +76,8 @@ def _bars(symbol: str, start: date, end: date, dataset: str):
 def bars(symbol: str, start: date, end: date, dataset: str = "synthetic"):
     try:
         _, _, bs = _bars(symbol, start, end, dataset)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(400, str(e))
     return [{"t": b.time.isoformat(), "open": b.open, "high": b.high, "low": b.low, "close": b.close,
@@ -87,6 +88,8 @@ def _chain(symbol: str, when: date, dataset: str):
     symbol = symbol.upper()
     try:
         _, chains, bs = _bars(symbol, when - timedelta(days=90), when, dataset)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(400, str(e))
     if not bs:

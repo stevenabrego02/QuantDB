@@ -12,3 +12,4 @@ node_modules/
 *.token.json
 schwab_token.json
 .quantdb/
+!web/index.html

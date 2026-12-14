@@ -57,7 +57,8 @@ BacktestRequest { name, code /* Python defining one Algorithm subclass */, start
                   slippage /* 0 = mid, 1 = far side of spread */, benchmark?, parameters?: {},
                   broker? /* fee preset, default 'schwab'; `fees` overrides the per-contract rate */,
                   settlement? /* 'close' (default): options are closed on expiry day, never exercised
-                                 (those orders are tagged "close before expiry"); 'physical'; 'cash' */ }
+                                 (those orders are tagged "close before expiry"); 'physical'; 'cash' */,
+                  margin? /* 'cash' (default) | 'portfolio' (approximate portfolio margin) */ }
 BacktestSummary { id, name, status: 'queued'|'running'|'completed'|'failed'|'cancelled',
                   progress /* 0..1 */, created_at, finished_at?, start, end, dataset,
                   stats: Stats | null, error? }

@@ -51,6 +51,7 @@ export function backtest(b: any): Backtest {
     slippage: b.slippage ?? 0,
     broker: b.broker,
     settlement: b.settlement,
+    margin: b.margin,
   };
   const trades: Trade[] = (b.trades ?? []).map((t: any) => ({
     ...t,

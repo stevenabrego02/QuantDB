@@ -62,6 +62,7 @@ export default function Lab() {
         slippage: saved.slippage,
         broker: saved.broker,
         settlement: saved.settlement,
+        margin: saved.margin,
         benchmark: saved.symbols[0],
       });
       nav(`/backtests/${btId}`);
@@ -168,6 +169,13 @@ export default function Lab() {
             <option value="close">Close on expiry day</option>
             <option value="physical">Exercise and assign</option>
             <option value="cash">Cash-settle</option>
+          </select>
+        </label>
+        <label title="Portfolio margin is an approximation of the broker's risk-based rules">
+          Margin
+          <select value={draft.margin} onChange={(e) => set('margin', e.target.value as Strategy['margin'])}>
+            <option value="cash">Cash (default)</option>
+            <option value="portfolio">Portfolio margin (approx.)</option>
           </select>
         </label>
         <div className="row2">

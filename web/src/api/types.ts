@@ -75,6 +75,7 @@ export interface BacktestRequest {
   fees: number | null; // per contract, USD; null = the broker's fee schedule
   broker?: string; // fee preset: schwab (default) | ibkr | tastytrade | zero
   settlement?: Settlement;
+  margin?: 'cash' | 'portfolio';
   slippage: number; // fraction of the bid-ask spread paid, 0..1
   benchmark?: string;
   parameters?: Record<string, number | string>;

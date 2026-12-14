@@ -18,6 +18,7 @@ export interface Strategy {
   slippage: number;
   broker: string;
   settlement: Settlement;
+  margin: 'cash' | 'portfolio';
 }
 
 const KEY = 'quantdb.strategies.v2';
@@ -52,12 +53,13 @@ export function newStrategyFrom(name: string, code: string, now = new Date().toI
     slippage: 0.5,
     broker: 'schwab',
     settlement: 'close',
+    margin: 'cash',
   };
 }
 
 let cache: Strategy[] = (() => {
   const raw = localStorage.getItem(KEY);
-  if (raw) return (JSON.parse(raw) as Strategy[]).map((s) => ({ ...s, broker: s.broker ?? 'schwab', settlement: s.settlement ?? ('close' as Settlement) }));
+  if (raw) return (JSON.parse(raw) as Strategy[]).map((s) => ({ ...s, broker: s.broker ?? 'schwab', settlement: s.settlement ?? ('close' as Settlement), margin: s.margin ?? 'cash' }));
   const s = seed();
   localStorage.setItem(KEY, JSON.stringify(s));
   return s;

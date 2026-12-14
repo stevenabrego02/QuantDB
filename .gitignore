@@ -9,3 +9,7 @@ dist/
 *.html
 !docs/**/*.html
 node_modules/
+.env
+*.token.json
+schwab_token.json
+.quantdb/

@@ -75,6 +75,17 @@ read parameters inside the strategy with `self.get_parameter("name", default)`.
 * Options ITM by $0.01 or more at expiry are exercised/assigned.
 * DoltHub table/column names are taken from its public docs and were not reachable from the build environment.
 
+## Live trading (Schwab / thinkorswim)
+
+Dry-run by default; see [docs/live-trading.md](docs/live-trading.md).
+
+```bash
+python -m quantdb live login                          # browser login, repeat every 7 days
+python -m quantdb live buy SPY270115C00500000 1 1.25  # buy to open at a $1.25 limit
+python -m quantdb live watch --take-profit 0.5        # auto-close before expiry + exits
+python -m quantdb live kill --flatten                 # stop everything
+```
+
 ## Layout
 
 ```
@@ -89,6 +100,7 @@ quantdb/
   results.py     statistics, JSON and HTML reports
   runner.py      run_backtest(), dataset selection
   server.py      FastAPI HTTP API
+  live/          Schwab live trading: OAuth, orders, tracking, safety layer (dry-run by default)
 examples/        iron condor, wheel, long straddle
 tests/
 ```

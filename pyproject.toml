@@ -15,6 +15,8 @@ dependencies = []
 yahoo = ["yfinance>=0.2"]
 server = ["fastapi>=0.110", "uvicorn>=0.29"]
 dev = ["pytest>=8", "httpx"]
+optimize = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "gymnasium>=0.29"]
+rl = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "gymnasium>=0.29", "stable-baselines3>=2.3"]
 all = ["yfinance>=0.2", "fastapi>=0.110", "uvicorn>=0.29"]
 
 [project.scripts]

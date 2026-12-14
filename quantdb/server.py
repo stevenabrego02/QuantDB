@@ -52,6 +52,13 @@ def datasets():
     return [{"id": k, "name": k.capitalize(), "description": v} for k, v in DATASETS.items()]
 
 
+@app.get("/api/brokers")
+def brokers():
+    from .execution import CommissionModel
+    return [{"id": b, "description": (getattr(CommissionModel, b).__doc__ or "").strip()}
+            for b in ("schwab", "ibkr", "tastytrade", "zero")]
+
+
 @app.get("/api/symbols")
 def symbols(q: str = ""):
     syms = set(DEFAULT_SYMBOLS)
@@ -133,6 +140,8 @@ class BacktestRequest(BaseModel):
     fees: float | None = None  # per option contract
     slippage: float | None = None  # 0 = mid, 1 = cross the spread
     parameters: dict = Field(default_factory=dict)  # read with Algorithm.get_parameter
+    broker: str | None = None  # fee preset: schwab (default), ibkr, tastytrade, zero
+    settlement: str | None = None  # close (default: never exercise), physical, cash
 
 
 def _summary(run: dict) -> dict:
@@ -148,7 +157,7 @@ def _worker(run_id: str, req: BacktestRequest) -> None:
 
     try:
         res = run_backtest(code=req.code, dataset=req.dataset, start=req.start, end=req.end, cash=req.cash,
-                           fees=req.fees, parameters=req.parameters, slippage=req.slippage, data_dir=DATA_DIR, progress=progress,
+                           fees=req.fees, parameters=req.parameters, broker=req.broker, settlement=req.settlement, slippage=req.slippage, data_dir=DATA_DIR, progress=progress,
                            should_stop=lambda: run.get("cancel_requested", False))
         run["result"] = res.to_dict()
         run["html"] = res.to_html()

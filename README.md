@@ -13,8 +13,8 @@ what QuantConnect does, for free. No required dependencies (pure Python); option
 | Pricing | Black-Scholes-Merton price, delta, gamma, theta, vega, rho; implied vol (Newton + bisection) |
 | Orders | Market, limit, multi-leg combo market/limit (net debit/credit), liquidate, cancel |
 | Fills | Mid + configurable fraction of the half-spread (`slippage` 0..1); equity slippage in bps |
-| Costs | Per-contract and per-share commissions, minimum per order, exercise fee |
-| Expiration | OCC-style auto exercise of ITM options with physical delivery (or cash settlement); assignment callback |
+| Costs | Broker presets (default **Charles Schwab / thinkorswim**: $0.65/contract, buy-to-close waiver at $0.05 or less, plus ORF, FINRA TAF and SEC fees); IBKR, tastytrade and zero-fee presets |
+| Expiration | Default: never exercise, options still held are sold/bought back on expiry day (or N days before). Optional OCC-style exercise/assignment into shares, or cash settlement |
 | Margin | Risk-based buying power check (worst loss at expiry over a price grid): cash-secured puts, covered calls, defined-risk spreads, naked shorts |
 | Strategies | `OptionStrategies`: covered call, protective put, straddle, strangle, vertical spreads, iron condor, iron butterfly, butterflies, calendar, custom |
 | Reports | Sharpe, Sortino, CAGR, max drawdown, Calmar, win rate, profit factor, alpha/beta vs benchmark, trade log, JSON export, self-contained HTML report |
@@ -70,7 +70,8 @@ read parameters inside the strategy with `self.get_parameter("name", default)`.
 
 * Decisions and fills both use end-of-day quotes (standard for EOD data).
 * European Black-Scholes is used for Greeks/IV on American options; early exercise is not modeled.
-* Default costs: $0.65/contract, fills at mid + half of the half-spread.
+* Default costs: Schwab schedule as of December 2026; fills at mid + half of the half-spread.
+* Early assignment of short options is not modeled.
 * Margin is a simplified risk-based model, not a broker's Reg-T or portfolio margin.
 * Options ITM by $0.01 or more at expiry are exercised/assigned.
 * DoltHub table/column names are taken from its public docs and were not reachable from the build environment.

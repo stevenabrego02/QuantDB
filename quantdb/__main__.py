@@ -21,6 +21,8 @@ def main(argv=None) -> None:
     r.add_argument("--slippage", type=float, help="0 = fill at mid, 1 = cross the spread")
     r.add_argument("--param", action="append", default=[], metavar="NAME=VALUE",
                    help="strategy parameter for get_parameter (repeatable)")
+    r.add_argument("--broker", choices=["schwab", "ibkr", "tastytrade", "zero"], help="fee preset (default schwab)")
+    r.add_argument("--settlement", choices=["close", "physical", "cash"], help="what happens at expiry")
     r.add_argument("--html", help="write an HTML report here")
     r.add_argument("--json", help="write full results as JSON here")
     s = sub.add_parser("serve", help="start the HTTP API for the web UI")
@@ -29,7 +31,7 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     if a.cmd == "run":
         res = run_backtest(a.strategy, dataset=a.dataset, start=a.start, end=a.end, cash=a.cash,
-                           fees=a.fee, slippage=a.slippage, data_dir=a.data_dir,
+                           fees=a.fee, slippage=a.slippage, data_dir=a.data_dir, broker=a.broker, settlement=a.settlement,
                            parameters=dict(p.split("=", 1) for p in a.param))
         print(res.summary())
         if a.html:

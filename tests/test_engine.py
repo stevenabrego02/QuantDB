@@ -102,6 +102,8 @@ def test_short_put_assigned_physically():
         def initialize(self):
             self.set_start_date(2024, 1, 2); self.set_end_date(2024, 1, 31); self.set_cash(50_000)
             self.add_option("XYZ")
+            self.set_settlement("physical")
+            self.set_commission_model(CommissionModel(per_contract=0.65))
             self.assigned = []
 
         def on_data(self, data):
@@ -128,6 +130,8 @@ def test_iron_condor_expires_worthless_keeps_credit():
         def initialize(self):
             self.set_start_date(2024, 1, 2); self.set_end_date(2024, 2, 20); self.set_cash(20_000)
             self.add_option("XYZ")
+            self.set_settlement("cash")
+            self.set_commission_model(CommissionModel(per_contract=0.65))
 
         def on_data(self, data):
             if not self.portfolio.invested and self.time.date() == date(2024, 1, 2):
@@ -193,3 +197,34 @@ def test_load_algorithm_class():
     assert cls.__name__ == "Foo"
     with pytest.raises(ValueError):
         load_algorithm_class("x = 1")
+
+
+def test_close_mode_never_exercises():
+    class A(Algorithm):
+        def initialize(self):
+            self.set_start_date(2024, 1, 2); self.set_end_date(2024, 1, 31)
+            self.add_option("XYZ")  # default settlement: close before expiry
+
+        def on_data(self, data):
+            if self.time.date() == date(2024, 1, 2):
+                ch = data.chains["XYZ"]
+                exp = ch.expiry_nearest_dte(10)
+                self.buy(OptionStrategies.straddle(ch, exp, 100), 1)  # one leg ends deep ITM
+
+    algo = A()
+    res = BacktestEngine(algo, flat_source([100] * 5 + [120] * 20), SyntheticChainSource()).run()
+    assert not algo.portfolio.invested and algo.portfolio["XYZ"].quantity == 0
+    closes = [o for o in res.orders if o.tag == "close before expiry"]
+    assert len(closes) == 1 and closes[0].status.value == "filled"
+    assert closes[0].fills[0].time.date() == date(2024, 1, 12)
+    assert len(res.trades) == 1
+    assert not any("assigned" in l["message"] or "exercised" in l["message"] for l in res.logs)
+
+
+def test_schwab_fees():
+    m = CommissionModel.schwab()
+    assert m.fee(C, 1, 2.00) == pytest.approx(0.65 + 0.002)
+    # selling: + FINRA TAF + SEC fee on $200 of proceeds
+    assert m.fee(C, -1, 2.00) == pytest.approx(0.65 + 0.002 + 0.00279 + 200 * 20.60 / 1e6, abs=1e-4)
+    assert m.fee(C, 2, 0.05, closing=True) == pytest.approx(2 * 0.002)  # buy-to-close waiver
+    assert m.fee("XYZ", 100, 50.0) == 0.0

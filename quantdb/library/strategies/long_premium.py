@@ -149,6 +149,7 @@ class DebitSpread(VolSignalMixin, LibraryStrategy):
 class PreEarningsRunup(LibraryStrategy):
     NAME = "pre_earnings_runup"
     STYLE = "event vol, long"
+    IN_SCOPE = False   # needs single stocks; the project universe is SPY and QQQ for now
     PREMIUM = "long"
     DESCRIPTION = ("Buy a straddle some days before earnings, while implied vol is still rising "
                    "into the event, and sell it before the announcement so the IV crush is never held.")

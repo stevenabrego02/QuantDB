@@ -4,7 +4,7 @@ Parameters are read with get_parameter, so the optimizer can inject them.
 Uses the offline "synthetic" dataset by default; pass dataset="dolthub" to
 EngineRunner for real end-of-day chains (needs network access to DoltHub).
 
-python examples/optimize_iron_condor.py
+python examples/optimize/iron_condor_walkforward.py
 """
 from quantdb import Algorithm, GBMSource, OptionStrategies, SyntheticChainSource
 from quantdb.optimize import EngineRunner, SearchSpace, guard_report, walk_forward

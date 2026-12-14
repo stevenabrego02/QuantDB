@@ -6,7 +6,7 @@
 4. train an RL allocator over short-vol / trend / tail-hedge / buy-and-hold
    sleeves and compare it with baselines on a held-out test window
 
-python examples/optimize_demo.py
+python examples/optimize/demo_synthetic.py
 """
 from functools import partial
 

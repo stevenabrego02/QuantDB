@@ -93,3 +93,9 @@ quantdb/
 examples/        iron condor, wheel, long straddle
 tests/
 ```
+
+## Strategy library
+
+`quantdb.library` ships 15 tunable options strategies (variance risk
+premium, delta-hedged straddles, implied vs realized, term structure, skew, dispersion,
+earnings vol, condors, spreads, covered calls, the wheel, plus long straddles, debit spreads and pre-earnings run-ups for small buy-to-open accounts). See [docs/strategies.md](docs/strategies.md).

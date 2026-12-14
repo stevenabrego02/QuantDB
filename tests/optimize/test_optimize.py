@@ -88,3 +88,12 @@ def test_robust_pick_prefers_plateau():
     sw = SweepResult(pd.DataFrame({"trial": range(41), "x": xs, "score": score}), param_names=["x"])
     assert sw.best_params["x"] == pytest.approx(0.9)
     assert robust_pick(sw, space)["x"] == pytest.approx(0.3, abs=0.05)
+
+
+def test_space_skips_untunable_params():
+    class Fake:
+        @staticmethod
+        def param_space():
+            return {"symbol": {"kind": "choice", "default": "SPY", "tunable": False},
+                    "delta": {"kind": "float", "low": 0.1, "high": 0.3, "default": 0.16, "tunable": True}}
+    assert list(SearchSpace.from_strategy(Fake).params) == ["delta"]

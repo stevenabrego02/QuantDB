@@ -118,7 +118,9 @@ class SearchSpace:
 
     @classmethod
     def from_dict(cls, raw: Mapping[str, Mapping[str, Any]], only: list[str] | None = None) -> "SearchSpace":
-        ps = {k: Param.from_dict(k, v) for k, v in raw.items() if only is None or k in only}
+        # library strategies mark settings like symbol/cash as tunable=False
+        ps = {k: Param.from_dict(k, v) for k, v in raw.items()
+              if (only is None or k in only) and v.get("tunable", True)}
         return cls(ps)
 
     def defaults(self) -> dict:

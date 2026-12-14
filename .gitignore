@@ -5,7 +5,6 @@ __pycache__/
 build/
 dist/
 .venv/
-.quantdb_cache/
 *.html
 !docs/**/*.html
 node_modules/

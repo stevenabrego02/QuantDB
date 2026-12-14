@@ -7,7 +7,7 @@ class LongStraddle(Algorithm):
         self.set_start_date(2022, 1, 1)
         self.set_end_date(2023, 12, 31)
         self.set_cash(50_000)
-        self.sym = self.add_option("SPY", lambda c: c.dte_between(35, 60).strikes_around(5))
+        self.sym = self.add_option(self.get_parameter("symbol", "SPY"), lambda c: c.dte_between(35, 60).strikes_around(5))
         self.opened = None
 
     def on_data(self, data):

@@ -8,7 +8,7 @@ class IronCondor(Algorithm):
         self.set_start_date(2022, 1, 1)
         self.set_end_date(2023, 12, 31)
         self.set_cash(100_000)
-        self.symbol = self.add_option("SPY", lambda c: c.dte_between(20, 50).strikes_around(40))
+        self.symbol = self.add_option(self.get_parameter("symbol", "SPY"), lambda c: c.dte_between(20, 50).strikes_around(40))
         self.credit = 0.0
         self.expiry = None
 

@@ -21,6 +21,7 @@ from typing import Callable
 from .algorithm import Algorithm
 from .data.models import Bar, OptionChain, OptionQuote, Slice
 from .data.sources import ChainSource, DataSource, GBMSource, SyntheticChainSource
+from .execution import CommissionModel
 from .greeks import bs_greeks
 from .instruments import OptionContract, Symbol, multiplier_of
 from .orders import Fill, Leg, Order, OrderStatus, OrderType
@@ -34,6 +35,8 @@ class EngineConfig:
     cash: float | None = None
     fees: float | None = None  # per option contract; overrides the algorithm's commission model
     slippage: float | None = None  # overrides the algorithm's fill model slippage
+    broker: str | None = None  # commission preset: schwab, ibkr, tastytrade, zero
+    settlement: str | None = None  # close, physical or cash
 
 
 class BacktestCancelled(Exception):
@@ -69,6 +72,13 @@ class BacktestEngine:
             algo.end_date = cfg.end
         if cfg.cash is not None:
             algo.set_cash(cfg.cash)
+        if cfg.broker:
+            preset = getattr(CommissionModel, cfg.broker.lower(), None)
+            if preset is None or cfg.broker.startswith("_") or cfg.broker == "fee":
+                raise ValueError(f"unknown broker {cfg.broker!r}")
+            algo.commission_model = preset()
+        if cfg.settlement:
+            algo.set_settlement(cfg.settlement, algo.close_days_before_expiry)
         if cfg.fees is not None:
             algo.commission_model.per_contract = cfg.fees
         if cfg.slippage is not None:
@@ -108,6 +118,7 @@ class BacktestEngine:
             except Exception as e:  # keep the run alive; surface the error in the log
                 self.log(f"on_data error: {type(e).__name__}: {e}", level="error")
                 raise
+            self._close_expiring(sl)
             self._settle_expirations(sl)
             self._update_marks(sl)
             pf = algo.portfolio
@@ -235,7 +246,9 @@ class BacktestEngine:
             return
         fills = []
         for (sym, qty), px in zip(legs, prices):
-            fee = algo.commission_model.fee(sym, qty)
+            pos = algo.portfolio.positions.get(sym)
+            closing = bool(pos and pos.quantity and (pos.quantity > 0) != (qty > 0))
+            fee = algo.commission_model.fee(sym, qty, px, closing)
             fills.append(Fill(sl.time, sym, qty, px, fee, order.id, order.tag))
         if algo.commission_model.min_per_order:
             total = sum(f.fee for f in fills)
@@ -254,7 +267,7 @@ class BacktestEngine:
     def _has_buying_power(self, legs: list[tuple[Symbol, int]], prices: list[float]) -> bool:
         pf = self.algo.portfolio
         cost = sum(q * px * multiplier_of(s) for (s, q), px in zip(legs, prices))
-        fees = sum(self.algo.commission_model.fee(s, q) for s, q in legs)
+        fees = sum(self.algo.commission_model.fee(s, q, px) for (s, q), px in zip(legs, prices))
         before = pf.margin_requirement()
         after = pf.margin_requirement(extra=legs)
         old_excess = pf.cash - before
@@ -268,6 +281,25 @@ class BacktestEngine:
         self.log(f"order {order.id} rejected: {why}", level="warning")
         self.algo.on_order_event(order)
         return order
+
+    def _close_expiring(self, sl: Slice) -> None:
+        """settlement == "close": trade out of options before expiry instead of exercising."""
+        algo = self.algo
+        if algo.settlement != "close":
+            return
+        today = sl.time.date()
+        expiring = [p for s, p in algo.portfolio.positions.items() if isinstance(s, OptionContract)
+                    and (s.expiry - today).days <= algo.close_days_before_expiry]
+        by_group: dict[int, list] = {}
+        for p in expiring:
+            by_group.setdefault(p.group, []).append(p)
+        for legs in by_group.values():
+            if len(legs) == 1:
+                order = Order([Leg(legs[0].symbol, 1)], -legs[0].quantity, OrderType.MARKET, sl.time, tag="close before expiry")
+            else:
+                order = Order([Leg(p.symbol, -p.quantity) for p in legs], 1, OrderType.COMBO_MARKET, sl.time,
+                              tag="close before expiry")
+            self.submit(order)
 
     def _settle_expirations(self, sl: Slice) -> None:
         algo, pf = self.algo, self.algo.portfolio

@@ -28,10 +28,16 @@ class Algorithm:
         self.option_filters: dict[str, ChainFilter] = {}
         self.benchmark: str | None = None
         self.fill_model = FillModel()
-        self.commission_model = CommissionModel()
+        self.commission_model = CommissionModel.schwab()
         self.risk_free_rate = 0.04
         self.margin_check = True
-        self.settlement = "physical"  # or "cash": ITM options at expiry settle for intrinsic value
+        # what happens to options still held at expiry:
+        #   "close"    - sell/buy them back at market `close_days_before_expiry` days before expiry
+        #                (default: never exercise or get assigned; matches trading the contract only)
+        #   "physical" - ITM options are exercised/assigned into shares (OCC auto-exercise)
+        #   "cash"     - ITM options settle for intrinsic value
+        self.settlement = "close"
+        self.close_days_before_expiry = 0
         self.portfolio = Portfolio(self.starting_cash)
         self.time: datetime | None = None
         self.parameters: dict = {}
@@ -72,6 +78,12 @@ class Algorithm:
 
     def set_commission_model(self, model: CommissionModel) -> None:
         self.commission_model = model
+
+    def set_settlement(self, mode: str, close_days_before_expiry: int = 0) -> None:
+        if mode not in ("close", "physical", "cash"):
+            raise ValueError("settlement must be 'close', 'physical' or 'cash'")
+        self.settlement = mode
+        self.close_days_before_expiry = close_days_before_expiry
 
     def set_risk_free_rate(self, rate: float) -> None:
         self.risk_free_rate = rate

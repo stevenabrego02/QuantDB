@@ -7,6 +7,7 @@ class Wheel(Algorithm):
         self.set_start_date(2022, 1, 1)
         self.set_end_date(2023, 12, 31)
         self.set_cash(100_000)
+        self.set_settlement("physical")  # the wheel needs assignment into shares
         self.sym = self.add_option("SPY", lambda c: c.dte_between(25, 45).strikes_around(30))
 
     def on_data(self, data):

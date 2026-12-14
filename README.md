@@ -66,6 +66,14 @@ read parameters inside the strategy with `self.get_parameter("name", default)`.
 * **csv**: bring your own: `<dir>/SPY.csv` (date, open, high, low, close, volume) and
   `<dir>/SPY_options.csv` (date, expiration, strike, right, bid, ask, optional iv/Greeks).
 
+## News, events and regime signals
+
+`quantdb.signals` adds what a discretionary or quant desk watches besides price: scheduled events
+(FOMC, CPI, jobs report, OPEX, earnings), VIX level and term structure, credit and policy
+uncertainty, global events (GDELT, geopolitical risk) and headline sentiment. Everything is stored
+point-in-time, read in strategies as `self.signals`, fed to the optimizer/RL allocator as features,
+and tested for out-of-sample value. See [docs/signals.md](docs/signals.md).
+
 ## Assumptions to review (marked GUESS in the code)
 
 * Decisions and fills both use end-of-day quotes (standard for EOD data).
@@ -90,6 +98,8 @@ quantdb/
   results.py     statistics, JSON and HTML reports
   runner.py      run_backtest(), dataset selection
   server.py      FastAPI HTTP API
+  optimize/      parameter search, walk-forward, overfitting guards, RL allocation
+  signals/       point-in-time news, events and regime signals (docs/signals.md)
 examples/        iron condor, wheel, long straddle
 tests/
 ```

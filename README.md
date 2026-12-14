@@ -1,0 +1,94 @@
+# QuantDB
+
+An open source, event-driven **options backtesting engine** in Python, aiming at the core of
+what QuantConnect does, for free. No required dependencies (pure Python); optional
+`yfinance` for prices and `fastapi` for the HTTP API.
+
+## What's in v0.1
+
+| Area | What it does |
+| --- | --- |
+| Event loop | Daily `on_data(slice)` loop with bars + option chains, resting limit orders, expiry settlement, equity / drawdown / Greeks recorded every step |
+| Option chains | Filter by DTE, strikes around ATM, delta, expiry; IV and Greeks computed from mid when a source lacks them |
+| Pricing | Black-Scholes-Merton price, delta, gamma, theta, vega, rho; implied vol (Newton + bisection) |
+| Orders | Market, limit, multi-leg combo market/limit (net debit/credit), liquidate, cancel |
+| Fills | Mid + configurable fraction of the half-spread (`slippage` 0..1); equity slippage in bps |
+| Costs | Per-contract and per-share commissions, minimum per order, exercise fee |
+| Expiration | OCC-style auto exercise of ITM options with physical delivery (or cash settlement); assignment callback |
+| Margin | Risk-based buying power check (worst loss at expiry over a price grid): cash-secured puts, covered calls, defined-risk spreads, naked shorts |
+| Strategies | `OptionStrategies`: covered call, protective put, straddle, strangle, vertical spreads, iron condor, iron butterfly, butterflies, calendar, custom |
+| Reports | Sharpe, Sortino, CAGR, max drawdown, Calmar, win rate, profit factor, alpha/beta vs benchmark, trade log, JSON export, self-contained HTML report |
+| Data | Yahoo prices, DoltHub free historical chains, your own CSVs, or modeled (synthetic) chains |
+| API | FastAPI server for the web UI (`python -m quantdb serve`), see `docs/api.md` |
+
+## Quick start
+
+```bash
+pip install -e ".[all,dev]"
+python -m quantdb run examples/iron_condor.py --html report.html          # offline, synthetic data
+python -m quantdb run examples/wheel.py --dataset yahoo --start 2022-01-01  # real SPY prices, modeled chains
+python -m quantdb run examples/iron_condor.py --dataset dolthub            # real EOD chains (slow first run, cached)
+python -m quantdb serve                                                     # HTTP API on 127.0.0.1:8000
+pytest
+```
+
+## Writing a strategy
+
+```python
+from quantdb import Algorithm, OptionStrategies, OptionRight
+
+class ShortPut(Algorithm):
+    def initialize(self):
+        self.set_start_date(2023, 1, 1)
+        self.set_end_date(2023, 12, 31)
+        self.set_cash(100_000)
+        self.spy = self.add_option("SPY", lambda c: c.dte_between(20, 45).strikes_around(20))
+
+    def on_data(self, data):
+        if self.portfolio.invested:
+            return
+        chain = data.chains[self.spy]
+        put = chain.nearest_delta(-0.25, OptionRight.PUT, chain.expiry_nearest_dte(30))
+        self.market_order(put.contract, -1)
+```
+
+Run it from Python with `run_backtest(ShortPut, start=..., end=..., parameters={...})`;
+read parameters inside the strategy with `self.get_parameter("name", default)`.
+
+## Data sources (all free)
+
+* **synthetic**: GBM prices + modeled chains. Offline; for tests and demos.
+* **yahoo**: real daily prices from Yahoo Finance via `yfinance`, with chains modeled by
+  Black-Scholes using trailing realized vol x a premium plus put skew. Yahoo has no
+  historical option chains, so these are a model, not market quotes.
+* **dolthub**: real end-of-day chains (bid/ask/IV/Greeks) from the public DoltHub
+  `post-no-preference/options` database, roughly 2019 onward, cached under `.quantdb_cache/`.
+* **csv**: bring your own: `<dir>/SPY.csv` (date, open, high, low, close, volume) and
+  `<dir>/SPY_options.csv` (date, expiration, strike, right, bid, ask, optional iv/Greeks).
+
+## Assumptions to review (marked GUESS in the code)
+
+* Decisions and fills both use end-of-day quotes (standard for EOD data).
+* European Black-Scholes is used for Greeks/IV on American options; early exercise is not modeled.
+* Default costs: $0.65/contract, fills at mid + half of the half-spread.
+* Margin is a simplified risk-based model, not a broker's Reg-T or portfolio margin.
+* Options ITM by $0.01 or more at expiry are exercised/assigned.
+* DoltHub table/column names are taken from its public docs and were not reachable from the build environment.
+
+## Layout
+
+```
+quantdb/
+  algorithm.py   Algorithm base class (QuantConnect-style API)
+  engine.py      event loop, order handling, expiry settlement
+  greeks.py      Black-Scholes, Greeks, implied vol
+  data/          Bar, OptionQuote, OptionChain, Slice; data sources
+  execution.py   fill/slippage and commission models
+  portfolio.py   cash, positions, trade grouping, margin
+  strategies.py  multi-leg builders
+  results.py     statistics, JSON and HTML reports
+  runner.py      run_backtest(), dataset selection
+  server.py      FastAPI HTTP API
+examples/        iron condor, wheel, long straddle
+tests/
+```

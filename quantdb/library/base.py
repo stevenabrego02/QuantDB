@@ -69,6 +69,7 @@ class LibraryStrategy(C.Algorithm, Tunable):
     STYLE = ""         # short label, e.g. "short vol", "relative value"
     PREMIUM = "short"  # short | long | mixed: whether it mainly sells or buys options
     IN_SCOPE = True    # False: needs single stocks, outside the SPY/QQQ universe for now
+    TRADE_AT_OPEN = False  # True: also get an on_open() step at each day's open (overnight, 0DTE)
 
     PARAMS = {
         "symbol": Param("SPY", kind="choice", choices=["SPY", "QQQ"], tunable=False,
@@ -111,6 +112,8 @@ class LibraryStrategy(C.Algorithm, Tunable):
             self.set_cash(self.p.cash)
         except Exception:
             pass
+        if self.TRADE_AT_OPEN:
+            self.trade_at_open = True
         if self.p.margin_model != "engine" and callable(getattr(self, "set_margin_model", None)):
             self.set_margin_model(self.p.margin_model)
         lo, hi = self.option_window()
@@ -135,6 +138,11 @@ class LibraryStrategy(C.Algorithm, Tunable):
             self.initialize()
         self.today = C.current_date(self, data)
         self.data = data
+        if getattr(data, "session", "close") == "open":
+            # extra open step (TRADE_AT_OPEN strategies): open prices only, no history update
+            self._mark_book(data)
+            self.on_open(data)
+            return
         for sym in self.underlyings():
             ohlc = C.bar_ohlc(data, sym)
             if ohlc:
@@ -148,6 +156,8 @@ class LibraryStrategy(C.Algorithm, Tunable):
         self._rehedge(data)
 
     # ------------------------------------------------------------- subclass API
+    def on_open(self, data) -> None:
+        """Called at each day's open when TRADE_AT_OPEN is set (bars hold open prices only)."""
     def signal_update(self, data) -> None:
         """Update rolling signals. Called once per day before exits/entries."""
 

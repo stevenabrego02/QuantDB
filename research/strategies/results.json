@@ -1,0 +1,6287 @@
+{
+ "calendar_spread:QQQ": {
+  "name": "calendar_spread",
+  "symbol": "QQQ",
+  "chosen": {
+   "structure": "diagonal"
+  },
+  "chosen_variant": 2,
+  "deflated_sharpe_is": 0.10972449109546373,
+  "is": {
+   "n": 275,
+   "trades_per_year": 55.067845394736835,
+   "ev_ret": -0.0017633761572110969,
+   "ev_ret_ci": [
+    -0.03547946570181533,
+    0.031353986002122095
+   ],
+   "median_ret": 0.11176765149995764,
+   "ev_usd_per_unit": -19.60604342265505,
+   "win_rate": 0.6654545454545454,
+   "max_loss_ret": -0.8290641420995347,
+   "max_loss_usd_per_unit": -1078.9848,
+   "best_ret": 0.4331773247713983,
+   "avg_hold_days": 8.854545454545455,
+   "unit_cost_median": 721.30985,
+   "kelly": 0.0,
+   "log_growth_half_kelly_per_year": 0.0,
+   "sharpe_per_trade": -0.0060735297514712735
+  },
+  "oos": {
+   "n": 185,
+   "trades_per_year": 46.92447916666667,
+   "ev_ret": -0.00991418099712344,
+   "ev_ret_ci": [
+    -0.056100303564213,
+    0.03366890043168491
+   ],
+   "median_ret": 0.1262815880858975,
+   "ev_usd_per_unit": -41.37344351351343,
+   "win_rate": 0.6486486486486487,
+   "max_loss_ret": -0.917033493168037,
+   "max_loss_usd_per_unit": -2428.9813999999997,
+   "best_ret": 0.40591276075682864,
+   "avg_hold_days": 9.135135135135135,
+   "unit_cost_median": 1342.3129,
+   "kelly": 0.0,
+   "log_growth_half_kelly_per_year": 0.0,
+   "sharpe_per_trade": -0.0315357319389003
+  },
+  "sizing_5k": {
+   "kelly": 0.0,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.0,
+   "kelly_boot_p75": 0.051250000000000004,
+   "p_mean_positive": 0.345,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0,
+   "min_fraction_for_one_contract": 0.45396332999999994,
+   "unit_cost": 2269.8166499999998,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   }
+  },
+  "unit_cost_today": 2269.8166499999998,
+  "unit_cost_pct_of_5k": 0.45396332999999994,
+  "affordable": {
+   "variant": 1,
+   "overrides": {
+    "min_term_ratio": 0.8
+   },
+   "unit_cost_today": 1308.3213999999998,
+   "is": {
+    "n": 193,
+    "trades_per_year": 38.647615131578945,
+    "ev_ret": -0.023815512624082456,
+    "ev_ret_ci": [
+     -0.06584530398824867,
+     0.01726513271347457
+    ],
+    "median_ret": 0.04860990392948631,
+    "ev_usd_per_unit": -11.446437282259994,
+    "win_rate": 0.5647668393782384,
+    "max_loss_ret": -0.9226033228076164,
+    "max_loss_usd_per_unit": -630.9762000000001,
+    "best_ret": 0.6468963106065662,
+    "avg_hold_days": 7.7927461139896375,
+    "unit_cost_median": 343.30974000000003,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.07855170735504838
+   },
+   "oos": {
+    "n": 126,
+    "trades_per_year": 31.959375,
+    "ev_ret": -0.06018533094549589,
+    "ev_ret_ci": [
+     -0.11312364700082794,
+     -0.0068315686836927575
+    ],
+    "median_ret": 0.023729952135138663,
+    "ev_usd_per_unit": -66.43806666666653,
+    "win_rate": 0.5079365079365079,
+    "max_loss_ret": -0.9462506230086867,
+    "max_loss_usd_per_unit": -1343.9836999999998,
+    "best_ret": 0.38126817240976013,
+    "avg_hold_days": 7.928571428571429,
+    "unit_cost_median": 817.3188749999999,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.19500764129932993
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1283.3294,
+    "is": {
+     "n": 131,
+     "trades_per_year": 26.232319078947366,
+     "ev_ret": -0.04943261461148673,
+     "ev_ret_ci": [
+      -0.10498387795340473,
+      0.004435474513382726
+     ],
+     "median_ret": 0.028721974147559472,
+     "ev_usd_per_unit": -20.04648374348715,
+     "win_rate": 0.5190839694656488,
+     "max_loss_ret": -0.9226033228076164,
+     "max_loss_usd_per_unit": -468.97876666666644,
+     "best_ret": 0.6468963106065662,
+     "avg_hold_days": 7.778625954198473,
+     "unit_cost_median": 325.3123999999999,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.15203978011931532
+    },
+    "oos": {
+     "n": 97,
+     "trades_per_year": 24.603645833333335,
+     "ev_ret": -0.03280057434077833,
+     "ev_ret_ci": [
+      -0.09225873473541767,
+      0.02475509987087364
+     ],
+     "median_ret": 0.051637739183317995,
+     "ev_usd_per_unit": -38.225186769759326,
+     "win_rate": 0.5463917525773195,
+     "max_loss_ret": -0.9462506230086867,
+     "max_loss_usd_per_unit": -1343.9836999999998,
+     "best_ret": 0.38126817240976013,
+     "avg_hold_days": 7.979381443298969,
+     "unit_cost_median": 778.31785,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.107854044251829
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "min_term_ratio": 0.8
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1308.3213999999998,
+    "is": {
+     "n": 193,
+     "trades_per_year": 38.647615131578945,
+     "ev_ret": -0.023815512624082456,
+     "ev_ret_ci": [
+      -0.06584530398824867,
+      0.01726513271347457
+     ],
+     "median_ret": 0.04860990392948631,
+     "ev_usd_per_unit": -11.446437282259994,
+     "win_rate": 0.5647668393782384,
+     "max_loss_ret": -0.9226033228076164,
+     "max_loss_usd_per_unit": -630.9762000000001,
+     "best_ret": 0.6468963106065662,
+     "avg_hold_days": 7.7927461139896375,
+     "unit_cost_median": 343.30974000000003,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.07855170735504838
+    },
+    "oos": {
+     "n": 126,
+     "trades_per_year": 31.959375,
+     "ev_ret": -0.06018533094549589,
+     "ev_ret_ci": [
+      -0.11312364700082794,
+      -0.0068315686836927575
+     ],
+     "median_ret": 0.023729952135138663,
+     "ev_usd_per_unit": -66.43806666666653,
+     "win_rate": 0.5079365079365079,
+     "max_loss_ret": -0.9462506230086867,
+     "max_loss_usd_per_unit": -1343.9836999999998,
+     "best_ret": 0.38126817240976013,
+     "avg_hold_days": 7.928571428571429,
+     "unit_cost_median": 817.3188749999999,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.19500764129932993
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "structure": "diagonal"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2269.8166499999998,
+    "is": {
+     "n": 275,
+     "trades_per_year": 55.067845394736835,
+     "ev_ret": -0.0017633761572110969,
+     "ev_ret_ci": [
+      -0.03547946570181533,
+      0.031353986002122095
+     ],
+     "median_ret": 0.11176765149995764,
+     "ev_usd_per_unit": -19.60604342265505,
+     "win_rate": 0.6654545454545454,
+     "max_loss_ret": -0.8290641420995347,
+     "max_loss_usd_per_unit": -1078.9848,
+     "best_ret": 0.4331773247713983,
+     "avg_hold_days": 8.854545454545455,
+     "unit_cost_median": 721.30985,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.0060735297514712735
+    },
+    "oos": {
+     "n": 185,
+     "trades_per_year": 46.92447916666667,
+     "ev_ret": -0.00991418099712344,
+     "ev_ret_ci": [
+      -0.056100303564213,
+      0.03366890043168491
+     ],
+     "median_ret": 0.1262815880858975,
+     "ev_usd_per_unit": -41.37344351351343,
+     "win_rate": 0.6486486486486487,
+     "max_loss_ret": -0.917033493168037,
+     "max_loss_usd_per_unit": -2428.9813999999997,
+     "best_ret": 0.40591276075682864,
+     "avg_hold_days": 9.135135135135135,
+     "unit_cost_median": 1342.3129,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.0315357319389003
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "option_type": "put"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1099.3256,
+    "is": {
+     "n": 131,
+     "trades_per_year": 26.232319078947366,
+     "ev_ret": -0.046694788662802536,
+     "ev_ret_ci": [
+      -0.10882711527533175,
+      0.012944780517217098
+     ],
+     "median_ret": 0.042315201472872044,
+     "ev_usd_per_unit": -20.156604126681167,
+     "win_rate": 0.5419847328244275,
+     "max_loss_ret": -0.980949141049685,
+     "max_loss_usd_per_unit": -481.6814000000001,
+     "best_ret": 0.6284944983655703,
+     "avg_hold_days": 7.6183206106870225,
+     "unit_cost_median": 298.31183333333325,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.13144768191896067
+    },
+    "oos": {
+     "n": 97,
+     "trades_per_year": 24.603645833333335,
+     "ev_ret": -0.011664888123271626,
+     "ev_ret_ci": [
+      -0.08305340188750823,
+      0.059801289792116324
+     ],
+     "median_ret": 0.09341272165768259,
+     "ev_usd_per_unit": -19.851131116838424,
+     "win_rate": 0.5773195876288659,
+     "max_loss_ret": -0.8892190999686356,
+     "max_loss_usd_per_unit": -1015.7492999999995,
+     "best_ret": 0.5239358024523396,
+     "avg_hold_days": 7.793814432989691,
+     "unit_cost_median": 598.3166666666667,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.03153910332965829
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "min_term_ratio": 1.0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1413.3337,
+    "is": {
+     "n": 55,
+     "trades_per_year": 11.013569078947368,
+     "ev_ret": -0.03991038445423663,
+     "ev_ret_ci": [
+      -0.1386419882236438,
+      0.049795624144758355
+     ],
+     "median_ret": 0.06626102235048291,
+     "ev_usd_per_unit": -13.255160448051845,
+     "win_rate": 0.5818181818181818,
+     "max_loss_ret": -0.9226033228076164,
+     "max_loss_usd_per_unit": -468.97876666666644,
+     "best_ret": 0.5174050294987127,
+     "avg_hold_days": 7.581818181818182,
+     "unit_cost_median": 295.3116333333332,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.10848645928458248
+    },
+    "oos": {
+     "n": 35,
+     "trades_per_year": 8.877604166666668,
+     "ev_ret": -0.045498652198262955,
+     "ev_ret_ci": [
+      -0.15094912122908966,
+      0.05237082354434006
+     ],
+     "median_ret": -0.007507037494845197,
+     "ev_usd_per_unit": -21.740726190476092,
+     "win_rate": 0.4857142857142857,
+     "max_loss_ret": -0.6614704978336889,
+     "max_loss_usd_per_unit": -721.9977999999996,
+     "best_ret": 0.36454902635592484,
+     "avg_hold_days": 8.142857142857142,
+     "unit_cost_median": 664.31665,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.147298672481494
+    }
+   }
+  ]
+ },
+ "calendar_spread:SPY": {
+  "name": "calendar_spread",
+  "symbol": "SPY",
+  "chosen": {
+   "structure": "diagonal"
+  },
+  "chosen_variant": 2,
+  "deflated_sharpe_is": 0.34269623830043694,
+  "is": {
+   "n": 268,
+   "trades_per_year": 53.66611842105263,
+   "ev_ret": 0.022928260978912627,
+   "ev_ret_ci": [
+    -0.01035274181144307,
+    0.05521747668813034
+   ],
+   "median_ret": 0.12954653528069818,
+   "ev_usd_per_unit": -4.141768434464506,
+   "win_rate": 0.7164179104477612,
+   "max_loss_ret": -0.8457499974329777,
+   "max_loss_usd_per_unit": -1683.9953,
+   "best_ret": 0.37895333156762673,
+   "avg_hold_days": 9.097014925373134,
+   "unit_cost_median": 871.3112,
+   "kelly": 0.27,
+   "log_growth_half_kelly_per_year": 0.12767477001315386,
+   "sharpe_per_trade": 0.08310749545709033
+  },
+  "oos": {
+   "n": 184,
+   "trades_per_year": 46.670833333333334,
+   "ev_ret": 0.0062510624371163205,
+   "ev_ret_ci": [
+    -0.03477327609981642,
+    0.04689461030702441
+   ],
+   "median_ret": 0.12033877840887644,
+   "ev_usd_per_unit": -2.303739764492676,
+   "win_rate": 0.6684782608695652,
+   "max_loss_ret": -0.8159401589021751,
+   "max_loss_usd_per_unit": -1483.9905999999994,
+   "best_ret": 0.3365733685199244,
+   "avg_hold_days": 9.418478260869565,
+   "unit_cost_median": 1264.3123999999998,
+   "kelly": 0.075,
+   "log_growth_half_kelly_per_year": 0.008263809043338788,
+   "sharpe_per_trade": 0.021918492722122845
+  },
+  "sizing_5k": {
+   "kelly": 0.075,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.0775,
+   "kelly_boot_p75": 0.25,
+   "p_mean_positive": 0.65,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0375,
+   "min_fraction_for_one_contract": 0.36846293,
+   "unit_cost": 1842.31465,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0375,
+    "risk_per_trade": 187.5,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 1.1720742069593102,
+    "growth_per_trade": 0.00017706581290967852,
+    "median_growth_per_year": 0.00829804856459293
+   }
+  },
+  "unit_cost_today": 1842.31465,
+  "unit_cost_pct_of_5k": 0.36846293,
+  "affordable": {
+   "variant": 1,
+   "overrides": {
+    "min_term_ratio": 0.8
+   },
+   "unit_cost_today": 1003.3195,
+   "is": {
+    "n": 176,
+    "trades_per_year": 35.243421052631575,
+    "ev_ret": -0.014256706765367886,
+    "ev_ret_ci": [
+     -0.05939070757275472,
+     0.029140565184032016
+    ],
+    "median_ret": 0.03420265791875198,
+    "ev_usd_per_unit": -10.843829242424182,
+    "win_rate": 0.5397727272727273,
+    "max_loss_ret": -0.7077757459165486,
+    "max_loss_usd_per_unit": -530.0011999999999,
+    "best_ret": 0.4482166543819244,
+    "avg_hold_days": 7.943181818181818,
+    "unit_cost_median": 387.8131974999999,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.04792844176214247
+   },
+   "oos": {
+    "n": 124,
+    "trades_per_year": 31.452083333333334,
+    "ev_ret": -0.027201956704856468,
+    "ev_ret_ci": [
+     -0.07911200173707071,
+     0.02124199295463442
+    ],
+    "median_ret": 0.030657198863426924,
+    "ev_usd_per_unit": -27.343552688171965,
+    "win_rate": 0.532258064516129,
+    "max_loss_ret": -0.8757328407642532,
+    "max_loss_usd_per_unit": -699.9834999999998,
+    "best_ret": 0.4456724995369147,
+    "avg_hold_days": 8.016129032258064,
+    "unit_cost_median": 730.31745,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.09555553133002206
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1054.32685,
+    "is": {
+     "n": 138,
+     "trades_per_year": 27.63404605263158,
+     "ev_ret": -0.030085026266888894,
+     "ev_ret_ci": [
+      -0.08213928586091648,
+      0.022840021800155045
+     ],
+     "median_ret": 0.0060365256605695175,
+     "ev_usd_per_unit": -19.681484424315556,
+     "win_rate": 0.5072463768115942,
+     "max_loss_ret": -0.7077757459165486,
+     "max_loss_usd_per_unit": -530.0011999999999,
+     "best_ret": 0.4482167492834952,
+     "avg_hold_days": 7.963768115942029,
+     "unit_cost_median": 396.8143625,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.09510775451985079
+    },
+    "oos": {
+     "n": 100,
+     "trades_per_year": 25.364583333333336,
+     "ev_ret": -0.03269599977845936,
+     "ev_ret_ci": [
+      -0.09009452119527538,
+      0.023507218956445357
+     ],
+     "median_ret": 0.006676489038394885,
+     "ev_usd_per_unit": -34.06229983333325,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.8757328407642532,
+     "max_loss_usd_per_unit": -699.9834999999998,
+     "best_ret": 0.4456724995369147,
+     "avg_hold_days": 8.04,
+     "unit_cost_median": 632.8174,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.11087928421746636
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "min_term_ratio": 0.8
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1003.3195,
+    "is": {
+     "n": 176,
+     "trades_per_year": 35.243421052631575,
+     "ev_ret": -0.014256706765367886,
+     "ev_ret_ci": [
+      -0.05939070757275472,
+      0.029140565184032016
+     ],
+     "median_ret": 0.03420265791875198,
+     "ev_usd_per_unit": -10.843829242424182,
+     "win_rate": 0.5397727272727273,
+     "max_loss_ret": -0.7077757459165486,
+     "max_loss_usd_per_unit": -530.0011999999999,
+     "best_ret": 0.4482166543819244,
+     "avg_hold_days": 7.943181818181818,
+     "unit_cost_median": 387.8131974999999,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.04792844176214247
+    },
+    "oos": {
+     "n": 124,
+     "trades_per_year": 31.452083333333334,
+     "ev_ret": -0.027201956704856468,
+     "ev_ret_ci": [
+      -0.07911200173707071,
+      0.02124199295463442
+     ],
+     "median_ret": 0.030657198863426924,
+     "ev_usd_per_unit": -27.343552688171965,
+     "win_rate": 0.532258064516129,
+     "max_loss_ret": -0.8757328407642532,
+     "max_loss_usd_per_unit": -699.9834999999998,
+     "best_ret": 0.4456724995369147,
+     "avg_hold_days": 8.016129032258064,
+     "unit_cost_median": 730.31745,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.09555553133002206
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "structure": "diagonal"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1842.31465,
+    "is": {
+     "n": 268,
+     "trades_per_year": 53.66611842105263,
+     "ev_ret": 0.022928260978912627,
+     "ev_ret_ci": [
+      -0.01035274181144307,
+      0.05521747668813034
+     ],
+     "median_ret": 0.12954653528069818,
+     "ev_usd_per_unit": -4.141768434464506,
+     "win_rate": 0.7164179104477612,
+     "max_loss_ret": -0.8457499974329777,
+     "max_loss_usd_per_unit": -1683.9953,
+     "best_ret": 0.37895333156762673,
+     "avg_hold_days": 9.097014925373134,
+     "unit_cost_median": 871.3112,
+     "kelly": 0.27,
+     "log_growth_half_kelly_per_year": 0.12767477001315386,
+     "sharpe_per_trade": 0.08310749545709033
+    },
+    "oos": {
+     "n": 184,
+     "trades_per_year": 46.670833333333334,
+     "ev_ret": 0.0062510624371163205,
+     "ev_ret_ci": [
+      -0.03477327609981642,
+      0.04689461030702441
+     ],
+     "median_ret": 0.12033877840887644,
+     "ev_usd_per_unit": -2.303739764492676,
+     "win_rate": 0.6684782608695652,
+     "max_loss_ret": -0.8159401589021751,
+     "max_loss_usd_per_unit": -1483.9905999999994,
+     "best_ret": 0.3365733685199244,
+     "avg_hold_days": 9.418478260869565,
+     "unit_cost_median": 1264.3123999999998,
+     "kelly": 0.075,
+     "log_growth_half_kelly_per_year": 0.008263809043338788,
+     "sharpe_per_trade": 0.021918492722122845
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "option_type": "put"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 894.3252499999999,
+    "is": {
+     "n": 138,
+     "trades_per_year": 27.63404605263158,
+     "ev_ret": -0.030245274672329202,
+     "ev_ret_ci": [
+      -0.08294335757107206,
+      0.024269914213026076
+     ],
+     "median_ret": 0.01407002891449768,
+     "ev_usd_per_unit": -18.338602596043206,
+     "win_rate": 0.5072463768115942,
+     "max_loss_ret": -0.7629735009766891,
+     "max_loss_usd_per_unit": -540.6873999999998,
+     "best_ret": 0.5438715340925853,
+     "avg_hold_days": 7.905797101449275,
+     "unit_cost_median": 386.31431000000003,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.09321037434561653
+    },
+    "oos": {
+     "n": 100,
+     "trades_per_year": 25.364583333333336,
+     "ev_ret": 0.009465859301986764,
+     "ev_ret_ci": [
+      -0.06127352087437753,
+      0.07802850171070115
+     ],
+     "median_ret": 0.09872056618345987,
+     "ev_usd_per_unit": -10.781297949999939,
+     "win_rate": 0.57,
+     "max_loss_ret": -1.1462087889476855,
+     "max_loss_usd_per_unit": -716.7492666666676,
+     "best_ret": 0.5911538625598309,
+     "avg_hold_days": 7.36,
+     "unit_cost_median": 480.31567500000006,
+     "kelly": 0.075,
+     "log_growth_half_kelly_per_year": 0.006722235791188931,
+     "sharpe_per_trade": 0.026437432464323788
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "min_term_ratio": 1.0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1103.3271999999997,
+    "is": {
+     "n": 52,
+     "trades_per_year": 10.412828947368421,
+     "ev_ret": -0.05903584755751255,
+     "ev_ret_ci": [
+      -0.15792075648912343,
+      0.03626304201517517
+     ],
+     "median_ret": 0.03825658157625157,
+     "ev_usd_per_unit": -25.869192518314968,
+     "win_rate": 0.5384615384615384,
+     "max_loss_ret": -0.7077757459165486,
+     "max_loss_usd_per_unit": -530.0011999999999,
+     "best_ret": 0.424019459863902,
+     "avg_hold_days": 7.980769230769231,
+     "unit_cost_median": 371.3137,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.16341985119136912
+    },
+    "oos": {
+     "n": 28,
+     "trades_per_year": 7.102083333333334,
+     "ev_ret": -0.06163321308722033,
+     "ev_ret_ci": [
+      -0.18960845199087978,
+      0.06104242963399072
+     ],
+     "median_ret": 0.008504674832102804,
+     "ev_usd_per_unit": -61.06726845238082,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.8757328407642532,
+     "max_loss_usd_per_unit": -685.9804499999997,
+     "best_ret": 0.4456724995369147,
+     "avg_hold_days": 7.892857142857143,
+     "unit_cost_median": 660.3190666666667,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.17768575101585812
+    }
+   }
+  ]
+ },
+ "dealer_gamma:QQQ": {
+  "name": "dealer_gamma",
+  "symbol": "QQQ",
+  "chosen": {
+   "max_dte": 2
+  },
+  "chosen_variant": 4,
+  "deflated_sharpe_is": 0.989861476276504,
+  "is": {
+   "n": 559,
+   "trades_per_year": 111.93791118421052,
+   "ev_ret": 0.28629827108794675,
+   "ev_ret_ci": [
+    0.1348682596400164,
+    0.44198707762421136
+   ],
+   "median_ret": -0.47516681727049376,
+   "ev_usd_per_unit": 26.266806529517,
+   "win_rate": 0.40966010733452596,
+   "max_loss_ret": -1.0178918169209432,
+   "max_loss_usd_per_unit": -272.8068,
+   "best_ret": 12.101912406614623,
+   "avg_hold_days": 0.0,
+   "unit_cost_median": 82.65199999999999,
+   "kelly": 0.125,
+   "log_growth_half_kelly_per_year": 1.3774533662611574,
+   "sharpe_per_trade": 0.1578685133655979
+  },
+  "oos": {
+   "n": 415,
+   "trades_per_year": 105.26302083333334,
+   "ev_ret": 0.004322432433615925,
+   "ev_ret_ci": [
+    -0.1634374044497841,
+    0.18192630090700088
+   ],
+   "median_ret": -0.9764666037811585,
+   "ev_usd_per_unit": 1.7588196144578392,
+   "win_rate": 0.28674698795180725,
+   "max_loss_ret": -1.0026392961876833,
+   "max_loss_usd_per_unit": -608.8068,
+   "best_ret": 14.416547265674799,
+   "avg_hold_days": 0.0,
+   "unit_cost_median": 123.652,
+   "kelly": 0.0,
+   "log_growth_half_kelly_per_year": 0.0,
+   "sharpe_per_trade": 0.002404385497794175
+  },
+  "sizing_5k": {
+   "kelly": 0.0,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.0,
+   "kelly_boot_p75": 0.02,
+   "p_mean_positive": 0.4975,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0,
+   "min_fraction_for_one_contract": 0.04133039999999999,
+   "unit_cost": 206.65199999999996,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   }
+  },
+  "unit_cost_today": 206.65199999999996,
+  "unit_cost_pct_of_5k": 0.04133039999999999,
+  "affordable": {
+   "variant": 4,
+   "overrides": {
+    "max_dte": 2
+   },
+   "unit_cost_today": 206.65199999999996,
+   "is": {
+    "n": 559,
+    "trades_per_year": 111.93791118421052,
+    "ev_ret": 0.28629827108794675,
+    "ev_ret_ci": [
+     0.1348682596400164,
+     0.44198707762421136
+    ],
+    "median_ret": -0.47516681727049376,
+    "ev_usd_per_unit": 26.266806529517,
+    "win_rate": 0.40966010733452596,
+    "max_loss_ret": -1.0178918169209432,
+    "max_loss_usd_per_unit": -272.8068,
+    "best_ret": 12.101912406614623,
+    "avg_hold_days": 0.0,
+    "unit_cost_median": 82.65199999999999,
+    "kelly": 0.125,
+    "log_growth_half_kelly_per_year": 1.3774533662611574,
+    "sharpe_per_trade": 0.1578685133655979
+   },
+   "oos": {
+    "n": 415,
+    "trades_per_year": 105.26302083333334,
+    "ev_ret": 0.004322432433615925,
+    "ev_ret_ci": [
+     -0.1634374044497841,
+     0.18192630090700088
+    ],
+    "median_ret": -0.9764666037811585,
+    "ev_usd_per_unit": 1.7588196144578392,
+    "win_rate": 0.28674698795180725,
+    "max_loss_ret": -1.0026392961876833,
+    "max_loss_usd_per_unit": -608.8068,
+    "best_ret": 14.416547265674799,
+    "avg_hold_days": 0.0,
+    "unit_cost_median": 123.652,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": 0.002404385497794175
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 206.65199999999996,
+    "is": {
+     "n": 347,
+     "trades_per_year": 69.48560855263158,
+     "ev_ret": 0.20427347199304946,
+     "ev_ret_ci": [
+      -0.0012292694119789037,
+      0.4234332088507545
+     ],
+     "median_ret": -0.9585239051728414,
+     "ev_usd_per_unit": 19.428863688760813,
+     "win_rate": 0.35446685878962536,
+     "max_loss_ret": -1.0178918169209432,
+     "max_loss_usd_per_unit": -272.8068,
+     "best_ret": 12.101912406614623,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 74.652,
+     "kelly": 0.065,
+     "log_growth_half_kelly_per_year": 0.32980879864043006,
+     "sharpe_per_trade": 0.1031751185476105
+    },
+    "oos": {
+     "n": 415,
+     "trades_per_year": 105.26302083333334,
+     "ev_ret": 0.004322432446832705,
+     "ev_ret_ci": [
+      -0.16343740451136615,
+      0.1819263009436019
+     ],
+     "median_ret": -0.9764666037811585,
+     "ev_usd_per_unit": 1.7588196204819375,
+     "win_rate": 0.28674698795180725,
+     "max_loss_ret": -1.0026392961876833,
+     "max_loss_usd_per_unit": -608.8068000000001,
+     "best_ret": 14.416547265674799,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 123.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": 0.002404385505308533
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "mode": "follow"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 195.652,
+    "is": {
+     "n": 552,
+     "trades_per_year": 110.53618421052632,
+     "ev_ret": 0.12746602619814174,
+     "ev_ret_ci": [
+      -0.03088711209380752,
+      0.2927036833741886
+     ],
+     "median_ret": -0.986999556816816,
+     "ev_usd_per_unit": 10.617055271739135,
+     "win_rate": 0.32065217391304346,
+     "max_loss_ret": -1.0178918169209432,
+     "max_loss_usd_per_unit": -272.8068,
+     "best_ret": 13.0156204219162,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 74.652,
+     "kelly": 0.04,
+     "log_growth_half_kelly_per_year": 0.20395361610219287,
+     "sharpe_per_trade": 0.06583299567533281
+    },
+    "oos": {
+     "n": 605,
+     "trades_per_year": 153.45572916666669,
+     "ev_ret": 0.0660754126556736,
+     "ev_ret_ci": [
+      -0.07985323820107901,
+      0.21715199775043964
+     ],
+     "median_ret": -1.0003450335672193,
+     "ev_usd_per_unit": 5.129777181359052,
+     "win_rate": 0.3090909090909091,
+     "max_loss_ret": -1.0026850759730799,
+     "max_loss_usd_per_unit": -608.8068000000001,
+     "best_ret": 14.416547265674799,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 126.652,
+     "kelly": 0.02,
+     "log_growth_half_kelly_per_year": 0.07502437853138996,
+     "sharpe_per_trade": 0.03505437322677379
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "mode": "fade"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 194.652,
+    "is": {
+     "n": 552,
+     "trades_per_year": 110.53618421052632,
+     "ev_ret": 0.02488907710259049,
+     "ev_ret_ci": [
+      -0.12638827037025757,
+      0.1854695713822519
+     ],
+     "median_ret": -1.0010701545778837,
+     "ev_usd_per_unit": 3.6054240715579766,
+     "win_rate": 0.27717391304347827,
+     "max_loss_ret": -1.0178918169209432,
+     "max_loss_usd_per_unit": -217.8068,
+     "best_ret": 7.149159192825112,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 76.652,
+     "kelly": 0.01,
+     "log_growth_half_kelly_per_year": 0.009205433570900229,
+     "sharpe_per_trade": 0.013620474420927653
+    },
+    "oos": {
+     "n": 605,
+     "trades_per_year": 153.45572916666669,
+     "ev_ret": 0.029079219777339016,
+     "ev_ret_ci": [
+      -0.12065256036103728,
+      0.18520696545556903
+     ],
+     "median_ret": -0.9929443698466314,
+     "ev_usd_per_unit": 1.1406151437754233,
+     "win_rate": 0.28429752066115704,
+     "max_loss_ret": -1.0026392961876833,
+     "max_loss_usd_per_unit": -487.30814999999996,
+     "best_ret": 14.790846913805222,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 127.652,
+     "kelly": 0.01,
+     "log_growth_half_kelly_per_year": 0.01542770370060588,
+     "sharpe_per_trade": 0.015201197907726656
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "min_gap": 0.006
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 213.15199999999993,
+    "is": {
+     "n": 199,
+     "trades_per_year": 39.84909539473684,
+     "ev_ret": 0.35574858842540125,
+     "ev_ret_ci": [
+      0.06165998223642336,
+      0.660315309037787
+     ],
+     "median_ret": -0.9215715558473226,
+     "ev_usd_per_unit": 27.683164522613076,
+     "win_rate": 0.3869346733668342,
+     "max_loss_ret": -1.0145324821629742,
+     "max_loss_usd_per_unit": -272.8068,
+     "best_ret": 12.101912406614623,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 85.652,
+     "kelly": 0.115,
+     "log_growth_half_kelly_per_year": 0.5503550111425095,
+     "sharpe_per_trade": 0.16376587770444823
+    },
+    "oos": {
+     "n": 243,
+     "trades_per_year": 61.635937500000004,
+     "ev_ret": 0.13272747577488817,
+     "ev_ret_ci": [
+      -0.10232953805125754,
+      0.3897759354189532
+     ],
+     "median_ret": -0.9581276439068718,
+     "ev_usd_per_unit": 21.942603090992236,
+     "win_rate": 0.31275720164609055,
+     "max_loss_ret": -1.0021604421369954,
+     "max_loss_usd_per_unit": -608.8068000000001,
+     "best_ret": 14.416547265674799,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 133.652,
+     "kelly": 0.04,
+     "log_growth_half_kelly_per_year": 0.11788627846786717,
+     "sharpe_per_trade": 0.06640578009090749
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "max_dte": 2
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 206.65199999999996,
+    "is": {
+     "n": 559,
+     "trades_per_year": 111.93791118421052,
+     "ev_ret": 0.28629827108794675,
+     "ev_ret_ci": [
+      0.1348682596400164,
+      0.44198707762421136
+     ],
+     "median_ret": -0.47516681727049376,
+     "ev_usd_per_unit": 26.266806529517,
+     "win_rate": 0.40966010733452596,
+     "max_loss_ret": -1.0178918169209432,
+     "max_loss_usd_per_unit": -272.8068,
+     "best_ret": 12.101912406614623,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 82.65199999999999,
+     "kelly": 0.125,
+     "log_growth_half_kelly_per_year": 1.3774533662611574,
+     "sharpe_per_trade": 0.1578685133655979
+    },
+    "oos": {
+     "n": 415,
+     "trades_per_year": 105.26302083333334,
+     "ev_ret": 0.004322432433615925,
+     "ev_ret_ci": [
+      -0.1634374044497841,
+      0.18192630090700088
+     ],
+     "median_ret": -0.9764666037811585,
+     "ev_usd_per_unit": 1.7588196144578392,
+     "win_rate": 0.28674698795180725,
+     "max_loss_ret": -1.0026392961876833,
+     "max_loss_usd_per_unit": -608.8068,
+     "best_ret": 14.416547265674799,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 123.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": 0.002404385497794175
+    }
+   }
+  ]
+ },
+ "dealer_gamma:SPY": {
+  "name": "dealer_gamma",
+  "symbol": "SPY",
+  "chosen": {
+   "max_dte": 2
+  },
+  "chosen_variant": 4,
+  "deflated_sharpe_is": 0.8181613436997064,
+  "is": {
+   "n": 513,
+   "trades_per_year": 102.7265625,
+   "ev_ret": 0.18658715064254405,
+   "ev_ret_ci": [
+    0.05185225317495612,
+    0.3302857958216976
+   ],
+   "median_ret": -0.48943495391640907,
+   "ev_usd_per_unit": 21.977154617407727,
+   "win_rate": 0.3898635477582846,
+   "max_loss_ret": -1.0113389979490184,
+   "max_loss_usd_per_unit": -329.8068,
+   "best_ret": 9.941375526303057,
+   "avg_hold_days": 0.0,
+   "unit_cost_median": 91.652,
+   "kelly": 0.09,
+   "log_growth_half_kelly_per_year": 0.6114067888417698,
+   "sharpe_per_trade": 0.11501730992035629
+  },
+  "oos": {
+   "n": 339,
+   "trades_per_year": 85.9859375,
+   "ev_ret": -0.08114317798571284,
+   "ev_ret_ci": [
+    -0.25582713092503084,
+    0.1085690319046513
+   ],
+   "median_ret": -0.9960163643078059,
+   "ev_usd_per_unit": -9.321068643067841,
+   "win_rate": 0.28023598820059,
+   "max_loss_ret": -1.0037165082108903,
+   "max_loss_usd_per_unit": -550.8068000000001,
+   "best_ret": 11.61925648451272,
+   "avg_hold_days": 0.0,
+   "unit_cost_median": 112.652,
+   "kelly": 0.0,
+   "log_growth_half_kelly_per_year": 0.0,
+   "sharpe_per_trade": -0.047183781399744364
+  },
+  "sizing_5k": {
+   "kelly": 0.0,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.0,
+   "kelly_boot_p75": 0.0,
+   "p_mean_positive": 0.165,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0,
+   "min_fraction_for_one_contract": 0.0314304,
+   "unit_cost": 157.152,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   }
+  },
+  "unit_cost_today": 157.152,
+  "unit_cost_pct_of_5k": 0.0314304,
+  "affordable": {
+   "variant": 4,
+   "overrides": {
+    "max_dte": 2
+   },
+   "unit_cost_today": 157.152,
+   "is": {
+    "n": 513,
+    "trades_per_year": 102.7265625,
+    "ev_ret": 0.18658715064254405,
+    "ev_ret_ci": [
+     0.05185225317495612,
+     0.3302857958216976
+    ],
+    "median_ret": -0.48943495391640907,
+    "ev_usd_per_unit": 21.977154617407727,
+    "win_rate": 0.3898635477582846,
+    "max_loss_ret": -1.0113389979490184,
+    "max_loss_usd_per_unit": -329.8068,
+    "best_ret": 9.941375526303057,
+    "avg_hold_days": 0.0,
+    "unit_cost_median": 91.652,
+    "kelly": 0.09,
+    "log_growth_half_kelly_per_year": 0.6114067888417698,
+    "sharpe_per_trade": 0.11501730992035629
+   },
+   "oos": {
+    "n": 339,
+    "trades_per_year": 85.9859375,
+    "ev_ret": -0.08114317798571284,
+    "ev_ret_ci": [
+     -0.25582713092503084,
+     0.1085690319046513
+    ],
+    "median_ret": -0.9960163643078059,
+    "ev_usd_per_unit": -9.321068643067841,
+    "win_rate": 0.28023598820059,
+    "max_loss_ret": -1.0037165082108903,
+    "max_loss_usd_per_unit": -550.8068000000001,
+    "best_ret": 11.61925648451272,
+    "avg_hold_days": 0.0,
+    "unit_cost_median": 112.652,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.047183781399744364
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 157.152,
+    "is": {
+     "n": 312,
+     "trades_per_year": 62.47697368421052,
+     "ev_ret": 0.09468416278300543,
+     "ev_ret_ci": [
+      -0.09905344953469754,
+      0.3077710924231377
+     ],
+     "median_ret": -0.9749866360876268,
+     "ev_usd_per_unit": 11.668583791208794,
+     "win_rate": 0.3173076923076923,
+     "max_loss_ret": -1.0113389979490184,
+     "max_loss_usd_per_unit": -329.80679999999995,
+     "best_ret": 9.941375526303057,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 86.652,
+     "kelly": 0.03,
+     "log_growth_half_kelly_per_year": 0.06659829751699224,
+     "sharpe_per_trade": 0.05232566185768091
+    },
+    "oos": {
+     "n": 339,
+     "trades_per_year": 85.9859375,
+     "ev_ret": -0.08114317810942098,
+     "ev_ret_ci": [
+      -0.2558271307776557,
+      0.1085690316504969
+     ],
+     "median_ret": -0.9960163643078059,
+     "ev_usd_per_unit": -9.321068665191737,
+     "win_rate": 0.28023598820059,
+     "max_loss_ret": -1.0037165082108903,
+     "max_loss_usd_per_unit": -550.8068,
+     "best_ret": 11.61925648451272,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 112.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.047183781471303934
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "mode": "follow"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 154.65200000000002,
+    "is": {
+     "n": 465,
+     "trades_per_year": 93.11472039473684,
+     "ev_ret": 0.002618771859884465,
+     "ev_ret_ci": [
+      -0.15314409420502031,
+      0.1586093440178865
+     ],
+     "median_ret": -0.9377151280144481,
+     "ev_usd_per_unit": 1.6525705073391403,
+     "win_rate": 0.2924731182795699,
+     "max_loss_ret": -1.0160381268130958,
+     "max_loss_usd_per_unit": -329.80679999999995,
+     "best_ret": 9.941375526303057,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 84.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": 0.0015496199769002678
+    },
+    "oos": {
+     "n": 481,
+     "trades_per_year": 122.00364583333334,
+     "ev_ret": -0.08565817912471207,
+     "ev_ret_ci": [
+      -0.22192412403904754,
+      0.05812115964018214
+     ],
+     "median_ret": -0.99792873772892,
+     "ev_usd_per_unit": -10.940129294294287,
+     "win_rate": 0.29521829521829523,
+     "max_loss_ret": -1.003903964491072,
+     "max_loss_usd_per_unit": -550.8068,
+     "best_ret": 10.117242703533028,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 112.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.05405955811109906
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "mode": "fade"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 153.652,
+    "is": {
+     "n": 465,
+     "trades_per_year": 93.11472039473684,
+     "ev_ret": -0.08702755727996063,
+     "ev_ret_ci": [
+      -0.23540438778795486,
+      0.07062532384745306
+     ],
+     "median_ret": -1.0010343998075537,
+     "ev_usd_per_unit": -6.752621254992313,
+     "win_rate": 0.2731182795698925,
+     "max_loss_ret": -1.0105651105651106,
+     "max_loss_usd_per_unit": -312.8068,
+     "best_ret": 6.903675076995971,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 86.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.05308422323810001
+    },
+    "oos": {
+     "n": 481,
+     "trades_per_year": 122.00364583333334,
+     "ev_ret": 0.07087851349896108,
+     "ev_ret_ci": [
+      -0.11892854975796133,
+      0.2662066406929186
+     ],
+     "median_ret": -0.9966372793515956,
+     "ev_usd_per_unit": 15.46887954468205,
+     "win_rate": 0.2806652806652807,
+     "max_loss_ret": -1.0037165082108903,
+     "max_loss_usd_per_unit": -367.30704285714273,
+     "best_ret": 15.795061176838894,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 114.65199999999997,
+     "kelly": 0.015,
+     "log_growth_half_kelly_per_year": 0.04969230677434743,
+     "sharpe_per_trade": 0.033145278016309294
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "min_gap": 0.006
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 182.152,
+    "is": {
+     "n": 152,
+     "trades_per_year": 30.437499999999996,
+     "ev_ret": 0.16569668804046236,
+     "ev_ret_ci": [
+      -0.14794585472738045,
+      0.49828488340818666
+     ],
+     "median_ret": -0.9698367148087645,
+     "ev_usd_per_unit": 19.14771436090227,
+     "win_rate": 0.29605263157894735,
+     "max_loss_ret": -1.0047409040793827,
+     "max_loss_usd_per_unit": -329.80679999999995,
+     "best_ret": 9.941375526303057,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 101.65199999999999,
+     "kelly": 0.05,
+     "log_growth_half_kelly_per_year": 0.08968463238771861,
+     "sharpe_per_trade": 0.08156126550294959
+    },
+    "oos": {
+     "n": 153,
+     "trades_per_year": 38.807812500000004,
+     "ev_ret": -0.05913763169199322,
+     "ev_ret_ci": [
+      -0.315653121356599,
+      0.22617666872974626
+     ],
+     "median_ret": -1.0003296057506408,
+     "ev_usd_per_unit": -13.923966797385617,
+     "win_rate": 0.2679738562091503,
+     "max_loss_ret": -1.0037165082108903,
+     "max_loss_usd_per_unit": -550.8068,
+     "best_ret": 10.286962305480769,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 135.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.03405113638757246
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "max_dte": 2
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 157.152,
+    "is": {
+     "n": 513,
+     "trades_per_year": 102.7265625,
+     "ev_ret": 0.18658715064254405,
+     "ev_ret_ci": [
+      0.05185225317495612,
+      0.3302857958216976
+     ],
+     "median_ret": -0.48943495391640907,
+     "ev_usd_per_unit": 21.977154617407727,
+     "win_rate": 0.3898635477582846,
+     "max_loss_ret": -1.0113389979490184,
+     "max_loss_usd_per_unit": -329.8068,
+     "best_ret": 9.941375526303057,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 91.652,
+     "kelly": 0.09,
+     "log_growth_half_kelly_per_year": 0.6114067888417698,
+     "sharpe_per_trade": 0.11501730992035629
+    },
+    "oos": {
+     "n": 339,
+     "trades_per_year": 85.9859375,
+     "ev_ret": -0.08114317798571284,
+     "ev_ret_ci": [
+      -0.25582713092503084,
+      0.1085690319046513
+     ],
+     "median_ret": -0.9960163643078059,
+     "ev_usd_per_unit": -9.321068643067841,
+     "win_rate": 0.28023598820059,
+     "max_loss_ret": -1.0037165082108903,
+     "max_loss_usd_per_unit": -550.8068000000001,
+     "best_ret": 11.61925648451272,
+     "avg_hold_days": 0.0,
+     "unit_cost_median": 112.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.047183781399744364
+    }
+   }
+  ]
+ },
+ "mean_reversion:QQQ": {
+  "name": "mean_reversion",
+  "symbol": "QQQ",
+  "chosen": {
+   "direction": "both"
+  },
+  "chosen_variant": 4,
+  "deflated_sharpe_is": 0.17396033266945277,
+  "is": {
+   "n": 56,
+   "trades_per_year": 11.213815789473683,
+   "ev_ret": 0.05911382086643951,
+   "ev_ret_ci": [
+    -0.11032914110969506,
+    0.23495424624504296
+   ],
+   "median_ret": 0.21907950220673006,
+   "ev_usd_per_unit": 1.5658852933674008,
+   "win_rate": 0.625,
+   "max_loss_ret": -1.0064875014090462,
+   "max_loss_usd_per_unit": -294.96649999999994,
+   "best_ret": 2.3074950615041243,
+   "avg_hold_days": 4.321428571428571,
+   "unit_cost_median": 169.31421999999998,
+   "kelly": 0.14,
+   "log_growth_half_kelly_per_year": 0.03450668138165125,
+   "sharpe_per_trade": 0.08861090073607035
+  },
+  "oos": {
+   "n": 53,
+   "trades_per_year": 13.443229166666667,
+   "ev_ret": -0.011066303706016599,
+   "ev_ret_ci": [
+    -0.13888948918613073,
+    0.115505358266713
+   ],
+   "median_ret": 0.2282362119408815,
+   "ev_usd_per_unit": -3.1924770455225624,
+   "win_rate": 0.6226415094339622,
+   "max_loss_ret": -1.0020682190467098,
+   "max_loss_usd_per_unit": -560.4785999999999,
+   "best_ret": 0.5452183574104487,
+   "avg_hold_days": 4.622641509433962,
+   "unit_cost_median": 396.31326,
+   "kelly": 0.0,
+   "log_growth_half_kelly_per_year": 0.0,
+   "sharpe_per_trade": -0.023028089359540132
+  },
+  "sizing_5k": {
+   "kelly": 0.0,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.0,
+   "kelly_boot_p75": 0.16625,
+   "p_mean_positive": 0.425,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0,
+   "min_fraction_for_one_contract": 0.10566386333333334,
+   "unit_cost": 528.3193166666667,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   }
+  },
+  "unit_cost_today": 528.3193166666667,
+  "unit_cost_pct_of_5k": 0.10566386333333334,
+  "affordable": {
+   "variant": 4,
+   "overrides": {
+    "direction": "both"
+   },
+   "unit_cost_today": 528.3193166666667,
+   "is": {
+    "n": 56,
+    "trades_per_year": 11.213815789473683,
+    "ev_ret": 0.05911382086643951,
+    "ev_ret_ci": [
+     -0.11032914110969506,
+     0.23495424624504296
+    ],
+    "median_ret": 0.21907950220673006,
+    "ev_usd_per_unit": 1.5658852933674008,
+    "win_rate": 0.625,
+    "max_loss_ret": -1.0064875014090462,
+    "max_loss_usd_per_unit": -294.96649999999994,
+    "best_ret": 2.3074950615041243,
+    "avg_hold_days": 4.321428571428571,
+    "unit_cost_median": 169.31421999999998,
+    "kelly": 0.14,
+    "log_growth_half_kelly_per_year": 0.03450668138165125,
+    "sharpe_per_trade": 0.08861090073607035
+   },
+   "oos": {
+    "n": 53,
+    "trades_per_year": 13.443229166666667,
+    "ev_ret": -0.011066303706016599,
+    "ev_ret_ci": [
+     -0.13888948918613073,
+     0.115505358266713
+    ],
+    "median_ret": 0.2282362119408815,
+    "ev_usd_per_unit": -3.1924770455225624,
+    "win_rate": 0.6226415094339622,
+    "max_loss_ret": -1.0020682190467098,
+    "max_loss_usd_per_unit": -560.4785999999999,
+    "best_ret": 0.5452183574104487,
+    "avg_hold_days": 4.622641509433962,
+    "unit_cost_median": 396.31326,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.023028089359540132
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 536.8192833333333,
+    "is": {
+     "n": 39,
+     "trades_per_year": 7.809621710526315,
+     "ev_ret": -0.1034549087906295,
+     "ev_ret_ci": [
+      -0.2768339232719009,
+      0.06505074354524432
+     ],
+     "median_ret": 0.15387443391148736,
+     "ev_usd_per_unit": -20.012903937728904,
+     "win_rate": 0.5641025641025641,
+     "max_loss_ret": -1.0064875014090462,
+     "max_loss_usd_per_unit": -294.96649999999994,
+     "best_ret": 0.7355849274653874,
+     "avg_hold_days": 4.153846153846154,
+     "unit_cost_median": 250.31497142857137,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.18789294681750898
+    },
+    "oos": {
+     "n": 47,
+     "trades_per_year": 11.921354166666667,
+     "ev_ret": -0.0050652984992218585,
+     "ev_ret_ci": [
+      -0.1427287481155688,
+      0.1281491364251354
+     ],
+     "median_ret": 0.2301846224602668,
+     "ev_usd_per_unit": -2.5602059903748016,
+     "win_rate": 0.6595744680851063,
+     "max_loss_ret": -1.0020682190467098,
+     "max_loss_usd_per_unit": -560.4785999999999,
+     "best_ret": 0.5452182873699922,
+     "avg_hold_days": 4.659574468085107,
+     "unit_cost_median": 416.3171,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.010450601153224801
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "structure": "long_option"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1154.652,
+    "is": {
+     "n": 49,
+     "trades_per_year": 9.812088815789473,
+     "ev_ret": 0.03708396527893541,
+     "ev_ret_ci": [
+      -0.16232323372499682,
+      0.23845536906164114
+     ],
+     "median_ret": 0.21297568744930803,
+     "ev_usd_per_unit": 18.336507506478803,
+     "win_rate": 0.5510204081632653,
+     "max_loss_ret": -0.9923039005917378,
+     "max_loss_usd_per_unit": -695.31035,
+     "best_ret": 1.3580296292251623,
+     "avg_hold_days": 3.4285714285714284,
+     "unit_cost_median": 401.65199999999993,
+     "kelly": 0.07,
+     "log_growth_half_kelly_per_year": 0.009618226807644122,
+     "sharpe_per_trade": 0.050939436101094485
+    },
+    "oos": {
+     "n": 52,
+     "trades_per_year": 13.189583333333333,
+     "ev_ret": 0.09497461656955178,
+     "ev_ret_ci": [
+      -0.09652248321314212,
+      0.2806718876122293
+     ],
+     "median_ret": 0.2531823698342829,
+     "ev_usd_per_unit": 71.79971759615388,
+     "win_rate": 0.5576923076923077,
+     "max_loss_ret": -1.000120312252264,
+     "max_loss_usd_per_unit": -1286.8067999999998,
+     "best_ret": 1.2957529245358903,
+     "avg_hold_days": 4.269230769230769,
+     "unit_cost_median": 774.652,
+     "kelly": 0.195,
+     "log_growth_half_kelly_per_year": 0.09157743801223985,
+     "sharpe_per_trade": 0.1354543067388349
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "entry_low": 5.0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 529.3189,
+    "is": {
+     "n": 23,
+     "trades_per_year": 4.605674342105263,
+     "ev_ret": -0.1581907878128821,
+     "ev_ret_ci": [
+      -0.37283728678984374,
+      0.04078177583432428
+     ],
+     "median_ret": 0.061944106676236885,
+     "ev_usd_per_unit": -16.147931946169717,
+     "win_rate": 0.5217391304347826,
+     "max_loss_ret": -1.0064875014090462,
+     "max_loss_usd_per_unit": -218.96651428571425,
+     "best_ret": 0.5219243552555728,
+     "avg_hold_days": 4.391304347826087,
+     "unit_cost_median": 255.31132857142853,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.29722920811650494
+    },
+    "oos": {
+     "n": 23,
+     "trades_per_year": 5.833854166666667,
+     "ev_ret": -0.04975448072619897,
+     "ev_ret_ci": [
+      -0.2540855951323844,
+      0.1445048363353601
+     ],
+     "median_ret": 0.11933802762490538,
+     "ev_usd_per_unit": -5.59796423395439,
+     "win_rate": 0.6521739130434783,
+     "max_loss_ret": -0.8917581619726652,
+     "max_loss_usd_per_unit": -376.6246000000001,
+     "best_ret": 0.5452182873699922,
+     "avg_hold_days": 4.3478260869565215,
+     "unit_cost_median": 478.31316666666663,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.10068894096567774
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "signal": "zscore"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 579.8217,
+    "is": {
+     "n": 23,
+     "trades_per_year": 4.605674342105263,
+     "ev_ret": -0.1464578897491577,
+     "ev_ret_ci": [
+      -0.37717806281449223,
+      0.07944348541725102
+     ],
+     "median_ret": 0.05684832224185623,
+     "ev_usd_per_unit": -28.566417591442313,
+     "win_rate": 0.5652173913043478,
+     "max_loss_ret": -1.0064875014090462,
+     "max_loss_usd_per_unit": -244.9671142857143,
+     "best_ret": 0.8185668279923738,
+     "avg_hold_days": 5.565217391304348,
+     "unit_cost_median": 242.3144142857143,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.2578468235252096
+    },
+    "oos": {
+     "n": 21,
+     "trades_per_year": 5.3265625000000005,
+     "ev_ret": -0.04331349205850549,
+     "ev_ret_ci": [
+      -0.2774986665021774,
+      0.17847634047862881
+     ],
+     "median_ret": 0.05030762437120623,
+     "ev_usd_per_unit": -9.680199489795857,
+     "win_rate": 0.5238095238095238,
+     "max_loss_ret": -0.9859127204732357,
+     "max_loss_usd_per_unit": -494.63846666666615,
+     "best_ret": 0.7841410258590342,
+     "avg_hold_days": 5.285714285714286,
+     "unit_cost_median": 484.3136,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.07845753425204473
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "direction": "both"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 528.3193166666667,
+    "is": {
+     "n": 56,
+     "trades_per_year": 11.213815789473683,
+     "ev_ret": 0.05911382086643951,
+     "ev_ret_ci": [
+      -0.11032914110969506,
+      0.23495424624504296
+     ],
+     "median_ret": 0.21907950220673006,
+     "ev_usd_per_unit": 1.5658852933674008,
+     "win_rate": 0.625,
+     "max_loss_ret": -1.0064875014090462,
+     "max_loss_usd_per_unit": -294.96649999999994,
+     "best_ret": 2.3074950615041243,
+     "avg_hold_days": 4.321428571428571,
+     "unit_cost_median": 169.31421999999998,
+     "kelly": 0.14,
+     "log_growth_half_kelly_per_year": 0.03450668138165125,
+     "sharpe_per_trade": 0.08861090073607035
+    },
+    "oos": {
+     "n": 53,
+     "trades_per_year": 13.443229166666667,
+     "ev_ret": -0.011066303706016599,
+     "ev_ret_ci": [
+      -0.13888948918613073,
+      0.115505358266713
+     ],
+     "median_ret": 0.2282362119408815,
+     "ev_usd_per_unit": -3.1924770455225624,
+     "win_rate": 0.6226415094339622,
+     "max_loss_ret": -1.0020682190467098,
+     "max_loss_usd_per_unit": -560.4785999999999,
+     "best_ret": 0.5452183574104487,
+     "avg_hold_days": 4.622641509433962,
+     "unit_cost_median": 396.31326,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.023028089359540132
+    }
+   }
+  ]
+ },
+ "mean_reversion:SPY": {
+  "name": "mean_reversion",
+  "symbol": "SPY",
+  "chosen": {
+   "direction": "both"
+  },
+  "chosen_variant": 4,
+  "deflated_sharpe_is": 0.42136476058417854,
+  "is": {
+   "n": 62,
+   "trades_per_year": 12.415296052631579,
+   "ev_ret": 0.04253485168624314,
+   "ev_ret_ci": [
+    -0.10698189591311269,
+    0.20244786202345588
+   ],
+   "median_ret": 0.12380418308021537,
+   "ev_usd_per_unit": 7.464936573220746,
+   "win_rate": 0.5806451612903226,
+   "max_loss_ret": -0.9731919450512813,
+   "max_loss_usd_per_unit": -216.6276666666669,
+   "best_ret": 2.9358994200051223,
+   "avg_hold_days": 4.5,
+   "unit_cost_median": 210.8113833333333,
+   "kelly": 0.125,
+   "log_growth_half_kelly_per_year": 0.02423130833463611,
+   "sharpe_per_trade": 0.06904161423317079
+  },
+  "oos": {
+   "n": 55,
+   "trades_per_year": 13.950520833333334,
+   "ev_ret": 0.035803755236214076,
+   "ev_ret_ci": [
+    -0.08134675011417583,
+    0.14976167296024545
+   ],
+   "median_ret": 0.2410352192816324,
+   "ev_usd_per_unit": 20.96141144805205,
+   "win_rate": 0.6545454545454545,
+   "max_loss_ret": -0.8908237653901705,
+   "max_loss_usd_per_unit": -485.9737999999996,
+   "best_ret": 0.6609719582049932,
+   "avg_hold_days": 4.345454545454546,
+   "unit_cost_median": 415.3121799999998,
+   "kelly": 0.17,
+   "log_growth_half_kelly_per_year": 0.03223713099228714,
+   "sharpe_per_trade": 0.07966154603817915
+  },
+  "sizing_5k": {
+   "kelly": 0.17,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.1825,
+   "kelly_boot_p75": 0.365,
+   "p_mean_positive": 0.7375,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.085,
+   "min_fraction_for_one_contract": 0.10166269000000001,
+   "unit_cost": 508.31345000000005,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.085,
+    "risk_per_trade": 425.00000000000006,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 15.216595975390984,
+    "growth_per_trade": 0.002310819171371712,
+    "median_growth_per_year": 0.03276237623780154
+   }
+  },
+  "unit_cost_today": 508.31345000000005,
+  "unit_cost_pct_of_5k": 0.10166269000000001,
+  "affordable": {
+   "variant": 4,
+   "overrides": {
+    "direction": "both"
+   },
+   "unit_cost_today": 508.31345000000005,
+   "is": {
+    "n": 62,
+    "trades_per_year": 12.415296052631579,
+    "ev_ret": 0.04253485168624314,
+    "ev_ret_ci": [
+     -0.10698189591311269,
+     0.20244786202345588
+    ],
+    "median_ret": 0.12380418308021537,
+    "ev_usd_per_unit": 7.464936573220746,
+    "win_rate": 0.5806451612903226,
+    "max_loss_ret": -0.9731919450512813,
+    "max_loss_usd_per_unit": -216.6276666666669,
+    "best_ret": 2.9358994200051223,
+    "avg_hold_days": 4.5,
+    "unit_cost_median": 210.8113833333333,
+    "kelly": 0.125,
+    "log_growth_half_kelly_per_year": 0.02423130833463611,
+    "sharpe_per_trade": 0.06904161423317079
+   },
+   "oos": {
+    "n": 55,
+    "trades_per_year": 13.950520833333334,
+    "ev_ret": 0.035803755236214076,
+    "ev_ret_ci": [
+     -0.08134675011417583,
+     0.14976167296024545
+    ],
+    "median_ret": 0.2410352192816324,
+    "ev_usd_per_unit": 20.96141144805205,
+    "win_rate": 0.6545454545454545,
+    "max_loss_ret": -0.8908237653901705,
+    "max_loss_usd_per_unit": -485.9737999999996,
+    "best_ret": 0.6609719582049932,
+    "avg_hold_days": 4.345454545454546,
+    "unit_cost_median": 415.3121799999998,
+    "kelly": 0.17,
+    "log_growth_half_kelly_per_year": 0.03223713099228714,
+    "sharpe_per_trade": 0.07966154603817915
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 512.31435,
+    "is": {
+     "n": 43,
+     "trades_per_year": 8.610608552631579,
+     "ev_ret": -0.05714259545409665,
+     "ev_ret_ci": [
+      -0.19958959533118759,
+      0.08327720899215943
+     ],
+     "median_ret": 0.12280081833827752,
+     "ev_usd_per_unit": -6.513409763750411,
+     "win_rate": 0.5813953488372093,
+     "max_loss_ret": -0.9731919450512813,
+     "max_loss_usd_per_unit": -216.6276666666669,
+     "best_ret": 0.6805239349168167,
+     "avg_hold_days": 3.9767441860465116,
+     "unit_cost_median": 241.308375,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.11880940636465169
+    },
+    "oos": {
+     "n": 50,
+     "trades_per_year": 12.682291666666668,
+     "ev_ret": 0.07203860958457019,
+     "ev_ret_ci": [
+      -0.04703905138582495,
+      0.1861687880950769
+     ],
+     "median_ret": 0.2465722731583697,
+     "ev_usd_per_unit": 33.48093240555569,
+     "win_rate": 0.7,
+     "max_loss_ret": -0.8908237520366452,
+     "max_loss_usd_per_unit": -485.9737999999996,
+     "best_ret": 0.6609719582049932,
+     "avg_hold_days": 4.32,
+     "unit_cost_median": 439.8114499999999,
+     "kelly": 0.335,
+     "log_growth_half_kelly_per_year": 0.11801966290635542,
+     "sharpe_per_trade": 0.16534004050986903
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "structure": "long_option"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 927.652,
+    "is": {
+     "n": 45,
+     "trades_per_year": 9.01110197368421,
+     "ev_ret": -0.03957222099381928,
+     "ev_ret_ci": [
+      -0.22338400999095756,
+      0.14752571279947274
+     ],
+     "median_ret": 0.08945766066388343,
+     "ev_usd_per_unit": -1.5832986111110938,
+     "win_rate": 0.5111111111111111,
+     "max_loss_ret": -0.9764694071300365,
+     "max_loss_usd_per_unit": -742.3092,
+     "best_ret": 1.243409752129067,
+     "avg_hold_days": 3.6666666666666665,
+     "unit_cost_median": 460.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.06159964351562563
+    },
+    "oos": {
+     "n": 51,
+     "trades_per_year": 12.935937500000001,
+     "ev_ret": 0.10715911080225664,
+     "ev_ret_ci": [
+      -0.03967674751843116,
+      0.2501752247611821
+     ],
+     "median_ret": 0.3292204807193195,
+     "ev_usd_per_unit": 84.40099718954254,
+     "win_rate": 0.6274509803921569,
+     "max_loss_ret": -0.9300316854158414,
+     "max_loss_usd_per_unit": -906.3082499999998,
+     "best_ret": 0.8150671664831678,
+     "avg_hold_days": 4.176470588235294,
+     "unit_cost_median": 757.652,
+     "kelly": 0.34,
+     "log_growth_half_kelly_per_year": 0.17962574884907007,
+     "sharpe_per_trade": 0.19812758032410954
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "entry_low": 5.0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 526.8172333333333,
+    "is": {
+     "n": 27,
+     "trades_per_year": 5.406661184210526,
+     "ev_ret": -0.058030997931271956,
+     "ev_ret_ci": [
+      -0.2503024027270273,
+      0.12465884297692259
+     ],
+     "median_ret": 0.1173509046706639,
+     "ev_usd_per_unit": -6.519143155496709,
+     "win_rate": 0.5925925925925926,
+     "max_loss_ret": -0.8809723265812418,
+     "max_loss_usd_per_unit": -216.6276666666669,
+     "best_ret": 0.5754811129256087,
+     "avg_hold_days": 3.5555555555555554,
+     "unit_cost_median": 241.308375,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.11461138643539273
+    },
+    "oos": {
+     "n": 21,
+     "trades_per_year": 5.3265625000000005,
+     "ev_ret": 0.1155721555076302,
+     "ev_ret_ci": [
+      -0.04854473750615553,
+      0.2665803720251943
+     ],
+     "median_ret": 0.2633778673018795,
+     "ev_usd_per_unit": 57.83493791383225,
+     "win_rate": 0.7619047619047619,
+     "max_loss_ret": -0.7795072394671335,
+     "max_loss_usd_per_unit": -332.62546666666645,
+     "best_ret": 0.5031454245602388,
+     "avg_hold_days": 4.333333333333333,
+     "unit_cost_median": 474.3154,
+     "kelly": 0.62,
+     "log_growth_half_kelly_per_year": 0.15001819694392657,
+     "sharpe_per_trade": 0.29973979149156815
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "signal": "zscore"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 536.3199500000001,
+    "is": {
+     "n": 24,
+     "trades_per_year": 4.805921052631579,
+     "ev_ret": -0.008679297175494288,
+     "ev_ret_ci": [
+      -0.24659511160239625,
+      0.21458924377844013
+     ],
+     "median_ret": 0.261353038854081,
+     "ev_usd_per_unit": 13.32323882605823,
+     "win_rate": 0.5833333333333334,
+     "max_loss_ret": -0.8768512228084473,
+     "max_loss_usd_per_unit": -203.6281166666666,
+     "best_ret": 0.8352806415795042,
+     "avg_hold_days": 4.833333333333333,
+     "unit_cost_median": 251.8126285714286,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.01432013643089189
+    },
+    "oos": {
+     "n": 18,
+     "trades_per_year": 4.565625,
+     "ev_ret": 0.12265057365949178,
+     "ev_ret_ci": [
+      -0.12665350990959265,
+      0.3713635697514509
+     ],
+     "median_ret": 0.3079303850352585,
+     "ev_usd_per_unit": 65.2264512632276,
+     "win_rate": 0.6666666666666666,
+     "max_loss_ret": -0.8353035944285458,
+     "max_loss_usd_per_unit": -332.62546666666645,
+     "best_ret": 1.0525753803880211,
+     "avg_hold_days": 6.111111111111111,
+     "unit_cost_median": 489.8163999999998,
+     "kelly": 0.365,
+     "log_growth_half_kelly_per_year": 0.07737258009210399,
+     "sharpe_per_trade": 0.21274801900666734
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "direction": "both"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 508.31345000000005,
+    "is": {
+     "n": 62,
+     "trades_per_year": 12.415296052631579,
+     "ev_ret": 0.04253485168624314,
+     "ev_ret_ci": [
+      -0.10698189591311269,
+      0.20244786202345588
+     ],
+     "median_ret": 0.12380418308021537,
+     "ev_usd_per_unit": 7.464936573220746,
+     "win_rate": 0.5806451612903226,
+     "max_loss_ret": -0.9731919450512813,
+     "max_loss_usd_per_unit": -216.6276666666669,
+     "best_ret": 2.9358994200051223,
+     "avg_hold_days": 4.5,
+     "unit_cost_median": 210.8113833333333,
+     "kelly": 0.125,
+     "log_growth_half_kelly_per_year": 0.02423130833463611,
+     "sharpe_per_trade": 0.06904161423317079
+    },
+    "oos": {
+     "n": 55,
+     "trades_per_year": 13.950520833333334,
+     "ev_ret": 0.035803755236214076,
+     "ev_ret_ci": [
+      -0.08134675011417583,
+      0.14976167296024545
+     ],
+     "median_ret": 0.2410352192816324,
+     "ev_usd_per_unit": 20.96141144805205,
+     "win_rate": 0.6545454545454545,
+     "max_loss_ret": -0.8908237653901705,
+     "max_loss_usd_per_unit": -485.9737999999996,
+     "best_ret": 0.6609719582049932,
+     "avg_hold_days": 4.345454545454546,
+     "unit_cost_median": 415.3121799999998,
+     "kelly": 0.17,
+     "log_growth_half_kelly_per_year": 0.03223713099228714,
+     "sharpe_per_trade": 0.07966154603817915
+    }
+   }
+  ]
+ },
+ "momentum:QQQ": {
+  "name": "momentum",
+  "symbol": "QQQ",
+  "chosen": {
+   "direction": "long",
+   "lookback": 63,
+   "skip": 0
+  },
+  "chosen_variant": 4,
+  "deflated_sharpe_is": 0.8279743147970904,
+  "is": {
+   "n": 58,
+   "trades_per_year": 11.614309210526315,
+   "ev_ret": 0.166489638357308,
+   "ev_ret_ci": [
+    -0.012025047968501583,
+    0.34224534409682866
+   ],
+   "median_ret": -0.023346223323506728,
+   "ev_usd_per_unit": 119.13463856321847,
+   "win_rate": 0.46551724137931033,
+   "max_loss_ret": -0.8392171256422498,
+   "max_loss_usd_per_unit": -1136.3278,
+   "best_ret": 1.2531996462677792,
+   "avg_hold_days": 22.56896551724138,
+   "unit_cost_median": 842.152,
+   "kelly": 0.395,
+   "log_growth_half_kelly_per_year": 0.27756526367884365,
+   "sharpe_per_trade": 0.241541689707458
+  },
+  "oos": {
+   "n": 49,
+   "trades_per_year": 12.428645833333334,
+   "ev_ret": 0.27254773335235066,
+   "ev_ret_ci": [
+    0.06807566273686788,
+    0.4960905709073123
+   ],
+   "median_ret": 0.060116513877256056,
+   "ev_usd_per_unit": 396.00966224489804,
+   "win_rate": 0.5306122448979592,
+   "max_loss_ret": -0.6439584788880992,
+   "max_loss_usd_per_unit": -2075.3375,
+   "best_ret": 1.5555141527220009,
+   "avg_hold_days": 18.46938775510204,
+   "unit_cost_median": 1952.6519999999996,
+   "kelly": 0.56,
+   "log_growth_half_kelly_per_year": 0.6738980183169271,
+   "sharpe_per_trade": 0.3581525567281128
+  },
+  "sizing_5k": {
+   "kelly": 0.56,
+   "kelly_boot_p25": 0.39375000000000004,
+   "kelly_boot_p50": 0.545,
+   "kelly_boot_p75": 0.7062499999999999,
+   "p_mean_positive": 0.995,
+   "edge_proven": true,
+   "recommended_fraction": 0.28,
+   "half_kelly_fraction": 0.28,
+   "min_fraction_for_one_contract": 0.6123304,
+   "unit_cost": 3061.652,
+   "recommended": {
+    "fraction": 0.28,
+    "risk_per_trade": 1400.0000000000002,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 381.566826693291,
+    "growth_per_trade": 0.05422135503367137,
+    "median_growth_per_year": 0.9618698396925578
+   },
+   "half_kelly": {
+    "fraction": 0.28,
+    "risk_per_trade": 1400.0000000000002,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 381.566826693291,
+    "growth_per_trade": 0.05422135503367137,
+    "median_growth_per_year": 0.9618698396925578
+   }
+  },
+  "unit_cost_today": 3061.652,
+  "unit_cost_pct_of_5k": 0.6123304,
+  "affordable": {
+   "variant": 3,
+   "overrides": {
+    "direction": "long",
+    "structure": "debit_spread"
+   },
+   "unit_cost_today": 1633.3284,
+   "is": {
+    "n": 50,
+    "trades_per_year": 10.01233552631579,
+    "ev_ret": -0.004074670904987243,
+    "ev_ret_ci": [
+     -0.14302919554267102,
+     0.12899390393371876
+    ],
+    "median_ret": 0.07793577884167616,
+    "ev_usd_per_unit": -17.489048476190398,
+    "win_rate": 0.56,
+    "max_loss_ret": -0.8590534406648388,
+    "max_loss_usd_per_unit": -651.6427500000002,
+    "best_ret": 1.0375011205526516,
+    "avg_hold_days": 27.38,
+    "unit_cost_median": 529.8121291666666,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.008059794408136891
+   },
+   "oos": {
+    "n": 38,
+    "trades_per_year": 9.638541666666667,
+    "ev_ret": 0.03356683310334452,
+    "ev_ret_ci": [
+     -0.13352256266448934,
+     0.19489211370939036
+    ],
+    "median_ret": 0.14377895156156825,
+    "ev_usd_per_unit": 7.830467105263246,
+    "win_rate": 0.6052631578947368,
+    "max_loss_ret": -0.7821065034507222,
+    "max_loss_usd_per_unit": -1210.6712,
+    "best_ret": 0.7203722841016706,
+    "avg_hold_days": 31.44736842105263,
+    "unit_cost_median": 1131.82315,
+    "kelly": 0.125,
+    "log_growth_half_kelly_per_year": 0.015187973648295681,
+    "sharpe_per_trade": 0.06422742753439295
+   }
+  },
+  "baselines": [
+   {
+    "overrides": {
+     "direction": "always_long",
+     "_baseline": true
+    },
+    "is": {
+     "n": 74,
+     "trades_per_year": 14.818256578947368,
+     "ev_ret": 0.1820104417651607,
+     "ev_ret_ci": [
+      0.01629178696804144,
+      0.35287210230154126
+     ],
+     "median_ret": 0.20927081191512337,
+     "ev_usd_per_unit": 82.65423519144153,
+     "win_rate": 0.5405405405405406,
+     "max_loss_ret": -0.9276989408363591,
+     "max_loss_usd_per_unit": -1645.3162999999997,
+     "best_ret": 1.3694995321195809,
+     "avg_hold_days": 27.013513513513512,
+     "unit_cost_median": 946.652,
+     "kelly": 0.34500000000000003,
+     "log_growth_half_kelly_per_year": 0.34042464770238495,
+     "sharpe_per_trade": 0.24004722853820573
+    },
+    "oos": {
+     "n": 53,
+     "trades_per_year": 13.443229166666667,
+     "ev_ret": 0.20963553970735574,
+     "ev_ret_ci": [
+      -0.005138095782750578,
+      0.4198236225876619
+     ],
+     "median_ret": 0.013533732638479656,
+     "ev_usd_per_unit": 266.6628037735851,
+     "win_rate": 0.5094339622641509,
+     "max_loss_ret": -0.7802273788586059,
+     "max_loss_usd_per_unit": -2633.3360999999995,
+     "best_ret": 1.556654795153133,
+     "avg_hold_days": 22.547169811320753,
+     "unit_cost_median": 1863.652,
+     "kelly": 0.37,
+     "log_growth_half_kelly_per_year": 0.37693182786040236,
+     "sharpe_per_trade": 0.2607985038161158
+    }
+   }
+  ],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3209.652,
+    "is": {
+     "n": 69,
+     "trades_per_year": 13.81702302631579,
+     "ev_ret": 0.11290834316690831,
+     "ev_ret_ci": [
+      -0.04539759720840115,
+      0.273997583534929
+     ],
+     "median_ret": -0.056454661629662846,
+     "ev_usd_per_unit": 115.6212396135266,
+     "win_rate": 0.4782608695652174,
+     "max_loss_ret": -0.9276989408363591,
+     "max_loss_usd_per_unit": -1454.3090999999997,
+     "best_ret": 1.2350851411456873,
+     "avg_hold_days": 21.10144927536232,
+     "unit_cost_median": 1351.652,
+     "kelly": 0.255,
+     "log_growth_half_kelly_per_year": 0.1469103970827268,
+     "sharpe_per_trade": 0.16377518567861604
+    },
+    "oos": {
+     "n": 55,
+     "trades_per_year": 13.950520833333334,
+     "ev_ret": 0.15381062098587422,
+     "ev_ret_ci": [
+      -0.04774562997511952,
+      0.35251244258850684
+     ],
+     "median_ret": -0.05407393686875719,
+     "ev_usd_per_unit": 229.8084845454547,
+     "win_rate": 0.4727272727272727,
+     "max_loss_ret": -0.7802273788586059,
+     "max_loss_usd_per_unit": -2499.3410999999996,
+     "best_ret": 1.4538562535695712,
+     "avg_hold_days": 20.89090909090909,
+     "unit_cost_median": 1997.652,
+     "kelly": 0.29,
+     "log_growth_half_kelly_per_year": 0.2266946145366239,
+     "sharpe_per_trade": 0.1991016658047618
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "direction": "long"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3152.652,
+    "is": {
+     "n": 58,
+     "trades_per_year": 11.614309210526315,
+     "ev_ret": 0.11550888598613428,
+     "ev_ret_ci": [
+      -0.06143461197838023,
+      0.2940844603954292
+     ],
+     "median_ret": 0.04725086835400729,
+     "ev_usd_per_unit": 68.40793204022997,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.9276989408363591,
+     "max_loss_usd_per_unit": -1454.3090999999997,
+     "best_ret": 1.2350851411456873,
+     "avg_hold_days": 22.482758620689655,
+     "unit_cost_median": 1044.652,
+     "kelly": 0.25,
+     "log_growth_half_kelly_per_year": 0.12397465731298375,
+     "sharpe_per_trade": 0.16423075100149528
+    },
+    "oos": {
+     "n": 49,
+     "trades_per_year": 12.428645833333334,
+     "ev_ret": 0.16177482585349648,
+     "ev_ret_ci": [
+      -0.06503191144066528,
+      0.38578061520979673
+     ],
+     "median_ret": -0.34429910735771635,
+     "ev_usd_per_unit": 191.95029387755116,
+     "win_rate": 0.4897959183673469,
+     "max_loss_ret": -0.7802273788586059,
+     "max_loss_usd_per_unit": -2633.3360999999995,
+     "best_ret": 1.4538562535695712,
+     "avg_hold_days": 21.775510204081634,
+     "unit_cost_median": 2003.652,
+     "kelly": 0.28500000000000003,
+     "log_growth_half_kelly_per_year": 0.20890643571776432,
+     "sharpe_per_trade": 0.20248814538180787
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "direction": "long",
+     "lookback": 126
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3058.652,
+    "is": {
+     "n": 55,
+     "trades_per_year": 11.013569078947368,
+     "ev_ret": 0.15964892769096745,
+     "ev_ret_ci": [
+      -0.016087430308191965,
+      0.3448783837072823
+     ],
+     "median_ret": 0.1565364568264467,
+     "ev_usd_per_unit": 110.57688152813859,
+     "win_rate": 0.5272727272727272,
+     "max_loss_ret": -0.8083555663464741,
+     "max_loss_usd_per_unit": -1248.3305,
+     "best_ret": 1.2531996462677792,
+     "avg_hold_days": 24.672727272727272,
+     "unit_cost_median": 989.652,
+     "kelly": 0.375,
+     "log_growth_half_kelly_per_year": 0.2409967340249611,
+     "sharpe_per_trade": 0.23301173360988878
+    },
+    "oos": {
+     "n": 49,
+     "trades_per_year": 12.428645833333334,
+     "ev_ret": 0.0612328268084858,
+     "ev_ret_ci": [
+      -0.12743062165653235,
+      0.2611152213713917
+     ],
+     "median_ret": -0.05407393686875719,
+     "ev_usd_per_unit": -26.410510204081508,
+     "win_rate": 0.46938775510204084,
+     "max_loss_ret": -0.7668017601920827,
+     "max_loss_usd_per_unit": -2499.3410999999996,
+     "best_ret": 1.556654795153133,
+     "avg_hold_days": 19.632653061224488,
+     "unit_cost_median": 1952.6519999999996,
+     "kelly": 0.135,
+     "log_growth_half_kelly_per_year": 0.037939505673334026,
+     "sharpe_per_trade": 0.08728378906821087
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "direction": "long",
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1633.3284,
+    "is": {
+     "n": 50,
+     "trades_per_year": 10.01233552631579,
+     "ev_ret": -0.004074670904987243,
+     "ev_ret_ci": [
+      -0.14302919554267102,
+      0.12899390393371876
+     ],
+     "median_ret": 0.07793577884167616,
+     "ev_usd_per_unit": -17.489048476190398,
+     "win_rate": 0.56,
+     "max_loss_ret": -0.8590534406648388,
+     "max_loss_usd_per_unit": -651.6427500000002,
+     "best_ret": 1.0375011205526516,
+     "avg_hold_days": 27.38,
+     "unit_cost_median": 529.8121291666666,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.008059794408136891
+    },
+    "oos": {
+     "n": 38,
+     "trades_per_year": 9.638541666666667,
+     "ev_ret": 0.03356683310334452,
+     "ev_ret_ci": [
+      -0.13352256266448934,
+      0.19489211370939036
+     ],
+     "median_ret": 0.14377895156156825,
+     "ev_usd_per_unit": 7.830467105263246,
+     "win_rate": 0.6052631578947368,
+     "max_loss_ret": -0.7821065034507222,
+     "max_loss_usd_per_unit": -1210.6712,
+     "best_ret": 0.7203722841016706,
+     "avg_hold_days": 31.44736842105263,
+     "unit_cost_median": 1131.82315,
+     "kelly": 0.125,
+     "log_growth_half_kelly_per_year": 0.015187973648295681,
+     "sharpe_per_trade": 0.06422742753439295
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "direction": "long",
+     "lookback": 63,
+     "skip": 0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3061.652,
+    "is": {
+     "n": 58,
+     "trades_per_year": 11.614309210526315,
+     "ev_ret": 0.166489638357308,
+     "ev_ret_ci": [
+      -0.012025047968501583,
+      0.34224534409682866
+     ],
+     "median_ret": -0.023346223323506728,
+     "ev_usd_per_unit": 119.13463856321847,
+     "win_rate": 0.46551724137931033,
+     "max_loss_ret": -0.8392171256422498,
+     "max_loss_usd_per_unit": -1136.3278,
+     "best_ret": 1.2531996462677792,
+     "avg_hold_days": 22.56896551724138,
+     "unit_cost_median": 842.152,
+     "kelly": 0.395,
+     "log_growth_half_kelly_per_year": 0.27756526367884365,
+     "sharpe_per_trade": 0.241541689707458
+    },
+    "oos": {
+     "n": 49,
+     "trades_per_year": 12.428645833333334,
+     "ev_ret": 0.27254773335235066,
+     "ev_ret_ci": [
+      0.06807566273686788,
+      0.4960905709073123
+     ],
+     "median_ret": 0.060116513877256056,
+     "ev_usd_per_unit": 396.00966224489804,
+     "win_rate": 0.5306122448979592,
+     "max_loss_ret": -0.6439584788880992,
+     "max_loss_usd_per_unit": -2075.3375,
+     "best_ret": 1.5555141527220009,
+     "avg_hold_days": 18.46938775510204,
+     "unit_cost_median": 1952.6519999999996,
+     "kelly": 0.56,
+     "log_growth_half_kelly_per_year": 0.6738980183169271,
+     "sharpe_per_trade": 0.3581525567281128
+    }
+   },
+   {
+    "variant": 5,
+    "overrides": {
+     "direction": "always_long",
+     "_baseline": true
+    },
+    "errors": [],
+    "baseline": true,
+    "unit_cost_today": 3152.652,
+    "is": {
+     "n": 74,
+     "trades_per_year": 14.818256578947368,
+     "ev_ret": 0.1820104417651607,
+     "ev_ret_ci": [
+      0.01629178696804144,
+      0.35287210230154126
+     ],
+     "median_ret": 0.20927081191512337,
+     "ev_usd_per_unit": 82.65423519144153,
+     "win_rate": 0.5405405405405406,
+     "max_loss_ret": -0.9276989408363591,
+     "max_loss_usd_per_unit": -1645.3162999999997,
+     "best_ret": 1.3694995321195809,
+     "avg_hold_days": 27.013513513513512,
+     "unit_cost_median": 946.652,
+     "kelly": 0.34500000000000003,
+     "log_growth_half_kelly_per_year": 0.34042464770238495,
+     "sharpe_per_trade": 0.24004722853820573
+    },
+    "oos": {
+     "n": 53,
+     "trades_per_year": 13.443229166666667,
+     "ev_ret": 0.20963553970735574,
+     "ev_ret_ci": [
+      -0.005138095782750578,
+      0.4198236225876619
+     ],
+     "median_ret": 0.013533732638479656,
+     "ev_usd_per_unit": 266.6628037735851,
+     "win_rate": 0.5094339622641509,
+     "max_loss_ret": -0.7802273788586059,
+     "max_loss_usd_per_unit": -2633.3360999999995,
+     "best_ret": 1.556654795153133,
+     "avg_hold_days": 22.547169811320753,
+     "unit_cost_median": 1863.652,
+     "kelly": 0.37,
+     "log_growth_half_kelly_per_year": 0.37693182786040236,
+     "sharpe_per_trade": 0.2607985038161158
+    }
+   }
+  ]
+ },
+ "momentum:SPY": {
+  "name": "momentum",
+  "symbol": "SPY",
+  "chosen": {
+   "direction": "long",
+   "lookback": 63,
+   "skip": 0
+  },
+  "chosen_variant": 4,
+  "deflated_sharpe_is": 0.8680906842660431,
+  "is": {
+   "n": 52,
+   "trades_per_year": 10.412828947368421,
+   "ev_ret": 0.15304004325172466,
+   "ev_ret_ci": [
+    0.0037749729947454853,
+    0.3066447261197782
+   ],
+   "median_ret": 0.05874318474556203,
+   "ev_usd_per_unit": 122.34070647435902,
+   "win_rate": 0.5384615384615384,
+   "max_loss_ret": -0.7157821119989194,
+   "max_loss_usd_per_unit": -961.3198,
+   "best_ret": 1.316550272356092,
+   "avg_hold_days": 26.576923076923077,
+   "unit_cost_median": 1016.152,
+   "kelly": 0.54,
+   "log_growth_half_kelly_per_year": 0.31449895081235585,
+   "sharpe_per_trade": 0.2728678706997661
+  },
+  "oos": {
+   "n": 40,
+   "trades_per_year": 10.145833333333334,
+   "ev_ret": 0.14249555149055976,
+   "ev_ret_ci": [
+    -0.04818597258045778,
+    0.3346719120696378
+   ],
+   "median_ret": -0.0660300941704559,
+   "ev_usd_per_unit": 246.40175750000003,
+   "win_rate": 0.45,
+   "max_loss_ret": -0.6170979754081233,
+   "max_loss_usd_per_unit": -1492.3278,
+   "best_ret": 1.1950493967669171,
+   "avg_hold_days": 26.125,
+   "unit_cost_median": 1676.652,
+   "kelly": 0.405,
+   "log_growth_half_kelly_per_year": 0.21218164621801655,
+   "sharpe_per_trade": 0.22306633837117554
+  },
+  "sizing_5k": {
+   "kelly": 0.405,
+   "kelly_boot_p25": 0.20375000000000001,
+   "kelly_boot_p50": 0.3975,
+   "kelly_boot_p75": 0.61,
+   "p_mean_positive": 0.94,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.2025,
+   "min_fraction_for_one_contract": 0.49913040000000003,
+   "unit_cost": 2495.652,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.2025,
+    "risk_per_trade": 1012.5000000000001,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 144.27674588419177,
+    "growth_per_trade": 0.02091318073606734,
+    "median_growth_per_year": 0.23637244706153715
+   }
+  },
+  "unit_cost_today": 2495.652,
+  "unit_cost_pct_of_5k": 0.49913040000000003,
+  "affordable": {
+   "variant": 3,
+   "overrides": {
+    "direction": "long",
+    "structure": "debit_spread"
+   },
+   "unit_cost_today": 1527.3216,
+   "is": {
+    "n": 50,
+    "trades_per_year": 10.01233552631579,
+    "ev_ret": 0.06570874897534824,
+    "ev_ret_ci": [
+     -0.07146746657375451,
+     0.2053542325775028
+    ],
+    "median_ret": 0.11760909470151892,
+    "ev_usd_per_unit": 34.44612450000007,
+    "win_rate": 0.62,
+    "max_loss_ret": -0.7732342883297938,
+    "max_loss_usd_per_unit": -699.6359000000002,
+    "best_ret": 1.1277103590908841,
+    "avg_hold_days": 26.62,
+    "unit_cost_median": 686.8216249999998,
+    "kelly": 0.265,
+    "log_growth_half_kelly_per_year": 0.06562606995919013,
+    "sharpe_per_trade": 0.1320101035042975
+   },
+   "oos": {
+    "n": 37,
+    "trades_per_year": 9.384895833333333,
+    "ev_ret": 0.10884254336770119,
+    "ev_ret_ci": [
+     -0.05794607785354671,
+     0.27568955046953186
+    ],
+    "median_ret": 0.2527579700634829,
+    "ev_usd_per_unit": 98.96556621621632,
+    "win_rate": 0.5675675675675675,
+    "max_loss_ret": -0.6498271311259187,
+    "max_loss_usd_per_unit": -877.6579000000002,
+    "best_ret": 1.050603797708619,
+    "avg_hold_days": 32.78378378378378,
+    "unit_cost_median": 1247.3175,
+    "kelly": 0.4,
+    "log_growth_half_kelly_per_year": 0.1517027518019049,
+    "sharpe_per_trade": 0.20361440074821271
+   }
+  },
+  "baselines": [
+   {
+    "overrides": {
+     "direction": "always_long",
+     "_baseline": true
+    },
+    "is": {
+     "n": 72,
+     "trades_per_year": 14.417763157894736,
+     "ev_ret": 0.16387299601322647,
+     "ev_ret_ci": [
+      0.006493758756173237,
+      0.3213292368805995
+     ],
+     "median_ret": 0.1588638770919183,
+     "ev_usd_per_unit": 118.10778645833336,
+     "win_rate": 0.5416666666666666,
+     "max_loss_ret": -0.7531593018891919,
+     "max_loss_usd_per_unit": -1914.3324,
+     "best_ret": 1.4827129056528776,
+     "avg_hold_days": 28.069444444444443,
+     "unit_cost_median": 1220.652,
+     "kelly": 0.365,
+     "log_growth_half_kelly_per_year": 0.31619056497358267,
+     "sharpe_per_trade": 0.23450775595785664
+    },
+    "oos": {
+     "n": 46,
+     "trades_per_year": 11.667708333333334,
+     "ev_ret": 0.11800778269685293,
+     "ev_ret_ci": [
+      -0.07848133785715751,
+      0.3103552613647734
+     ],
+     "median_ret": 0.03589684645727912,
+     "ev_usd_per_unit": 211.49800978260876,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.6792328650419674,
+     "max_loss_usd_per_unit": -1871.3397999999995,
+     "best_ret": 1.2285277450329886,
+     "avg_hold_days": 26.847826086956523,
+     "unit_cost_median": 1732.652,
+     "kelly": 0.28,
+     "log_growth_half_kelly_per_year": 0.14106868875342335,
+     "sharpe_per_trade": 0.17188469294287073
+    }
+   }
+  ],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2520.152,
+    "is": {
+     "n": 66,
+     "trades_per_year": 13.21628289473684,
+     "ev_ret": -0.0073449312783445886,
+     "ev_ret_ci": [
+      -0.1624431044949406,
+      0.15147128508427554
+     ],
+     "median_ret": -0.22985805859540537,
+     "ev_usd_per_unit": -68.41009535353533,
+     "win_rate": 0.42424242424242425,
+     "max_loss_ret": -0.7531593018891919,
+     "max_loss_usd_per_unit": -1914.3324,
+     "best_ret": 1.2327935452990377,
+     "avg_hold_days": 22.651515151515152,
+     "unit_cost_median": 1407.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.01130921401656188
+    },
+    "oos": {
+     "n": 51,
+     "trades_per_year": 12.935937500000001,
+     "ev_ret": 0.10941413356576588,
+     "ev_ret_ci": [
+      -0.08176364519963708,
+      0.31204937936372107
+     ],
+     "median_ret": -0.15609876245337834,
+     "ev_usd_per_unit": 177.06469117647063,
+     "win_rate": 0.47058823529411764,
+     "max_loss_ret": -0.6792328650419674,
+     "max_loss_usd_per_unit": -1871.3397999999995,
+     "best_ret": 1.4965658286569632,
+     "avg_hold_days": 23.705882352941178,
+     "unit_cost_median": 1702.652,
+     "kelly": 0.23500000000000001,
+     "log_growth_half_kelly_per_year": 0.12185404424993797,
+     "sharpe_per_trade": 0.15200321367985808
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "direction": "long"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2520.152,
+    "is": {
+     "n": 56,
+     "trades_per_year": 11.213815789473683,
+     "ev_ret": 0.10825190852350196,
+     "ev_ret_ci": [
+      -0.057422004235987645,
+      0.27572611284157517
+     ],
+     "median_ret": 0.0915006994361171,
+     "ev_usd_per_unit": 109.52028732142864,
+     "win_rate": 0.5357142857142857,
+     "max_loss_ret": -0.7461386331580395,
+     "max_loss_usd_per_unit": -1703.3308999999995,
+     "best_ret": 1.3165502959081579,
+     "avg_hold_days": 22.357142857142858,
+     "unit_cost_median": 1167.152,
+     "kelly": 0.275,
+     "log_growth_half_kelly_per_year": 0.12356421206702722,
+     "sharpe_per_trade": 0.1669993984079419
+    },
+    "oos": {
+     "n": 46,
+     "trades_per_year": 11.667708333333334,
+     "ev_ret": 0.14176855221797074,
+     "ev_ret_ci": [
+      -0.057463456432105584,
+      0.3450095186231666
+     ],
+     "median_ret": 0.0712474860851436,
+     "ev_usd_per_unit": 229.15088913043482,
+     "win_rate": 0.5217391304347826,
+     "max_loss_ret": -0.6792328650419674,
+     "max_loss_usd_per_unit": -1871.3397999999995,
+     "best_ret": 1.4965658286569632,
+     "avg_hold_days": 23.67391304347826,
+     "unit_cost_median": 1761.652,
+     "kelly": 0.31,
+     "log_growth_half_kelly_per_year": 0.18714534038993838,
+     "sharpe_per_trade": 0.1976934451079185
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "direction": "long",
+     "lookback": 126
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2570.152,
+    "is": {
+     "n": 54,
+     "trades_per_year": 10.813322368421051,
+     "ev_ret": 0.08507924185981536,
+     "ev_ret_ci": [
+      -0.0732062805321199,
+      0.2444541672637402
+     ],
+     "median_ret": 0.017969701250336704,
+     "ev_usd_per_unit": 46.129663425925976,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.7157821119989194,
+     "max_loss_usd_per_unit": -1703.3308999999995,
+     "best_ret": 1.3165502959081579,
+     "avg_hold_days": 23.48148148148148,
+     "unit_cost_median": 1139.652,
+     "kelly": 0.24,
+     "log_growth_half_kelly_per_year": 0.08191707683821026,
+     "sharpe_per_trade": 0.13859479736712368
+    },
+    "oos": {
+     "n": 45,
+     "trades_per_year": 11.4140625,
+     "ev_ret": 0.057454825267513825,
+     "ev_ret_ci": [
+      -0.1182614880733673,
+      0.23223729590585745
+     ],
+     "median_ret": -0.06119399578895558,
+     "ev_usd_per_unit": 38.49889999999999,
+     "win_rate": 0.4444444444444444,
+     "max_loss_ret": -0.6792328650419674,
+     "max_loss_usd_per_unit": -1871.3397999999995,
+     "best_ret": 1.4965658286569632,
+     "avg_hold_days": 24.511111111111113,
+     "unit_cost_median": 1703.652,
+     "kelly": 0.16,
+     "log_growth_half_kelly_per_year": 0.039008295868095115,
+     "sharpe_per_trade": 0.09289394086736405
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "direction": "long",
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1527.3216,
+    "is": {
+     "n": 50,
+     "trades_per_year": 10.01233552631579,
+     "ev_ret": 0.06570874897534824,
+     "ev_ret_ci": [
+      -0.07146746657375451,
+      0.2053542325775028
+     ],
+     "median_ret": 0.11760909470151892,
+     "ev_usd_per_unit": 34.44612450000007,
+     "win_rate": 0.62,
+     "max_loss_ret": -0.7732342883297938,
+     "max_loss_usd_per_unit": -699.6359000000002,
+     "best_ret": 1.1277103590908841,
+     "avg_hold_days": 26.62,
+     "unit_cost_median": 686.8216249999998,
+     "kelly": 0.265,
+     "log_growth_half_kelly_per_year": 0.06562606995919013,
+     "sharpe_per_trade": 0.1320101035042975
+    },
+    "oos": {
+     "n": 37,
+     "trades_per_year": 9.384895833333333,
+     "ev_ret": 0.10884254336770119,
+     "ev_ret_ci": [
+      -0.05794607785354671,
+      0.27568955046953186
+     ],
+     "median_ret": 0.2527579700634829,
+     "ev_usd_per_unit": 98.96556621621632,
+     "win_rate": 0.5675675675675675,
+     "max_loss_ret": -0.6498271311259187,
+     "max_loss_usd_per_unit": -877.6579000000002,
+     "best_ret": 1.050603797708619,
+     "avg_hold_days": 32.78378378378378,
+     "unit_cost_median": 1247.3175,
+     "kelly": 0.4,
+     "log_growth_half_kelly_per_year": 0.1517027518019049,
+     "sharpe_per_trade": 0.20361440074821271
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "direction": "long",
+     "lookback": 63,
+     "skip": 0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2495.652,
+    "is": {
+     "n": 52,
+     "trades_per_year": 10.412828947368421,
+     "ev_ret": 0.15304004325172466,
+     "ev_ret_ci": [
+      0.0037749729947454853,
+      0.3066447261197782
+     ],
+     "median_ret": 0.05874318474556203,
+     "ev_usd_per_unit": 122.34070647435902,
+     "win_rate": 0.5384615384615384,
+     "max_loss_ret": -0.7157821119989194,
+     "max_loss_usd_per_unit": -961.3198,
+     "best_ret": 1.316550272356092,
+     "avg_hold_days": 26.576923076923077,
+     "unit_cost_median": 1016.152,
+     "kelly": 0.54,
+     "log_growth_half_kelly_per_year": 0.31449895081235585,
+     "sharpe_per_trade": 0.2728678706997661
+    },
+    "oos": {
+     "n": 40,
+     "trades_per_year": 10.145833333333334,
+     "ev_ret": 0.14249555149055976,
+     "ev_ret_ci": [
+      -0.04818597258045778,
+      0.3346719120696378
+     ],
+     "median_ret": -0.0660300941704559,
+     "ev_usd_per_unit": 246.40175750000003,
+     "win_rate": 0.45,
+     "max_loss_ret": -0.6170979754081233,
+     "max_loss_usd_per_unit": -1492.3278,
+     "best_ret": 1.1950493967669171,
+     "avg_hold_days": 26.125,
+     "unit_cost_median": 1676.652,
+     "kelly": 0.405,
+     "log_growth_half_kelly_per_year": 0.21218164621801655,
+     "sharpe_per_trade": 0.22306633837117554
+    }
+   },
+   {
+    "variant": 5,
+    "overrides": {
+     "direction": "always_long",
+     "_baseline": true
+    },
+    "errors": [],
+    "baseline": true,
+    "unit_cost_today": 2520.152,
+    "is": {
+     "n": 72,
+     "trades_per_year": 14.417763157894736,
+     "ev_ret": 0.16387299601322647,
+     "ev_ret_ci": [
+      0.006493758756173237,
+      0.3213292368805995
+     ],
+     "median_ret": 0.1588638770919183,
+     "ev_usd_per_unit": 118.10778645833336,
+     "win_rate": 0.5416666666666666,
+     "max_loss_ret": -0.7531593018891919,
+     "max_loss_usd_per_unit": -1914.3324,
+     "best_ret": 1.4827129056528776,
+     "avg_hold_days": 28.069444444444443,
+     "unit_cost_median": 1220.652,
+     "kelly": 0.365,
+     "log_growth_half_kelly_per_year": 0.31619056497358267,
+     "sharpe_per_trade": 0.23450775595785664
+    },
+    "oos": {
+     "n": 46,
+     "trades_per_year": 11.667708333333334,
+     "ev_ret": 0.11800778269685293,
+     "ev_ret_ci": [
+      -0.07848133785715751,
+      0.3103552613647734
+     ],
+     "median_ret": 0.03589684645727912,
+     "ev_usd_per_unit": 211.49800978260876,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.6792328650419674,
+     "max_loss_usd_per_unit": -1871.3397999999995,
+     "best_ret": 1.2285277450329886,
+     "avg_hold_days": 26.847826086956523,
+     "unit_cost_median": 1732.652,
+     "kelly": 0.28,
+     "log_growth_half_kelly_per_year": 0.14106868875342335,
+     "sharpe_per_trade": 0.17188469294287073
+    }
+   }
+  ]
+ },
+ "overnight_drift:QQQ": {
+  "name": "overnight_drift",
+  "symbol": "QQQ",
+  "chosen": {
+   "long_delta": 0.85
+  },
+  "chosen_variant": 1,
+  "deflated_sharpe_is": 0.0016261344510583307,
+  "is": {
+   "n": 795,
+   "trades_per_year": 159.19613486842104,
+   "ev_ret": 0.006454531284265611,
+   "ev_ret_ci": [
+    -0.003329010422892923,
+    0.016396149177890847
+   ],
+   "median_ret": 0.013710996239055232,
+   "ev_usd_per_unit": 3.344631421932754,
+   "win_rate": 0.539622641509434,
+   "max_loss_ret": -0.5011398395872685,
+   "max_loss_usd_per_unit": -829.3319000000001,
+   "best_ret": 0.6880289632073961,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 618.6519999999999,
+   "kelly": 0.31,
+   "log_growth_half_kelly_per_year": 0.1196638409099106,
+   "sharpe_per_trade": 0.04490824309801086
+  },
+  "oos": {
+   "n": 555,
+   "trades_per_year": 140.7734375,
+   "ev_ret": 0.004829664975980707,
+   "ev_ret_ci": [
+    -0.009511023094840029,
+    0.01875441221779748
+   ],
+   "median_ret": 0.007899042683837832,
+   "ev_usd_per_unit": 6.5476050450450956,
+   "win_rate": 0.5153153153153153,
+   "max_loss_ret": -0.6841802858957793,
+   "max_loss_usd_per_unit": -1667.3469999999995,
+   "best_ret": 0.5766489051786245,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 1444.652,
+   "kelly": 0.17,
+   "log_growth_half_kelly_per_year": 0.04346618495381441,
+   "sharpe_per_trade": 0.028760067535764676
+  },
+  "sizing_5k": {
+   "kelly": 0.17,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.14250000000000002,
+   "kelly_boot_p75": 0.31625000000000003,
+   "p_mean_positive": 0.71,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.085,
+   "min_fraction_for_one_contract": 0.4657304,
+   "unit_cost": 2328.652,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.085,
+    "risk_per_trade": 425.00000000000006,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 2.0526076147918006,
+    "growth_per_trade": 0.00030876695011311636,
+    "median_growth_per_year": 0.04442467644622061
+   }
+  },
+  "unit_cost_today": 2328.652,
+  "unit_cost_pct_of_5k": 0.4657304,
+  "affordable": {
+   "variant": 3,
+   "overrides": {
+    "trend_ma": 0
+   },
+   "unit_cost_today": 999.152,
+   "is": {
+    "n": 1183,
+    "trades_per_year": 236.89185855263156,
+    "ev_ret": 0.006265871180513787,
+    "ev_ret_ci": [
+     -0.010441663074122925,
+     0.02288486033987109
+    ],
+    "median_ret": 0.005677327082081539,
+    "ev_usd_per_unit": 0.9786817889680792,
+    "win_rate": 0.5105663567202029,
+    "max_loss_ret": -0.9839932530261242,
+    "max_loss_usd_per_unit": -946.3099999999998,
+    "best_ret": 1.5097878789797763,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 333.652,
+    "kelly": 0.07,
+    "log_growth_half_kelly_per_year": 0.038955065210993296,
+    "sharpe_per_trade": 0.020915201969863392
+   },
+   "oos": {
+    "n": 771,
+    "trades_per_year": 195.56093750000002,
+    "ev_ret": 0.011895294152424402,
+    "ev_ret_ci": [
+     -0.010878610497462545,
+     0.03350556484999927
+    ],
+    "median_ret": -0.001838952186408257,
+    "ev_usd_per_unit": 5.156853826817403,
+    "win_rate": 0.49546044098573283,
+    "max_loss_ret": -0.9710750999225332,
+    "max_loss_usd_per_unit": -1099.3185,
+    "best_ret": 1.2947032741885725,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 628.6519999999998,
+    "kelly": 0.115,
+    "log_growth_half_kelly_per_year": 0.09948549143068602,
+    "sharpe_per_trade": 0.036412685791553295
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 908.6519999999998,
+    "is": {
+     "n": 795,
+     "trades_per_year": 159.19613486842104,
+     "ev_ret": 0.006902073859161774,
+     "ev_ret_ci": [
+      -0.01155084468057482,
+      0.025564734047085567
+     ],
+     "median_ret": 0.005677327082081539,
+     "ev_usd_per_unit": 1.3129881655186388,
+     "win_rate": 0.5132075471698113,
+     "max_loss_ret": -0.8065136004940234,
+     "max_loss_usd_per_unit": -543.3095,
+     "best_ret": 1.2043516937619088,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 242.652,
+     "kelly": 0.095,
+     "log_growth_half_kelly_per_year": 0.038953151593572766,
+     "sharpe_per_trade": 0.02538868384081159
+    },
+    "oos": {
+     "n": 555,
+     "trades_per_year": 140.7734375,
+     "ev_ret": 0.010935905582507887,
+     "ev_ret_ci": [
+      -0.016117083348319978,
+      0.03689974517740218
+     ],
+     "median_ret": -0.0004842928508236612,
+     "ev_usd_per_unit": 5.416858251823288,
+     "win_rate": 0.4990990990990991,
+     "max_loss_ret": -0.9332385397584547,
+     "max_loss_usd_per_unit": -1009.3124,
+     "best_ret": 1.2947032741885725,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 579.6519999999999,
+     "kelly": 0.11,
+     "log_growth_half_kelly_per_year": 0.0635877100646135,
+     "sharpe_per_trade": 0.03463496287537874
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "long_delta": 0.85
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2328.652,
+    "is": {
+     "n": 795,
+     "trades_per_year": 159.19613486842104,
+     "ev_ret": 0.006454531284265611,
+     "ev_ret_ci": [
+      -0.003329010422892923,
+      0.016396149177890847
+     ],
+     "median_ret": 0.013710996239055232,
+     "ev_usd_per_unit": 3.344631421932754,
+     "win_rate": 0.539622641509434,
+     "max_loss_ret": -0.5011398395872685,
+     "max_loss_usd_per_unit": -829.3319000000001,
+     "best_ret": 0.6880289632073961,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 618.6519999999999,
+     "kelly": 0.31,
+     "log_growth_half_kelly_per_year": 0.1196638409099106,
+     "sharpe_per_trade": 0.04490824309801086
+    },
+    "oos": {
+     "n": 555,
+     "trades_per_year": 140.7734375,
+     "ev_ret": 0.004829664975980707,
+     "ev_ret_ci": [
+      -0.009511023094840029,
+      0.01875441221779748
+     ],
+     "median_ret": 0.007899042683837832,
+     "ev_usd_per_unit": 6.5476050450450956,
+     "win_rate": 0.5153153153153153,
+     "max_loss_ret": -0.6841802858957793,
+     "max_loss_usd_per_unit": -1667.3469999999995,
+     "best_ret": 0.5766489051786245,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 1444.652,
+     "kelly": 0.17,
+     "log_growth_half_kelly_per_year": 0.04346618495381441,
+     "sharpe_per_trade": 0.028760067535764676
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 423.31690000000003,
+    "is": {
+     "n": 795,
+     "trades_per_year": 159.19613486842104,
+     "ev_ret": -0.038752033555023734,
+     "ev_ret_ci": [
+      -0.049524261024898465,
+      -0.028250700137542932
+     ],
+     "median_ret": -0.01760482113609255,
+     "ev_usd_per_unit": -5.372704126984092,
+     "win_rate": 0.44025157232704404,
+     "max_loss_ret": -0.6496975775313354,
+     "max_loss_usd_per_unit": -128.62581666666657,
+     "best_ret": 0.3549513071412871,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 124.30925999999995,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.25204835784538354
+    },
+    "oos": {
+     "n": 555,
+     "trades_per_year": 140.7734375,
+     "ev_ret": -0.02448002725195682,
+     "ev_ret_ci": [
+      -0.03951464079955274,
+      -0.01010718714422844
+     ],
+     "median_ret": -0.008070459691745956,
+     "ev_usd_per_unit": -7.4236974907764255,
+     "win_rate": 0.47927927927927927,
+     "max_loss_ret": -0.8994974309267779,
+     "max_loss_usd_per_unit": -283.63610000000006,
+     "best_ret": 0.44988812780645826,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 295.31233333333336,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.138262340138625
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "trend_ma": 0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 999.152,
+    "is": {
+     "n": 1183,
+     "trades_per_year": 236.89185855263156,
+     "ev_ret": 0.006265871180513787,
+     "ev_ret_ci": [
+      -0.010441663074122925,
+      0.02288486033987109
+     ],
+     "median_ret": 0.005677327082081539,
+     "ev_usd_per_unit": 0.9786817889680792,
+     "win_rate": 0.5105663567202029,
+     "max_loss_ret": -0.9839932530261242,
+     "max_loss_usd_per_unit": -946.3099999999998,
+     "best_ret": 1.5097878789797763,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 333.652,
+     "kelly": 0.07,
+     "log_growth_half_kelly_per_year": 0.038955065210993296,
+     "sharpe_per_trade": 0.020915201969863392
+    },
+    "oos": {
+     "n": 771,
+     "trades_per_year": 195.56093750000002,
+     "ev_ret": 0.011895294152424402,
+     "ev_ret_ci": [
+      -0.010878610497462545,
+      0.03350556484999927
+     ],
+     "median_ret": -0.001838952186408257,
+     "ev_usd_per_unit": 5.156853826817403,
+     "win_rate": 0.49546044098573283,
+     "max_loss_ret": -0.9710750999225332,
+     "max_loss_usd_per_unit": -1099.3185,
+     "best_ret": 1.2947032741885725,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 628.6519999999998,
+     "kelly": 0.115,
+     "log_growth_half_kelly_per_year": 0.09948549143068602,
+     "sharpe_per_trade": 0.036412685791553295
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "max_iv_pct": 0.5
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 811.152,
+    "is": {
+     "n": 395,
+     "trades_per_year": 79.09745065789473,
+     "ev_ret": 0.005468945495661151,
+     "ev_ret_ci": [
+      -0.019305576337581568,
+      0.03125683132131652
+     ],
+     "median_ret": 0.005284476373578757,
+     "ev_usd_per_unit": -1.852569664657405,
+     "win_rate": 0.5164556962025316,
+     "max_loss_ret": -0.7450899542319618,
+     "max_loss_usd_per_unit": -344.31153333333344,
+     "best_ret": 1.1318551765760592,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 262.652,
+     "kelly": 0.08,
+     "log_growth_half_kelly_per_year": 0.013058256982724937,
+     "sharpe_per_trade": 0.021081593001593398
+    },
+    "oos": {
+     "n": 383,
+     "trades_per_year": 97.14635416666667,
+     "ev_ret": 0.009035704608016955,
+     "ev_ret_ci": [
+      -0.021809966437073072,
+      0.03999415667998366
+     ],
+     "median_ret": -0.007031561405442906,
+     "ev_usd_per_unit": 3.6295683066020428,
+     "win_rate": 0.48825065274151436,
+     "max_loss_ret": -0.9332385397584546,
+     "max_loss_usd_per_unit": -572.3149999999999,
+     "best_ret": 1.2947032741885725,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 509.652,
+     "kelly": 0.095,
+     "log_growth_half_kelly_per_year": 0.03094936583966906,
+     "sharpe_per_trade": 0.028750918031242873
+    }
+   }
+  ]
+ },
+ "overnight_drift:SPY": {
+  "name": "overnight_drift",
+  "symbol": "SPY",
+  "chosen": {
+   "long_delta": 0.85
+  },
+  "chosen_variant": 1,
+  "deflated_sharpe_is": 0.2676732513798049,
+  "is": {
+   "n": 804,
+   "trades_per_year": 160.9983552631579,
+   "ev_ret": 0.00888958626458798,
+   "ev_ret_ci": [
+    -0.0005934240524465145,
+    0.018812904637960454
+   ],
+   "median_ret": 0.011194500445372447,
+   "ev_usd_per_unit": 7.8118969911849865,
+   "win_rate": 0.5373134328358209,
+   "max_loss_ret": -0.49033311353277326,
+   "max_loss_usd_per_unit": -837.3279,
+   "best_ret": 0.4902388171173014,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 728.152,
+   "kelly": 0.43,
+   "log_growth_half_kelly_per_year": 0.23183319223216176,
+   "sharpe_per_trade": 0.062406413031408814
+  },
+  "oos": {
+   "n": 570,
+   "trades_per_year": 144.578125,
+   "ev_ret": 0.0006655589523319197,
+   "ev_ret_ci": [
+    -0.012545314090968528,
+    0.013383716024600754
+   ],
+   "median_ret": 0.010732678255516208,
+   "ev_usd_per_unit": 4.084437222222281,
+   "win_rate": 0.531578947368421,
+   "max_loss_ret": -0.6621998004270655,
+   "max_loss_usd_per_unit": -750.3309,
+   "best_ret": 0.5918494194783317,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 1316.652,
+   "kelly": 0.025,
+   "log_growth_half_kelly_per_year": 0.0009260318402367842,
+   "sharpe_per_trade": 0.00424857433400424
+  },
+  "sizing_5k": {
+   "kelly": 0.025,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.01,
+   "kelly_boot_p75": 0.19,
+   "p_mean_positive": 0.4875,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0125,
+   "min_fraction_for_one_contract": 0.33023040000000004,
+   "unit_cost": 1651.152,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0125,
+    "risk_per_trade": 62.5,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.041597434520744984,
+    "growth_per_trade": 6.4050619015621085e-06,
+    "median_growth_per_year": 0.0009264607401027192
+   }
+  },
+  "unit_cost_today": 1651.152,
+  "unit_cost_pct_of_5k": 0.33023040000000004,
+  "affordable": {
+   "variant": 1,
+   "overrides": {
+    "long_delta": 0.85
+   },
+   "unit_cost_today": 1651.152,
+   "is": {
+    "n": 804,
+    "trades_per_year": 160.9983552631579,
+    "ev_ret": 0.00888958626458798,
+    "ev_ret_ci": [
+     -0.0005934240524465145,
+     0.018812904637960454
+    ],
+    "median_ret": 0.011194500445372447,
+    "ev_usd_per_unit": 7.8118969911849865,
+    "win_rate": 0.5373134328358209,
+    "max_loss_ret": -0.49033311353277326,
+    "max_loss_usd_per_unit": -837.3279,
+    "best_ret": 0.4902388171173014,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 728.152,
+    "kelly": 0.43,
+    "log_growth_half_kelly_per_year": 0.23183319223216176,
+    "sharpe_per_trade": 0.062406413031408814
+   },
+   "oos": {
+    "n": 570,
+    "trades_per_year": 144.578125,
+    "ev_ret": 0.0006655589523319197,
+    "ev_ret_ci": [
+     -0.012545314090968528,
+     0.013383716024600754
+    ],
+    "median_ret": 0.010732678255516208,
+    "ev_usd_per_unit": 4.084437222222281,
+    "win_rate": 0.531578947368421,
+    "max_loss_ret": -0.6621998004270655,
+    "max_loss_usd_per_unit": -750.3309,
+    "best_ret": 0.5918494194783317,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 1316.652,
+    "kelly": 0.025,
+    "log_growth_half_kelly_per_year": 0.0009260318402367842,
+    "sharpe_per_trade": 0.00424857433400424
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 687.652,
+    "is": {
+     "n": 804,
+     "trades_per_year": 160.9983552631579,
+     "ev_ret": 0.00934175256593181,
+     "ev_ret_ci": [
+      -0.007652090736236917,
+      0.02697360907688879
+     ],
+     "median_ret": 0.0003001281999443888,
+     "ev_usd_per_unit": 3.7208173384565533,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.7859360636344002,
+     "max_loss_usd_per_unit": -548.3098666666665,
+     "best_ret": 1.0188097482033298,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 306.65199999999993,
+     "kelly": 0.15,
+     "log_growth_half_kelly_per_year": 0.08410404212170344,
+     "sharpe_per_trade": 0.03704260186512588
+    },
+    "oos": {
+     "n": 570,
+     "trades_per_year": 144.578125,
+     "ev_ret": -0.0008905151567458883,
+     "ev_ret_ci": [
+      -0.023090123382752993,
+      0.02079657060398325
+     ],
+     "median_ret": 0.0004940553187990772,
+     "ev_usd_per_unit": 1.2956424456976134,
+     "win_rate": 0.5,
+     "max_loss_ret": -0.9033611314455834,
+     "max_loss_usd_per_unit": -459.31384999999995,
+     "best_ret": 1.1673278782536671,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 552.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.003338374458217618
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "long_delta": 0.85
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1651.152,
+    "is": {
+     "n": 804,
+     "trades_per_year": 160.9983552631579,
+     "ev_ret": 0.00888958626458798,
+     "ev_ret_ci": [
+      -0.0005934240524465145,
+      0.018812904637960454
+     ],
+     "median_ret": 0.011194500445372447,
+     "ev_usd_per_unit": 7.8118969911849865,
+     "win_rate": 0.5373134328358209,
+     "max_loss_ret": -0.49033311353277326,
+     "max_loss_usd_per_unit": -837.3279,
+     "best_ret": 0.4902388171173014,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 728.152,
+     "kelly": 0.43,
+     "log_growth_half_kelly_per_year": 0.23183319223216176,
+     "sharpe_per_trade": 0.062406413031408814
+    },
+    "oos": {
+     "n": 570,
+     "trades_per_year": 144.578125,
+     "ev_ret": 0.0006655589523319197,
+     "ev_ret_ci": [
+      -0.012545314090968528,
+      0.013383716024600754
+     ],
+     "median_ret": 0.010732678255516208,
+     "ev_usd_per_unit": 4.084437222222281,
+     "win_rate": 0.531578947368421,
+     "max_loss_ret": -0.6621998004270655,
+     "max_loss_usd_per_unit": -750.3309,
+     "best_ret": 0.5918494194783317,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 1316.652,
+     "kelly": 0.025,
+     "log_growth_half_kelly_per_year": 0.0009260318402367842,
+     "sharpe_per_trade": 0.00424857433400424
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 405.8141,
+    "is": {
+     "n": 804,
+     "trades_per_year": 160.9983552631579,
+     "ev_ret": -0.018970687757500097,
+     "ev_ret_ci": [
+      -0.02959029176140583,
+      -0.007897069045533885
+     ],
+     "median_ret": -0.009991662554770873,
+     "ev_usd_per_unit": -3.7568331422253407,
+     "win_rate": 0.48134328358208955,
+     "max_loss_ret": -0.6261871020295678,
+     "max_loss_usd_per_unit": -162.62561666666647,
+     "best_ret": 0.3989845417405979,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 176.30937999999998,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.11762775238092042
+    },
+    "oos": {
+     "n": 570,
+     "trades_per_year": 144.578125,
+     "ev_ret": -0.019151175256009536,
+     "ev_ret_ci": [
+      -0.034320847215494936,
+      -0.0051526956890933584
+     ],
+     "median_ret": 0.000972845506400367,
+     "ev_usd_per_unit": -5.715551535923079,
+     "win_rate": 0.5017543859649123,
+     "max_loss_ret": -0.879037114501738,
+     "max_loss_usd_per_unit": -205.96563333333324,
+     "best_ret": 0.5009765301450725,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 329.3118374999999,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.10832218184652236
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "trend_ma": 0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 750.652,
+    "is": {
+     "n": 1183,
+     "trades_per_year": 236.89185855263156,
+     "ev_ret": 0.003346289004671949,
+     "ev_ret_ci": [
+      -0.012315392197250143,
+      0.018917271045141206
+     ],
+     "median_ret": -0.002084465732045158,
+     "ev_usd_per_unit": 0.03801342769260633,
+     "win_rate": 0.4945054945054945,
+     "max_loss_ret": -0.9749976005734629,
+     "max_loss_usd_per_unit": -1483.3087,
+     "best_ret": 1.4634403640963287,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 371.652,
+     "kelly": 0.045,
+     "log_growth_half_kelly_per_year": 0.013215411296616148,
+     "sharpe_per_trade": 0.012045091901715347
+    },
+    "oos": {
+     "n": 771,
+     "trades_per_year": 195.56093750000002,
+     "ev_ret": 0.0006402170207921375,
+     "ev_ret_ci": [
+      -0.018553708604744857,
+      0.019830060801584226
+     ],
+     "median_ret": -0.005036266147402858,
+     "ev_usd_per_unit": -0.2756986727193748,
+     "win_rate": 0.4889753566796368,
+     "max_loss_ret": -0.9279989861825406,
+     "max_loss_usd_per_unit": -1092.3159,
+     "best_ret": 1.1673278782536671,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 586.6519999999999,
+     "kelly": 0.01,
+     "log_growth_half_kelly_per_year": 0.0004374965936164839,
+     "sharpe_per_trade": 0.002303671921110292
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "max_iv_pct": 0.5
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 658.6519999999999,
+    "is": {
+     "n": 482,
+     "trades_per_year": 96.5189144736842,
+     "ev_ret": 0.007510688555729005,
+     "ev_ret_ci": [
+      -0.014579767651300332,
+      0.029689515160320184
+     ],
+     "median_ret": 0.0053029933009029195,
+     "ev_usd_per_unit": -0.15565899369357888,
+     "win_rate": 0.5103734439834025,
+     "max_loss_ret": -0.6693191817414018,
+     "max_loss_usd_per_unit": -335.31153333333333,
+     "best_ret": 1.0188097169133568,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 269.65199999999993,
+     "kelly": 0.125,
+     "log_growth_half_kelly_per_year": 0.033936541817676226,
+     "sharpe_per_trade": 0.030519952730536988
+    },
+    "oos": {
+     "n": 396,
+     "trades_per_year": 100.44375000000001,
+     "ev_ret": -0.0026077357766557843,
+     "ev_ret_ci": [
+      -0.028988539646991697,
+      0.02381015688170632
+     ],
+     "median_ret": 0.0017787280690422082,
+     "ev_usd_per_unit": -0.8071409169071341,
+     "win_rate": 0.5025252525252525,
+     "max_loss_ret": -0.9033610843992465,
+     "max_loss_usd_per_unit": -425.3147,
+     "best_ret": 1.1673278782536671,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 480.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.009721753625704545
+    }
+   }
+  ]
+ },
+ "seasonality:QQQ": {
+  "name": "seasonality",
+  "symbol": "QQQ",
+  "chosen": {
+   "windows": "pre_fomc"
+  },
+  "chosen_variant": 3,
+  "deflated_sharpe_is": 0.9500635440271693,
+  "is": {
+   "n": 47,
+   "trades_per_year": 9.41159539473684,
+   "ev_ret": 0.09231878565507078,
+   "ev_ret_ci": [
+    0.042470687443189575,
+    0.14815215264567774
+   ],
+   "median_ret": 0.04569340137444403,
+   "ev_usd_per_unit": 54.48945242316789,
+   "win_rate": 0.723404255319149,
+   "max_loss_ret": -0.2815778901620216,
+   "max_loss_usd_per_unit": -195.31706666666662,
+   "best_ret": 0.6151517915570143,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 470.652,
+   "kelly": 1.0,
+   "log_growth_half_kelly_per_year": 0.39106355339693305,
+   "sharpe_per_trade": 0.5054290661951889
+  },
+  "oos": {
+   "n": 32,
+   "trades_per_year": 8.116666666666667,
+   "ev_ret": 0.05196798254836415,
+   "ev_ret_ci": [
+    -0.0032949745658118756,
+    0.11429223049784533
+   ],
+   "median_ret": 0.04280518747728217,
+   "ev_usd_per_unit": 59.04677442708338,
+   "win_rate": 0.625,
+   "max_loss_ret": -0.4279480367881892,
+   "max_loss_usd_per_unit": -270.3142333333333,
+   "best_ret": 0.6770108734890542,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 950.6519999999998,
+   "kelly": 1.0,
+   "log_growth_half_kelly_per_year": 0.18003224107217533,
+   "sharpe_per_trade": 0.29577659842986576
+  },
+  "sizing_5k": {
+   "kelly": 1.0,
+   "kelly_boot_p25": 0.985,
+   "kelly_boot_p50": 1.0,
+   "kelly_boot_p75": 1.0,
+   "p_mean_positive": 0.96,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.5,
+   "min_fraction_for_one_contract": 0.2931304,
+   "unit_cost": 1465.652,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.5,
+    "risk_per_trade": 2500.0,
+    "contracts_at_5k": 1,
+    "ev_per_trade_usd": 129.91995637091037,
+    "growth_per_trade": 0.022180563581787514,
+    "median_growth_per_year": 0.19725596331547668
+   }
+  },
+  "unit_cost_today": 1465.652,
+  "unit_cost_pct_of_5k": 0.2931304,
+  "affordable": {
+   "variant": 3,
+   "overrides": {
+    "windows": "pre_fomc"
+   },
+   "unit_cost_today": 1465.652,
+   "is": {
+    "n": 47,
+    "trades_per_year": 9.41159539473684,
+    "ev_ret": 0.09231878565507078,
+    "ev_ret_ci": [
+     0.042470687443189575,
+     0.14815215264567774
+    ],
+    "median_ret": 0.04569340137444403,
+    "ev_usd_per_unit": 54.48945242316789,
+    "win_rate": 0.723404255319149,
+    "max_loss_ret": -0.2815778901620216,
+    "max_loss_usd_per_unit": -195.31706666666662,
+    "best_ret": 0.6151517915570143,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 470.652,
+    "kelly": 1.0,
+    "log_growth_half_kelly_per_year": 0.39106355339693305,
+    "sharpe_per_trade": 0.5054290661951889
+   },
+   "oos": {
+    "n": 32,
+    "trades_per_year": 8.116666666666667,
+    "ev_ret": 0.05196798254836415,
+    "ev_ret_ci": [
+     -0.0032949745658118756,
+     0.11429223049784533
+    ],
+    "median_ret": 0.04280518747728217,
+    "ev_usd_per_unit": 59.04677442708338,
+    "win_rate": 0.625,
+    "max_loss_ret": -0.4279480367881892,
+    "max_loss_usd_per_unit": -270.3142333333333,
+    "best_ret": 0.6770108734890542,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 950.6519999999998,
+    "kelly": 1.0,
+    "log_growth_half_kelly_per_year": 0.18003224107217533,
+    "sharpe_per_trade": 0.29577659842986576
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1230.652,
+    "is": {
+     "n": 187,
+     "trades_per_year": 37.44613486842105,
+     "ev_ret": 0.025961227958024146,
+     "ev_ret_ci": [
+      -0.07117666696470373,
+      0.13161087578272648
+     ],
+     "median_ret": 0.0063763201081711235,
+     "ev_usd_per_unit": 0.9197017804091755,
+     "win_rate": 0.5026737967914439,
+     "max_loss_ret": -1.0004034906634138,
+     "max_loss_usd_per_unit": -897.3073000000002,
+     "best_ret": 2.358906646835953,
+     "avg_hold_days": 4.754010695187166,
+     "unit_cost_median": 445.652,
+     "kelly": 0.055,
+     "log_growth_half_kelly_per_year": 0.020021690801404583,
+     "sharpe_per_trade": 0.03745555893869237
+    },
+    "oos": {
+     "n": 123,
+     "trades_per_year": 31.1984375,
+     "ev_ret": 0.09029312030775,
+     "ev_ret_ci": [
+      -0.0565915022654917,
+      0.2392195375320544
+     ],
+     "median_ret": 0.02531056772076473,
+     "ev_usd_per_unit": 62.51544879403797,
+     "win_rate": 0.5203252032520326,
+     "max_loss_ret": -1.000244684281406,
+     "max_loss_usd_per_unit": -1546.8068,
+     "best_ret": 2.817538069101931,
+     "avg_hold_days": 4.7073170731707314,
+     "unit_cost_median": 819.652,
+     "kelly": 0.145,
+     "log_growth_half_kelly_per_year": 0.1492963399268914,
+     "sharpe_per_trade": 0.10802518691281496
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "windows": "month_end"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1194.652,
+    "is": {
+     "n": 72,
+     "trades_per_year": 14.417763157894736,
+     "ev_ret": 0.06698649178931108,
+     "ev_ret_ci": [
+      -0.08971582724068022,
+      0.23073254475394514
+     ],
+     "median_ret": 0.04088833810561476,
+     "ev_usd_per_unit": 31.619811973655242,
+     "win_rate": 0.5138888888888888,
+     "max_loss_ret": -1.0002332547781065,
+     "max_loss_usd_per_unit": -663.8067999999998,
+     "best_ret": 1.5501075363855998,
+     "avg_hold_days": 4.75,
+     "unit_cost_median": 436.65199999999993,
+     "kelly": 0.145,
+     "log_growth_half_kelly_per_year": 0.051980138954996986,
+     "sharpe_per_trade": 0.09594222442703373
+    },
+    "oos": {
+     "n": 47,
+     "trades_per_year": 11.921354166666667,
+     "ev_ret": 0.13502647869268783,
+     "ev_ret_ci": [
+      -0.08493471587049675,
+      0.37084173203885495
+     ],
+     "median_ret": 0.081770528938242,
+     "ev_usd_per_unit": 124.91781957446808,
+     "win_rate": 0.574468085106383,
+     "max_loss_ret": -1.0001757788547574,
+     "max_loss_usd_per_unit": -1155.3152,
+     "best_ret": 1.7413812479726056,
+     "avg_hold_days": 4.74468085106383,
+     "unit_cost_median": 808.6519999999998,
+     "kelly": 0.23500000000000001,
+     "log_growth_half_kelly_per_year": 0.13926349827096385,
+     "sharpe_per_trade": 0.16996186025010107
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "windows": "opex"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1192.652,
+    "is": {
+     "n": 72,
+     "trades_per_year": 14.417763157894736,
+     "ev_ret": -0.059823061877890576,
+     "ev_ret_ci": [
+      -0.2550283892495802,
+      0.14383833045284947
+     ],
+     "median_ret": -0.39216980847654687,
+     "ev_usd_per_unit": -64.80064352513223,
+     "win_rate": 0.375,
+     "max_loss_ret": -1.0004034906634138,
+     "max_loss_usd_per_unit": -897.3073000000002,
+     "best_ret": 2.358906646835953,
+     "avg_hold_days": 7.0,
+     "unit_cost_median": 357.15199999999993,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.06994387401730695
+    },
+    "oos": {
+     "n": 47,
+     "trades_per_year": 11.921354166666667,
+     "ev_ret": 0.06589008780728599,
+     "ev_ret_ci": [
+      -0.24024777696318514,
+      0.402371365414998
+     ],
+     "median_ret": -0.27888053905242915,
+     "ev_usd_per_unit": -1.5156140070922117,
+     "win_rate": 0.3829787234042553,
+     "max_loss_ret": -1.000244684281406,
+     "max_loss_usd_per_unit": -1546.8068,
+     "best_ret": 2.817538116287234,
+     "avg_hold_days": 6.957446808510638,
+     "unit_cost_median": 761.652,
+     "kelly": 0.06,
+     "log_growth_half_kelly_per_year": 0.017393547776370446,
+     "sharpe_per_trade": 0.06016927163590711
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "windows": "pre_fomc"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1465.652,
+    "is": {
+     "n": 47,
+     "trades_per_year": 9.41159539473684,
+     "ev_ret": 0.09231878565507078,
+     "ev_ret_ci": [
+      0.042470687443189575,
+      0.14815215264567774
+     ],
+     "median_ret": 0.04569340137444403,
+     "ev_usd_per_unit": 54.48945242316789,
+     "win_rate": 0.723404255319149,
+     "max_loss_ret": -0.2815778901620216,
+     "max_loss_usd_per_unit": -195.31706666666662,
+     "best_ret": 0.6151517915570143,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 470.652,
+     "kelly": 1.0,
+     "log_growth_half_kelly_per_year": 0.39106355339693305,
+     "sharpe_per_trade": 0.5054290661951889
+    },
+    "oos": {
+     "n": 32,
+     "trades_per_year": 8.116666666666667,
+     "ev_ret": 0.05196798254836415,
+     "ev_ret_ci": [
+      -0.0032949745658118756,
+      0.11429223049784533
+     ],
+     "median_ret": 0.04280518747728217,
+     "ev_usd_per_unit": 59.04677442708338,
+     "win_rate": 0.625,
+     "max_loss_ret": -0.4279480367881892,
+     "max_loss_usd_per_unit": -270.3142333333333,
+     "best_ret": 0.6770108734890542,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 950.6519999999998,
+     "kelly": 1.0,
+     "log_growth_half_kelly_per_year": 0.18003224107217533,
+     "sharpe_per_trade": 0.29577659842986576
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 582.325,
+    "is": {
+     "n": 170,
+     "trades_per_year": 34.041940789473685,
+     "ev_ret": -0.06493773585184448,
+     "ev_ret_ci": [
+      -0.13517155274656856,
+      0.0015947749358472681
+     ],
+     "median_ret": -0.008002118616288509,
+     "ev_usd_per_unit": -20.246080256535883,
+     "win_rate": 0.4764705882352941,
+     "max_loss_ret": -1.0088771550007436,
+     "max_loss_usd_per_unit": -354.4719800000001,
+     "best_ret": 1.0603798366480066,
+     "avg_hold_days": 4.947058823529412,
+     "unit_cost_median": 256.81095,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.1440437087306123
+    },
+    "oos": {
+     "n": 123,
+     "trades_per_year": 31.1984375,
+     "ev_ret": -0.0528472390727038,
+     "ev_ret_ci": [
+      -0.140735321144582,
+      0.03184007622651853
+     ],
+     "median_ret": 0.014299987211184386,
+     "ev_usd_per_unit": -24.11427294037936,
+     "win_rate": 0.5365853658536586,
+     "max_loss_ret": -1.0038777308034228,
+     "max_loss_usd_per_unit": -618.9774499999997,
+     "best_ret": 0.8671842025125311,
+     "avg_hold_days": 4.7073170731707314,
+     "unit_cost_median": 413.31279999999987,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.109963061179424
+    }
+   }
+  ]
+ },
+ "seasonality:SPY": {
+  "name": "seasonality",
+  "symbol": "SPY",
+  "chosen": {
+   "windows": "pre_fomc"
+  },
+  "chosen_variant": 3,
+  "deflated_sharpe_is": 0.6945321229611771,
+  "is": {
+   "n": 47,
+   "trades_per_year": 9.41159539473684,
+   "ev_ret": 0.04409366641068966,
+   "ev_ret_ci": [
+    0.0065981358527280225,
+    0.08446227576272942
+   ],
+   "median_ret": 0.015597486022095913,
+   "ev_usd_per_unit": 40.04208381205677,
+   "win_rate": 0.5531914893617021,
+   "max_loss_ret": -0.2817007372888873,
+   "max_loss_usd_per_unit": -241.31949999999986,
+   "best_ret": 0.5072548503228118,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 525.6519999999999,
+   "kelly": 1.0,
+   "log_growth_half_kelly_per_year": 0.1847707011565429,
+   "sharpe_per_trade": 0.31836260893575674
+  },
+  "oos": {
+   "n": 32,
+   "trades_per_year": 8.116666666666667,
+   "ev_ret": 0.02027046806741961,
+   "ev_ret_ci": [
+    -0.022979235178868507,
+    0.0727358549027765
+   ],
+   "median_ret": 0.011036447299833479,
+   "ev_usd_per_unit": 17.67517958333339,
+   "win_rate": 0.5625,
+   "max_loss_ret": -0.2558301293693276,
+   "max_loss_usd_per_unit": -170.32699999999994,
+   "best_ret": 0.4857856379371516,
+   "avg_hold_days": 1.0,
+   "unit_cost_median": 815.652,
+   "kelly": 1.0,
+   "log_growth_half_kelly_per_year": 0.06274330935092284,
+   "sharpe_per_trade": 0.13960177833538367
+  },
+  "sizing_5k": {
+   "kelly": 1.0,
+   "kelly_boot_p25": 0.14875,
+   "kelly_boot_p50": 1.0,
+   "kelly_boot_p75": 1.0,
+   "p_mean_positive": 0.805,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.5,
+   "min_fraction_for_one_contract": 0.21213039999999997,
+   "unit_cost": 1060.6519999999998,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.5,
+    "risk_per_trade": 2500.0,
+    "contracts_at_5k": 2,
+    "ev_per_trade_usd": 50.67617016854903,
+    "growth_per_trade": 0.007730181850216366,
+    "median_growth_per_year": 0.06475349188501345
+   }
+  },
+  "unit_cost_today": 1060.6519999999998,
+  "unit_cost_pct_of_5k": 0.21213039999999997,
+  "affordable": {
+   "variant": 3,
+   "overrides": {
+    "windows": "pre_fomc"
+   },
+   "unit_cost_today": 1060.6519999999998,
+   "is": {
+    "n": 47,
+    "trades_per_year": 9.41159539473684,
+    "ev_ret": 0.04409366641068966,
+    "ev_ret_ci": [
+     0.0065981358527280225,
+     0.08446227576272942
+    ],
+    "median_ret": 0.015597486022095913,
+    "ev_usd_per_unit": 40.04208381205677,
+    "win_rate": 0.5531914893617021,
+    "max_loss_ret": -0.2817007372888873,
+    "max_loss_usd_per_unit": -241.31949999999986,
+    "best_ret": 0.5072548503228118,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 525.6519999999999,
+    "kelly": 1.0,
+    "log_growth_half_kelly_per_year": 0.1847707011565429,
+    "sharpe_per_trade": 0.31836260893575674
+   },
+   "oos": {
+    "n": 32,
+    "trades_per_year": 8.116666666666667,
+    "ev_ret": 0.02027046806741961,
+    "ev_ret_ci": [
+     -0.022979235178868507,
+     0.0727358549027765
+    ],
+    "median_ret": 0.011036447299833479,
+    "ev_usd_per_unit": 17.67517958333339,
+    "win_rate": 0.5625,
+    "max_loss_ret": -0.2558301293693276,
+    "max_loss_usd_per_unit": -170.32699999999994,
+    "best_ret": 0.4857856379371516,
+    "avg_hold_days": 1.0,
+    "unit_cost_median": 815.652,
+    "kelly": 1.0,
+    "log_growth_half_kelly_per_year": 0.06274330935092284,
+    "sharpe_per_trade": 0.13960177833538367
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1003.6519999999998,
+    "is": {
+     "n": 187,
+     "trades_per_year": 37.44613486842105,
+     "ev_ret": -0.015385052789395821,
+     "ev_ret_ci": [
+      -0.10043027756575607,
+      0.07722299303481221
+     ],
+     "median_ret": -0.022699123932096502,
+     "ev_usd_per_unit": -8.786899500466829,
+     "win_rate": 0.45989304812834225,
+     "max_loss_ret": -1.0003742276116157,
+     "max_loss_usd_per_unit": -1326.8068,
+     "best_ret": 1.7357648234383822,
+     "avg_hold_days": 4.754010695187166,
+     "unit_cost_median": 491.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.02547049748845055
+    },
+    "oos": {
+     "n": 123,
+     "trades_per_year": 31.1984375,
+     "ev_ret": 0.013237995032013186,
+     "ev_ret_ci": [
+      -0.112377340740469,
+      0.13710691169272027
+     ],
+     "median_ret": -0.008696611798866027,
+     "ev_usd_per_unit": 17.209610894308984,
+     "win_rate": 0.4959349593495935,
+     "max_loss_ret": -1.0001462236882375,
+     "max_loss_usd_per_unit": -1193.3167,
+     "best_ret": 2.5134706765036885,
+     "avg_hold_days": 4.7073170731707314,
+     "unit_cost_median": 748.652,
+     "kelly": 0.025,
+     "log_growth_half_kelly_per_year": 0.003966185895737049,
+     "sharpe_per_trade": 0.018762027636183096
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "windows": "month_end"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1003.6519999999998,
+    "is": {
+     "n": 72,
+     "trades_per_year": 14.417763157894736,
+     "ev_ret": 0.08695361685775735,
+     "ev_ret_ci": [
+      -0.05110708227189367,
+      0.23377691791134603
+     ],
+     "median_ret": 0.014823637618373488,
+     "ev_usd_per_unit": 58.12530474041008,
+     "win_rate": 0.5138888888888888,
+     "max_loss_ret": -0.9716782193019234,
+     "max_loss_usd_per_unit": -916.3138,
+     "best_ret": 1.7357648234383822,
+     "avg_hold_days": 4.75,
+     "unit_cost_median": 485.65200000000004,
+     "kelly": 0.25,
+     "log_growth_half_kelly_per_year": 0.11563860298886075,
+     "sharpe_per_trade": 0.1418016964573816
+    },
+    "oos": {
+     "n": 47,
+     "trades_per_year": 11.921354166666667,
+     "ev_ret": 0.05410655315543008,
+     "ev_ret_ci": [
+      -0.13513488970175158,
+      0.24990314439270056
+     ],
+     "median_ret": 0.09787945362498797,
+     "ev_usd_per_unit": 77.63341787234044,
+     "win_rate": 0.5319148936170213,
+     "max_loss_ret": -0.9778420357205475,
+     "max_loss_usd_per_unit": -867.30785,
+     "best_ret": 2.027120495063449,
+     "avg_hold_days": 4.74468085106383,
+     "unit_cost_median": 739.6519999999999,
+     "kelly": 0.125,
+     "log_growth_half_kelly_per_year": 0.029874580993700193,
+     "sharpe_per_trade": 0.07947747005837229
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "windows": "opex"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 907.652,
+    "is": {
+     "n": 72,
+     "trades_per_year": 14.417763157894736,
+     "ev_ret": -0.1556953824386251,
+     "ev_ret_ci": [
+      -0.3173005983373684,
+      0.012926406017068678
+     ],
+     "median_ret": -0.4718396919754163,
+     "ev_usd_per_unit": -107.0854172806437,
+     "win_rate": 0.3611111111111111,
+     "max_loss_ret": -1.0003742276116157,
+     "max_loss_usd_per_unit": -1326.8068,
+     "best_ret": 1.72852437018265,
+     "avg_hold_days": 7.0,
+     "unit_cost_median": 429.15200000000004,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.21301785693768263
+    },
+    "oos": {
+     "n": 47,
+     "trades_per_year": 11.921354166666667,
+     "ev_ret": -0.033263611276191686,
+     "ev_ret_ci": [
+      -0.28769977591695883,
+      0.24691698624530717
+     ],
+     "median_ret": -0.34944994864895523,
+     "ev_usd_per_unit": -44.62966666666663,
+     "win_rate": 0.40425531914893614,
+     "max_loss_ret": -1.0001462236882375,
+     "max_loss_usd_per_unit": -1193.3167,
+     "best_ret": 2.5134706765036885,
+     "avg_hold_days": 6.957446808510638,
+     "unit_cost_median": 701.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.03631969028760702
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "windows": "pre_fomc"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1060.6519999999998,
+    "is": {
+     "n": 47,
+     "trades_per_year": 9.41159539473684,
+     "ev_ret": 0.04409366641068966,
+     "ev_ret_ci": [
+      0.0065981358527280225,
+      0.08446227576272942
+     ],
+     "median_ret": 0.015597486022095913,
+     "ev_usd_per_unit": 40.04208381205677,
+     "win_rate": 0.5531914893617021,
+     "max_loss_ret": -0.2817007372888873,
+     "max_loss_usd_per_unit": -241.31949999999986,
+     "best_ret": 0.5072548503228118,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 525.6519999999999,
+     "kelly": 1.0,
+     "log_growth_half_kelly_per_year": 0.1847707011565429,
+     "sharpe_per_trade": 0.31836260893575674
+    },
+    "oos": {
+     "n": 32,
+     "trades_per_year": 8.116666666666667,
+     "ev_ret": 0.02027046806741961,
+     "ev_ret_ci": [
+      -0.022979235178868507,
+      0.0727358549027765
+     ],
+     "median_ret": 0.011036447299833479,
+     "ev_usd_per_unit": 17.67517958333339,
+     "win_rate": 0.5625,
+     "max_loss_ret": -0.2558301293693276,
+     "max_loss_usd_per_unit": -170.32699999999994,
+     "best_ret": 0.4857856379371516,
+     "avg_hold_days": 1.0,
+     "unit_cost_median": 815.652,
+     "kelly": 1.0,
+     "log_growth_half_kelly_per_year": 0.06274330935092284,
+     "sharpe_per_trade": 0.13960177833538367
+    }
+   },
+   {
+    "variant": 4,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 540.31695,
+    "is": {
+     "n": 187,
+     "trades_per_year": 37.44613486842105,
+     "ev_ret": -0.047047287890353735,
+     "ev_ret_ci": [
+      -0.10827879316078175,
+      0.014991706941896695
+     ],
+     "median_ret": -0.01254901132009183,
+     "ev_usd_per_unit": -17.859561863169468,
+     "win_rate": 0.46524064171123,
+     "max_loss_ret": -1.0053478589301876,
+     "max_loss_usd_per_unit": -369.4696000000002,
+     "best_ret": 0.968507877241959,
+     "avg_hold_days": 4.754010695187166,
+     "unit_cost_median": 274.3140999999999,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.11109390247628216
+    },
+    "oos": {
+     "n": 123,
+     "trades_per_year": 31.1984375,
+     "ev_ret": -0.04172837897247425,
+     "ev_ret_ci": [
+      -0.1281737737018591,
+      0.039758003569175665
+     ],
+     "median_ret": 0.004942160960001774,
+     "ev_usd_per_unit": -16.867083013937222,
+     "win_rate": 0.5121951219512195,
+     "max_loss_ret": -1.0020037528794856,
+     "max_loss_usd_per_unit": -578.4735000000001,
+     "best_ret": 0.8963844670470074,
+     "avg_hold_days": 4.7073170731707314,
+     "unit_cost_median": 472.31153333333333,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.08840300755747234
+    }
+   }
+  ]
+ },
+ "spy_qqq_stat_arb:PAIR": {
+  "name": "spy_qqq_stat_arb",
+  "symbol": "PAIR",
+  "chosen": {
+   "entry_z": 1.5
+  },
+  "chosen_variant": 1,
+  "deflated_sharpe_is": 0.842542508474531,
+  "is": {
+   "n": 66,
+   "trades_per_year": 13.21628289473684,
+   "ev_ret": 0.0653841808932543,
+   "ev_ret_ci": [
+    -0.02995923877394368,
+    0.16434192417561125
+   ],
+   "median_ret": 0.05007324721281474,
+   "ev_usd_per_unit": 88.95576835858593,
+   "win_rate": 0.5909090909090909,
+   "max_loss_ret": -0.5937428269431352,
+   "max_loss_usd_per_unit": -1768.6414999999997,
+   "best_ret": 1.2533978258892458,
+   "avg_hold_days": 17.90909090909091,
+   "unit_cost_median": 1909.304,
+   "kelly": 0.41000000000000003,
+   "log_growth_half_kelly_per_year": 0.13163058489635834,
+   "sharpe_per_trade": 0.15941575139041686
+  },
+  "oos": {
+   "n": 39,
+   "trades_per_year": 9.8921875,
+   "ev_ret": -0.040642020798187246,
+   "ev_ret_ci": [
+    -0.15487509121023166,
+    0.08255727168761061
+   ],
+   "median_ret": -0.002097779611186309,
+   "ev_usd_per_unit": -156.38412051282046,
+   "win_rate": 0.48717948717948717,
+   "max_loss_ret": -0.6077632825276544,
+   "max_loss_usd_per_unit": -2738.9681,
+   "best_ret": 1.011741289859963,
+   "avg_hold_days": 20.94871794871795,
+   "unit_cost_median": 2366.304,
+   "kelly": 0.0,
+   "log_growth_half_kelly_per_year": 0.0,
+   "sharpe_per_trade": -0.10522264100415202
+  },
+  "sizing_5k": {
+   "kelly": 0.0,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.0,
+   "kelly_boot_p75": 0.0,
+   "p_mean_positive": 0.265,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0,
+   "min_fraction_for_one_contract": 0.7330608000000001,
+   "unit_cost": 3665.304,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": -0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   }
+  },
+  "unit_cost_today": 3665.304,
+  "unit_cost_pct_of_5k": 0.7330608000000001,
+  "affordable": {
+   "variant": 3,
+   "overrides": {
+    "structure": "debit_spread"
+   },
+   "unit_cost_today": 1700.6517999999992,
+   "is": {
+    "n": 39,
+    "trades_per_year": 7.809621710526315,
+    "ev_ret": 0.018933732673304608,
+    "ev_ret_ci": [
+     -0.04215957265817955,
+     0.08253924640879148
+    ],
+    "median_ret": 0.012202901270470355,
+    "ev_usd_per_unit": 10.21612316239325,
+    "win_rate": 0.5897435897435898,
+    "max_loss_ret": -0.6091086221669221,
+    "max_loss_usd_per_unit": -523.6123999999996,
+    "best_ret": 0.497396919642767,
+    "avg_hold_days": 20.205128205128204,
+    "unit_cost_median": 712.6363999999999,
+    "kelly": 0.44,
+    "log_growth_half_kelly_per_year": 0.02458642953209309,
+    "sharpe_per_trade": 0.09168058996628649
+   },
+   "oos": {
+    "n": 26,
+    "trades_per_year": 6.594791666666667,
+    "ev_ret": -0.02001748116220087,
+    "ev_ret_ci": [
+     -0.09159330820770097,
+     0.04484815012063217
+    ],
+    "median_ret": 0.044409168502534915,
+    "ev_usd_per_unit": -53.88159423076903,
+    "win_rate": 0.6153846153846154,
+    "max_loss_ret": -0.45396868599829954,
+    "max_loss_usd_per_unit": -1257.9341999999997,
+    "best_ret": 0.20324505694824793,
+    "avg_hold_days": 22.884615384615383,
+    "unit_cost_median": 1288.63355,
+    "kelly": 0.0,
+    "log_growth_half_kelly_per_year": 0.0,
+    "sharpe_per_trade": -0.10911360332481472
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3546.304,
+    "is": {
+     "n": 44,
+     "trades_per_year": 8.810855263157894,
+     "ev_ret": 0.06695324843370655,
+     "ev_ret_ci": [
+      -0.057400530248314686,
+      0.19184024189091856
+     ],
+     "median_ret": -0.03050222048743384,
+     "ev_usd_per_unit": 95.07599128787888,
+     "win_rate": 0.45454545454545453,
+     "max_loss_ret": -0.5963431063055993,
+     "max_loss_usd_per_unit": -1768.6414999999997,
+     "best_ret": 1.0703592142929383,
+     "avg_hold_days": 18.25,
+     "unit_cost_median": 1961.804,
+     "kelly": 0.41500000000000004,
+     "log_growth_half_kelly_per_year": 0.09068343753829947,
+     "sharpe_per_trade": 0.16100127458249833
+    },
+    "oos": {
+     "n": 27,
+     "trades_per_year": 6.8484375,
+     "ev_ret": 0.042441691980938015,
+     "ev_ret_ci": [
+      -0.09754273465945805,
+      0.1949084733262856
+     ],
+     "median_ret": 0.039005438166703855,
+     "ev_usd_per_unit": -6.597148148148015,
+     "win_rate": 0.6296296296296297,
+     "max_loss_ret": -0.5670301031494586,
+     "max_loss_usd_per_unit": -2899.9686999999994,
+     "best_ret": 1.011741289859963,
+     "avg_hold_days": 21.85185185185185,
+     "unit_cost_median": 2359.304,
+     "kelly": 0.29,
+     "log_growth_half_kelly_per_year": 0.031089261718732164,
+     "sharpe_per_trade": 0.10524190306685446
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "entry_z": 1.5
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3665.304,
+    "is": {
+     "n": 66,
+     "trades_per_year": 13.21628289473684,
+     "ev_ret": 0.0653841808932543,
+     "ev_ret_ci": [
+      -0.02995923877394368,
+      0.16434192417561125
+     ],
+     "median_ret": 0.05007324721281474,
+     "ev_usd_per_unit": 88.95576835858593,
+     "win_rate": 0.5909090909090909,
+     "max_loss_ret": -0.5937428269431352,
+     "max_loss_usd_per_unit": -1768.6414999999997,
+     "best_ret": 1.2533978258892458,
+     "avg_hold_days": 17.90909090909091,
+     "unit_cost_median": 1909.304,
+     "kelly": 0.41000000000000003,
+     "log_growth_half_kelly_per_year": 0.13163058489635834,
+     "sharpe_per_trade": 0.15941575139041686
+    },
+    "oos": {
+     "n": 39,
+     "trades_per_year": 9.8921875,
+     "ev_ret": -0.040642020798187246,
+     "ev_ret_ci": [
+      -0.15487509121023166,
+      0.08255727168761061
+     ],
+     "median_ret": -0.002097779611186309,
+     "ev_usd_per_unit": -156.38412051282046,
+     "win_rate": 0.48717948717948717,
+     "max_loss_ret": -0.6077632825276544,
+     "max_loss_usd_per_unit": -2738.9681,
+     "best_ret": 1.011741289859963,
+     "avg_hold_days": 20.94871794871795,
+     "unit_cost_median": 2366.304,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.10522264100415202
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "lookback": 120
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 3126.304,
+    "is": {
+     "n": 33,
+     "trades_per_year": 6.60814144736842,
+     "ev_ret": 0.05434398426907231,
+     "ev_ret_ci": [
+      -0.10953912937185478,
+      0.22580322927980354
+     ],
+     "median_ret": -0.02220063632073173,
+     "ev_usd_per_unit": 61.49805959595969,
+     "win_rate": 0.48484848484848486,
+     "max_loss_ret": -0.5937428269431352,
+     "max_loss_usd_per_unit": -1768.6414999999997,
+     "best_ret": 1.2533978258892458,
+     "avg_hold_days": 21.939393939393938,
+     "unit_cost_median": 1929.304,
+     "kelly": 0.225,
+     "log_growth_half_kelly_per_year": 0.030044226794983364,
+     "sharpe_per_trade": 0.10708557308624662
+    },
+    "oos": {
+     "n": 15,
+     "trades_per_year": 3.8046875,
+     "ev_ret": 0.007043801657506421,
+     "ev_ret_ci": [
+      -0.20382566550408943,
+      0.2390380405920662
+     ],
+     "median_ret": -0.04905040561724743,
+     "ev_usd_per_unit": 39.863280000000124,
+     "win_rate": 0.4666666666666667,
+     "max_loss_ret": -0.5700450830987829,
+     "max_loss_usd_per_unit": -1126.6492999999994,
+     "best_ret": 0.8217742301051253,
+     "avg_hold_days": 24.133333333333333,
+     "unit_cost_median": 2684.304,
+     "kelly": 0.04,
+     "log_growth_half_kelly_per_year": 0.0003939583983018689,
+     "sharpe_per_trade": 0.015728762011382087
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1700.6517999999992,
+    "is": {
+     "n": 39,
+     "trades_per_year": 7.809621710526315,
+     "ev_ret": 0.018933732673304608,
+     "ev_ret_ci": [
+      -0.04215957265817955,
+      0.08253924640879148
+     ],
+     "median_ret": 0.012202901270470355,
+     "ev_usd_per_unit": 10.21612316239325,
+     "win_rate": 0.5897435897435898,
+     "max_loss_ret": -0.6091086221669221,
+     "max_loss_usd_per_unit": -523.6123999999996,
+     "best_ret": 0.497396919642767,
+     "avg_hold_days": 20.205128205128204,
+     "unit_cost_median": 712.6363999999999,
+     "kelly": 0.44,
+     "log_growth_half_kelly_per_year": 0.02458642953209309,
+     "sharpe_per_trade": 0.09168058996628649
+    },
+    "oos": {
+     "n": 26,
+     "trades_per_year": 6.594791666666667,
+     "ev_ret": -0.02001748116220087,
+     "ev_ret_ci": [
+      -0.09159330820770097,
+      0.04484815012063217
+     ],
+     "median_ret": 0.044409168502534915,
+     "ev_usd_per_unit": -53.88159423076903,
+     "win_rate": 0.6153846153846154,
+     "max_loss_ret": -0.45396868599829954,
+     "max_loss_usd_per_unit": -1257.9341999999997,
+     "best_ret": 0.20324505694824793,
+     "avg_hold_days": 22.884615384615383,
+     "unit_cost_median": 1288.63355,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.10911360332481472
+    }
+   }
+  ]
+ },
+ "tail_hedge:QQQ": {
+  "name": "tail_hedge",
+  "symbol": "QQQ",
+  "chosen": {
+   "put_delta": 0.05
+  },
+  "chosen_variant": 1,
+  "deflated_sharpe_is": 0.5779903869624221,
+  "is": {
+   "n": 22,
+   "trades_per_year": 4.405427631578947,
+   "ev_ret": 0.4261771599970747,
+   "ev_ret_ci": [
+    -0.26955798563536126,
+    1.1568505625745706
+   ],
+   "median_ret": -0.7067750890629907,
+   "ev_usd_per_unit": 5.736695808080816,
+   "win_rate": 0.45454545454545453,
+   "max_loss_ret": -0.9980006602877466,
+   "max_loss_usd_per_unit": -175.30744999999996,
+   "best_ret": 4.083862944997124,
+   "avg_hold_days": 44.22727272727273,
+   "unit_cost_median": 51.152,
+   "kelly": 0.195,
+   "log_growth_half_kelly_per_year": 0.12696340234846817,
+   "sharpe_per_trade": 0.24302544738968618
+  },
+  "oos": {
+   "n": 17,
+   "trades_per_year": 4.311979166666667,
+   "ev_ret": 0.04934266665230264,
+   "ev_ret_ci": [
+    -0.5769007391107839,
+    0.7730738724055753
+   ],
+   "median_ret": -0.7577622555429635,
+   "ev_usd_per_unit": 11.690264183006548,
+   "win_rate": 0.29411764705882354,
+   "max_loss_ret": -0.99767786508086,
+   "max_loss_usd_per_unit": -148.30680999999998,
+   "best_ret": 3.379283368249122,
+   "avg_hold_days": 50.529411764705884,
+   "unit_cost_median": 115.652,
+   "kelly": 0.025,
+   "log_growth_half_kelly_per_year": 0.0019900669974649145,
+   "sharpe_per_trade": 0.03374417022304282
+  },
+  "sizing_5k": {
+   "kelly": 0.025,
+   "kelly_boot_p25": 0.0,
+   "kelly_boot_p50": 0.01,
+   "kelly_boot_p75": 0.14,
+   "p_mean_positive": 0.52,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0125,
+   "min_fraction_for_one_contract": 0.03823039999999999,
+   "unit_cost": 191.15199999999996,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0125,
+    "risk_per_trade": 62.5,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 3.083916665768915,
+    "growth_per_trade": 0.0004615205502032414,
+    "median_growth_per_year": 0.001992048495011778
+   }
+  },
+  "unit_cost_today": 191.15199999999996,
+  "unit_cost_pct_of_5k": 0.03823039999999999,
+  "affordable": {
+   "variant": 1,
+   "overrides": {
+    "put_delta": 0.05
+   },
+   "unit_cost_today": 191.15199999999996,
+   "is": {
+    "n": 22,
+    "trades_per_year": 4.405427631578947,
+    "ev_ret": 0.4261771599970747,
+    "ev_ret_ci": [
+     -0.26955798563536126,
+     1.1568505625745706
+    ],
+    "median_ret": -0.7067750890629907,
+    "ev_usd_per_unit": 5.736695808080816,
+    "win_rate": 0.45454545454545453,
+    "max_loss_ret": -0.9980006602877466,
+    "max_loss_usd_per_unit": -175.30744999999996,
+    "best_ret": 4.083862944997124,
+    "avg_hold_days": 44.22727272727273,
+    "unit_cost_median": 51.152,
+    "kelly": 0.195,
+    "log_growth_half_kelly_per_year": 0.12696340234846817,
+    "sharpe_per_trade": 0.24302544738968618
+   },
+   "oos": {
+    "n": 17,
+    "trades_per_year": 4.311979166666667,
+    "ev_ret": 0.04934266665230264,
+    "ev_ret_ci": [
+     -0.5769007391107839,
+     0.7730738724055753
+    ],
+    "median_ret": -0.7577622555429635,
+    "ev_usd_per_unit": 11.690264183006548,
+    "win_rate": 0.29411764705882354,
+    "max_loss_ret": -0.99767786508086,
+    "max_loss_usd_per_unit": -148.30680999999998,
+    "best_ret": 3.379283368249122,
+    "avg_hold_days": 50.529411764705884,
+    "unit_cost_median": 115.652,
+    "kelly": 0.025,
+    "log_growth_half_kelly_per_year": 0.0019900669974649145,
+    "sharpe_per_trade": 0.03374417022304282
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 397.15199999999993,
+    "is": {
+     "n": 22,
+     "trades_per_year": 4.405427631578947,
+     "ev_ret": 0.38529135802603226,
+     "ev_ret_ci": [
+      -0.26262770159512494,
+      1.0620865798575776
+     ],
+     "median_ret": -0.6960780207891913,
+     "ev_usd_per_unit": 9.916955566378084,
+     "win_rate": 0.45454545454545453,
+     "max_loss_ret": -0.9880590668607747,
+     "max_loss_usd_per_unit": -300.30693333333335,
+     "best_ret": 3.587454519680576,
+     "avg_hold_days": 44.63636363636363,
+     "unit_cost_median": 93.152,
+     "kelly": 0.2,
+     "log_growth_half_kelly_per_year": 0.11819157678717723,
+     "sharpe_per_trade": 0.23665509815355873
+    },
+    "oos": {
+     "n": 17,
+     "trades_per_year": 4.311979166666667,
+     "ev_ret": -0.14797586277133307,
+     "ev_ret_ci": [
+      -0.6127568566464798,
+      0.3842138602475557
+     ],
+     "median_ret": -0.786852932001294,
+     "ev_usd_per_unit": -29.8998633333333,
+     "win_rate": 0.29411764705882354,
+     "max_loss_ret": -0.9844067151859667,
+     "max_loss_usd_per_unit": -274.3068999999999,
+     "best_ret": 1.877326838959832,
+     "avg_hold_days": 50.529411764705884,
+     "unit_cost_median": 245.65200000000002,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.13719824373522507
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "put_delta": 0.05
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 191.15199999999996,
+    "is": {
+     "n": 22,
+     "trades_per_year": 4.405427631578947,
+     "ev_ret": 0.4261771599970747,
+     "ev_ret_ci": [
+      -0.26955798563536126,
+      1.1568505625745706
+     ],
+     "median_ret": -0.7067750890629907,
+     "ev_usd_per_unit": 5.736695808080816,
+     "win_rate": 0.45454545454545453,
+     "max_loss_ret": -0.9980006602877466,
+     "max_loss_usd_per_unit": -175.30744999999996,
+     "best_ret": 4.083862944997124,
+     "avg_hold_days": 44.22727272727273,
+     "unit_cost_median": 51.152,
+     "kelly": 0.195,
+     "log_growth_half_kelly_per_year": 0.12696340234846817,
+     "sharpe_per_trade": 0.24302544738968618
+    },
+    "oos": {
+     "n": 17,
+     "trades_per_year": 4.311979166666667,
+     "ev_ret": 0.04934266665230264,
+     "ev_ret_ci": [
+      -0.5769007391107839,
+      0.7730738724055753
+     ],
+     "median_ret": -0.7577622555429635,
+     "ev_usd_per_unit": 11.690264183006548,
+     "win_rate": 0.29411764705882354,
+     "max_loss_ret": -0.99767786508086,
+     "max_loss_usd_per_unit": -148.30680999999998,
+     "best_ret": 3.379283368249122,
+     "avg_hold_days": 50.529411764705884,
+     "unit_cost_median": 115.652,
+     "kelly": 0.025,
+     "log_growth_half_kelly_per_year": 0.0019900669974649145,
+     "sharpe_per_trade": 0.03374417022304282
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "target_dte": 60,
+     "max_iv_pct": 0.5
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 373.65199999999993,
+    "is": {
+     "n": 45,
+     "trades_per_year": 9.01110197368421,
+     "ev_ret": -0.18482152351067774,
+     "ev_ret_ci": [
+      -0.4819719485163261,
+      0.172662364171631
+     ],
+     "median_ret": -0.6570608091758218,
+     "ev_usd_per_unit": -40.730986099647254,
+     "win_rate": 0.3111111111111111,
+     "max_loss_ret": -0.995313229783305,
+     "max_loss_usd_per_unit": -247.30808333333334,
+     "best_ret": 3.9852959203217777,
+     "avg_hold_days": 26.955555555555556,
+     "unit_cost_median": 89.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.1653674175352049
+    },
+    "oos": {
+     "n": 36,
+     "trades_per_year": 9.13125,
+     "ev_ret": -0.09992544339164362,
+     "ev_ret_ci": [
+      -0.48811389326243465,
+      0.34258483482048346
+     ],
+     "median_ret": -0.6680763147776229,
+     "ev_usd_per_unit": -11.116885225970009,
+     "win_rate": 0.2222222222222222,
+     "max_loss_ret": -0.9796836830270981,
+     "max_loss_usd_per_unit": -327.3082666666667,
+     "best_ret": 3.5238063085082985,
+     "avg_hold_days": 26.583333333333332,
+     "unit_cost_median": 208.152,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.07676680465467321
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "profit_take": 6.0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 397.15199999999993,
+    "is": {
+     "n": 22,
+     "trades_per_year": 4.405427631578947,
+     "ev_ret": 0.039087546336064205,
+     "ev_ret_ci": [
+      -0.4651168677139307,
+      0.6037025522258711
+     ],
+     "median_ret": -0.6960780207891913,
+     "ev_usd_per_unit": -17.946107034632035,
+     "win_rate": 0.36363636363636365,
+     "max_loss_ret": -0.9880590668607747,
+     "max_loss_usd_per_unit": -300.30693333333335,
+     "best_ret": 3.4670920002513674,
+     "avg_hold_days": 47.04545454545455,
+     "unit_cost_median": 93.152,
+     "kelly": 0.025,
+     "log_growth_half_kelly_per_year": 0.0015880361784564067,
+     "sharpe_per_trade": 0.029626491466654255
+    },
+    "oos": {
+     "n": 17,
+     "trades_per_year": 4.311979166666667,
+     "ev_ret": -0.14797586596456408,
+     "ev_ret_ci": [
+      -0.6127568639217239,
+      0.3842138597305329
+     ],
+     "median_ret": -0.7868529526333048,
+     "ev_usd_per_unit": -29.89986423669464,
+     "win_rate": 0.29411764705882354,
+     "max_loss_ret": -0.9844067151859667,
+     "max_loss_usd_per_unit": -274.3068999999999,
+     "best_ret": 1.877326838959832,
+     "avg_hold_days": 50.529411764705884,
+     "unit_cost_median": 245.65200000000004,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.13719824628839183
+    }
+   }
+  ]
+ },
+ "tail_hedge:SPY": {
+  "name": "tail_hedge",
+  "symbol": "SPY",
+  "chosen": {
+   "put_delta": 0.05
+  },
+  "chosen_variant": 1,
+  "deflated_sharpe_is": 0.9873273411351251,
+  "is": {
+   "n": 25,
+   "trades_per_year": 5.006167763157895,
+   "ev_ret": 1.8122225683472148,
+   "ev_ret_ci": [
+    0.6682849032369989,
+    3.0507884023508054
+   ],
+   "median_ret": 0.8195307339079997,
+   "ev_usd_per_unit": 122.4690904,
+   "win_rate": 0.56,
+   "max_loss_ret": -1.0054027642049421,
+   "max_loss_usd_per_unit": -147.30680999999998,
+   "best_ret": 10.144239909772015,
+   "avg_hold_days": 38.88,
+   "unit_cost_median": 57.65199999999999,
+   "kelly": 0.435,
+   "log_growth_half_kelly_per_year": 1.1214376088153597,
+   "sharpe_per_trade": 0.5752715245769852
+  },
+  "oos": {
+   "n": 19,
+   "trades_per_year": 4.819270833333333,
+   "ev_ret": 1.3797741986814822,
+   "ev_ret_ci": [
+    0.01056444277265706,
+    3.1729708143575985
+   ],
+   "median_ret": -0.6941797251500172,
+   "ev_usd_per_unit": 148.45099894736842,
+   "win_rate": 0.42105263157894735,
+   "max_loss_ret": -1.0016707680352288,
+   "max_loss_usd_per_unit": -134.30745,
+   "best_ret": 13.353200890480569,
+   "avg_hold_days": 45.578947368421055,
+   "unit_cost_median": 116.652,
+   "kelly": 0.31,
+   "log_growth_half_kelly_per_year": 0.5793252814859439,
+   "sharpe_per_trade": 0.38303873709106434
+  },
+  "sizing_5k": {
+   "kelly": 0.31,
+   "kelly_boot_p25": 0.19,
+   "kelly_boot_p50": 0.32,
+   "kelly_boot_p75": 0.41500000000000004,
+   "p_mean_positive": 0.9725,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.155,
+   "min_fraction_for_one_contract": 0.027530399999999997,
+   "unit_cost": 137.652,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.155,
+    "risk_per_trade": 775.0,
+    "contracts_at_5k": 5,
+    "ev_per_trade_usd": 1069.3250039781487,
+    "growth_per_trade": 0.12021015243196932,
+    "median_growth_per_year": 0.7848337640052101
+   }
+  },
+  "unit_cost_today": 137.652,
+  "unit_cost_pct_of_5k": 0.027530399999999997,
+  "affordable": {
+   "variant": 1,
+   "overrides": {
+    "put_delta": 0.05
+   },
+   "unit_cost_today": 137.652,
+   "is": {
+    "n": 25,
+    "trades_per_year": 5.006167763157895,
+    "ev_ret": 1.8122225683472148,
+    "ev_ret_ci": [
+     0.6682849032369989,
+     3.0507884023508054
+    ],
+    "median_ret": 0.8195307339079997,
+    "ev_usd_per_unit": 122.4690904,
+    "win_rate": 0.56,
+    "max_loss_ret": -1.0054027642049421,
+    "max_loss_usd_per_unit": -147.30680999999998,
+    "best_ret": 10.144239909772015,
+    "avg_hold_days": 38.88,
+    "unit_cost_median": 57.65199999999999,
+    "kelly": 0.435,
+    "log_growth_half_kelly_per_year": 1.1214376088153597,
+    "sharpe_per_trade": 0.5752715245769852
+   },
+   "oos": {
+    "n": 19,
+    "trades_per_year": 4.819270833333333,
+    "ev_ret": 1.3797741986814822,
+    "ev_ret_ci": [
+     0.01056444277265706,
+     3.1729708143575985
+    ],
+    "median_ret": -0.6941797251500172,
+    "ev_usd_per_unit": 148.45099894736842,
+    "win_rate": 0.42105263157894735,
+    "max_loss_ret": -1.0016707680352288,
+    "max_loss_usd_per_unit": -134.30745,
+    "best_ret": 13.353200890480569,
+    "avg_hold_days": 45.578947368421055,
+    "unit_cost_median": 116.652,
+    "kelly": 0.31,
+    "log_growth_half_kelly_per_year": 0.5793252814859439,
+    "sharpe_per_trade": 0.38303873709106434
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 298.65199999999993,
+    "is": {
+     "n": 24,
+     "trades_per_year": 4.805921052631579,
+     "ev_ret": 0.9244527322593082,
+     "ev_ret_ci": [
+      0.10581633173796559,
+      1.7823091344155106
+     ],
+     "median_ret": -0.21487785916854912,
+     "ev_usd_per_unit": 120.58344482638891,
+     "win_rate": 0.5,
+     "max_loss_ret": -1.0028324672473103,
+     "max_loss_usd_per_unit": -271.306875,
+     "best_ret": 5.383567236483914,
+     "avg_hold_days": 42.375,
+     "unit_cost_median": 122.652,
+     "kelly": 0.325,
+     "log_growth_half_kelly_per_year": 0.4670331410505552,
+     "sharpe_per_trade": 0.42570005438132374
+    },
+    "oos": {
+     "n": 18,
+     "trades_per_year": 4.565625,
+     "ev_ret": 0.7288324790800628,
+     "ev_ret_ci": [
+      -0.23126689451229185,
+      1.9238263350727223
+     ],
+     "median_ret": -0.6644457765110059,
+     "ev_usd_per_unit": 156.1296775925926,
+     "win_rate": 0.3888888888888889,
+     "max_loss_ret": -0.9983132830365697,
+     "max_loss_usd_per_unit": -255.30700000000002,
+     "best_ret": 8.216594480971821,
+     "avg_hold_days": 48.94444444444444,
+     "unit_cost_median": 223.15200000000002,
+     "kelly": 0.24,
+     "log_growth_half_kelly_per_year": 0.2519892524805853,
+     "sharpe_per_trade": 0.29590717814920936
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "put_delta": 0.05
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 137.652,
+    "is": {
+     "n": 25,
+     "trades_per_year": 5.006167763157895,
+     "ev_ret": 1.8122225683472148,
+     "ev_ret_ci": [
+      0.6682849032369989,
+      3.0507884023508054
+     ],
+     "median_ret": 0.8195307339079997,
+     "ev_usd_per_unit": 122.4690904,
+     "win_rate": 0.56,
+     "max_loss_ret": -1.0054027642049421,
+     "max_loss_usd_per_unit": -147.30680999999998,
+     "best_ret": 10.144239909772015,
+     "avg_hold_days": 38.88,
+     "unit_cost_median": 57.65199999999999,
+     "kelly": 0.435,
+     "log_growth_half_kelly_per_year": 1.1214376088153597,
+     "sharpe_per_trade": 0.5752715245769852
+    },
+    "oos": {
+     "n": 19,
+     "trades_per_year": 4.819270833333333,
+     "ev_ret": 1.3797741986814822,
+     "ev_ret_ci": [
+      0.01056444277265706,
+      3.1729708143575985
+     ],
+     "median_ret": -0.6941797251500172,
+     "ev_usd_per_unit": 148.45099894736842,
+     "win_rate": 0.42105263157894735,
+     "max_loss_ret": -1.0016707680352288,
+     "max_loss_usd_per_unit": -134.30745,
+     "best_ret": 13.353200890480569,
+     "avg_hold_days": 45.578947368421055,
+     "unit_cost_median": 116.652,
+     "kelly": 0.31,
+     "log_growth_half_kelly_per_year": 0.5793252814859439,
+     "sharpe_per_trade": 0.38303873709106434
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "target_dte": 60,
+     "max_iv_pct": 0.5
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 257.65199999999993,
+    "is": {
+     "n": 49,
+     "trades_per_year": 9.812088815789473,
+     "ev_ret": 0.2172676767160048,
+     "ev_ret_ci": [
+      -0.24302776172622156,
+      0.728428507658923
+     ],
+     "median_ret": -0.7540011336317262,
+     "ev_usd_per_unit": 6.4455177907353445,
+     "win_rate": 0.3673469387755102,
+     "max_loss_ret": -0.9964285270868684,
+     "max_loss_usd_per_unit": -262.3072571428571,
+     "best_ret": 5.743729868066893,
+     "avg_hold_days": 25.306122448979593,
+     "unit_cost_median": 101.652,
+     "kelly": 0.085,
+     "log_growth_half_kelly_per_year": 0.06396801338639328,
+     "sharpe_per_trade": 0.11888194234902028
+    },
+    "oos": {
+     "n": 40,
+     "trades_per_year": 10.145833333333334,
+     "ev_ret": 0.13504904880289104,
+     "ev_ret_ci": [
+      -0.3803061057015307,
+      0.7199327051584594
+     ],
+     "median_ret": -0.7302918568925016,
+     "ev_usd_per_unit": 27.038597707341296,
+     "win_rate": 0.225,
+     "max_loss_ret": -0.998012173772833,
+     "max_loss_usd_per_unit": -242.30712499999993,
+     "best_ret": 6.759652234850973,
+     "avg_hold_days": 25.925,
+     "unit_cost_median": 188.152,
+     "kelly": 0.05,
+     "log_growth_half_kelly_per_year": 0.024577770711452906,
+     "sharpe_per_trade": 0.07410118898444307
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "profit_take": 6.0
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 298.65199999999993,
+    "is": {
+     "n": 24,
+     "trades_per_year": 4.805921052631579,
+     "ev_ret": 0.6641347547556591,
+     "ev_ret_ci": [
+      -0.24173447205720502,
+      1.5767994372869565
+     ],
+     "median_ret": -0.8587725602997144,
+     "ev_usd_per_unit": 101.91713396494708,
+     "win_rate": 0.375,
+     "max_loss_ret": -1.0028324672473103,
+     "max_loss_usd_per_unit": -257.3070142857143,
+     "best_ret": 6.2541737546974305,
+     "avg_hold_days": 45.333333333333336,
+     "unit_cost_median": 112.652,
+     "kelly": 0.19,
+     "log_growth_half_kelly_per_year": 0.20148810006814935,
+     "sharpe_per_trade": 0.279900358346525
+    },
+    "oos": {
+     "n": 18,
+     "trades_per_year": 4.565625,
+     "ev_ret": 0.6378263496807394,
+     "ev_ret_ci": [
+      -0.32640175717817277,
+      1.8278142444988632
+     ],
+     "median_ret": -0.6918779365003835,
+     "ev_usd_per_unit": 147.46319185185183,
+     "win_rate": 0.3333333333333333,
+     "max_loss_ret": -0.9983132830365697,
+     "max_loss_usd_per_unit": -255.307,
+     "best_ret": 8.216594480971821,
+     "avg_hold_days": 49.666666666666664,
+     "unit_cost_median": 223.15200000000002,
+     "kelly": 0.195,
+     "log_growth_half_kelly_per_year": 0.18375015088954963,
+     "sharpe_per_trade": 0.2591079068863557
+    }
+   }
+  ]
+ },
+ "vix_regime:QQQ": {
+  "name": "vix_regime",
+  "symbol": "QQQ",
+  "chosen": {
+   "contango_max": 0.85
+  },
+  "chosen_variant": 3,
+  "deflated_sharpe_is": 0.7699495089588495,
+  "is": {
+   "n": 142,
+   "trades_per_year": 28.43503289473684,
+   "ev_ret": 0.0830664550416237,
+   "ev_ret_ci": [
+    -0.017239490193964205,
+    0.18283791803082455
+   ],
+   "median_ret": -0.06530188242294131,
+   "ev_usd_per_unit": 31.564012845405788,
+   "win_rate": 0.45774647887323944,
+   "max_loss_ret": -0.887784691504911,
+   "max_loss_usd_per_unit": -1110.3097,
+   "best_ret": 1.5069461912330413,
+   "avg_hold_days": 10.514084507042254,
+   "unit_cost_median": 621.652,
+   "kelly": 0.245,
+   "log_growth_half_kelly_per_year": 0.21257262066061602,
+   "sharpe_per_trade": 0.13630799416067513
+  },
+  "oos": {
+   "n": 96,
+   "trades_per_year": 24.35,
+   "ev_ret": 0.06119679725856967,
+   "ev_ret_ci": [
+    -0.061524495423165494,
+    0.19279300593633583
+   ],
+   "median_ret": -0.14694741726820126,
+   "ev_usd_per_unit": 20.652182812500076,
+   "win_rate": 0.4270833333333333,
+   "max_loss_ret": -0.7647890180399984,
+   "max_loss_usd_per_unit": -1772.3262,
+   "best_ret": 1.610388714270549,
+   "avg_hold_days": 10.864583333333334,
+   "unit_cost_median": 1310.152,
+   "kelly": 0.155,
+   "log_growth_half_kelly_per_year": 0.08567003868778975,
+   "sharpe_per_trade": 0.09439467404852311
+  },
+  "sizing_5k": {
+   "kelly": 0.155,
+   "kelly_boot_p25": 0.03,
+   "kelly_boot_p50": 0.1475,
+   "kelly_boot_p75": 0.26,
+   "p_mean_positive": 0.825,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0775,
+   "min_fraction_for_one_contract": 0.4349304,
+   "unit_cost": 2174.652,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0775,
+    "risk_per_trade": 387.5,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 23.713758937695747,
+    "growth_per_trade": 0.0035182767428250405,
+    "median_growth_per_year": 0.08944679369850328
+   }
+  },
+  "unit_cost_today": 2174.652,
+  "unit_cost_pct_of_5k": 0.4349304,
+  "affordable": {
+   "variant": 2,
+   "overrides": {
+    "structure": "debit_spread"
+   },
+   "unit_cost_today": 1417.3240999999998,
+   "is": {
+    "n": 119,
+    "trades_per_year": 23.82935855263158,
+    "ev_ret": 0.016932446217717303,
+    "ev_ret_ci": [
+     -0.059701096936739806,
+     0.09558825399018094
+    ],
+    "median_ret": -0.04329430490660063,
+    "ev_usd_per_unit": -9.023596582633017,
+    "win_rate": 0.4369747899159664,
+    "max_loss_ret": -0.7874015253727406,
+    "max_loss_usd_per_unit": -495.6336000000001,
+    "best_ret": 1.103726843936971,
+    "avg_hold_days": 12.596638655462185,
+    "unit_cost_median": 419.3083600000001,
+    "kelly": 0.09,
+    "log_growth_half_kelly_per_year": 0.01367260169822396,
+    "sharpe_per_trade": 0.038993624249824055
+   },
+   "oos": {
+    "n": 80,
+    "trades_per_year": 20.291666666666668,
+    "ev_ret": 0.00406823845415275,
+    "ev_ret_ci": [
+     -0.09477755727587307,
+     0.10749616787122866
+    ],
+    "median_ret": -0.046051552310726995,
+    "ev_usd_per_unit": -29.833805624999933,
+    "win_rate": 0.475,
+    "max_loss_ret": -0.7130136782214637,
+    "max_loss_usd_per_unit": -982.6507000000001,
+    "best_ret": 1.075700803010398,
+    "avg_hold_days": 13.1,
+    "unit_cost_median": 938.8147,
+    "kelly": 0.02,
+    "log_growth_half_kelly_per_year": 0.0006026093298784645,
+    "sharpe_per_trade": 0.008620436385263877
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2174.652,
+    "is": {
+     "n": 142,
+     "trades_per_year": 28.43503289473684,
+     "ev_ret": 0.0830664548122814,
+     "ev_ret_ci": [
+      -0.01723948864711373,
+      0.18283791886912706
+     ],
+     "median_ret": -0.06530189664154373,
+     "ev_usd_per_unit": 31.5640127347418,
+     "win_rate": 0.45774647887323944,
+     "max_loss_ret": -0.887784691504911,
+     "max_loss_usd_per_unit": -1110.3097,
+     "best_ret": 1.5069461912330413,
+     "avg_hold_days": 10.514084507042254,
+     "unit_cost_median": 621.652,
+     "kelly": 0.245,
+     "log_growth_half_kelly_per_year": 0.2125726193074779,
+     "sharpe_per_trade": 0.13630799324348739
+    },
+    "oos": {
+     "n": 96,
+     "trades_per_year": 24.35,
+     "ev_ret": 0.061196796198905334,
+     "ev_ret_ci": [
+      -0.061524494848451405,
+      0.19279300485620707
+     ],
+     "median_ret": -0.14694741726820126,
+     "ev_usd_per_unit": 20.65218177083337,
+     "win_rate": 0.4270833333333333,
+     "max_loss_ret": -0.7647890180399984,
+     "max_loss_usd_per_unit": -1772.3262,
+     "best_ret": 1.610388714270549,
+     "avg_hold_days": 10.864583333333334,
+     "unit_cost_median": 1310.152,
+     "kelly": 0.155,
+     "log_growth_half_kelly_per_year": 0.0856700366646013,
+     "sharpe_per_trade": 0.09439467236315928
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "risk_off": "put"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2403.652,
+    "is": {
+     "n": 205,
+     "trades_per_year": 41.05057565789473,
+     "ev_ret": -0.0051586666901784805,
+     "ev_ret_ci": [
+      -0.08364780707780917,
+      0.07570730400995103
+     ],
+     "median_ret": -0.15698719659612398,
+     "ev_usd_per_unit": -29.25026712659695,
+     "win_rate": 0.35121951219512193,
+     "max_loss_ret": -0.887784691504911,
+     "max_loss_usd_per_unit": -1110.3097,
+     "best_ret": 1.8933822124341935,
+     "avg_hold_days": 8.639024390243902,
+     "unit_cost_median": 670.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.008848505687896914
+    },
+    "oos": {
+     "n": 138,
+     "trades_per_year": 35.003125000000004,
+     "ev_ret": -0.0074647009788625,
+     "ev_ret_ci": [
+      -0.10804239597067328,
+      0.09472271506187706
+     ],
+     "median_ret": -0.21240148087396798,
+     "ev_usd_per_unit": -51.504476449275295,
+     "win_rate": 0.35507246376811596,
+     "max_loss_ret": -0.6920856509613883,
+     "max_loss_usd_per_unit": -1827.3310999999999,
+     "best_ret": 2.1415532755541054,
+     "avg_hold_days": 8.427536231884059,
+     "unit_cost_median": 1400.652,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.012247616449259788
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1417.3240999999998,
+    "is": {
+     "n": 119,
+     "trades_per_year": 23.82935855263158,
+     "ev_ret": 0.016932446217717303,
+     "ev_ret_ci": [
+      -0.059701096936739806,
+      0.09558825399018094
+     ],
+     "median_ret": -0.04329430490660063,
+     "ev_usd_per_unit": -9.023596582633017,
+     "win_rate": 0.4369747899159664,
+     "max_loss_ret": -0.7874015253727406,
+     "max_loss_usd_per_unit": -495.6336000000001,
+     "best_ret": 1.103726843936971,
+     "avg_hold_days": 12.596638655462185,
+     "unit_cost_median": 419.3083600000001,
+     "kelly": 0.09,
+     "log_growth_half_kelly_per_year": 0.01367260169822396,
+     "sharpe_per_trade": 0.038993624249824055
+    },
+    "oos": {
+     "n": 80,
+     "trades_per_year": 20.291666666666668,
+     "ev_ret": 0.00406823845415275,
+     "ev_ret_ci": [
+      -0.09477755727587307,
+      0.10749616787122866
+     ],
+     "median_ret": -0.046051552310726995,
+     "ev_usd_per_unit": -29.833805624999933,
+     "win_rate": 0.475,
+     "max_loss_ret": -0.7130136782214637,
+     "max_loss_usd_per_unit": -982.6507000000001,
+     "best_ret": 1.075700803010398,
+     "avg_hold_days": 13.1,
+     "unit_cost_median": 938.8147,
+     "kelly": 0.02,
+     "log_growth_half_kelly_per_year": 0.0006026093298784645,
+     "sharpe_per_trade": 0.008620436385263877
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "contango_max": 0.85
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 2174.652,
+    "is": {
+     "n": 142,
+     "trades_per_year": 28.43503289473684,
+     "ev_ret": 0.0830664550416237,
+     "ev_ret_ci": [
+      -0.017239490193964205,
+      0.18283791803082455
+     ],
+     "median_ret": -0.06530188242294131,
+     "ev_usd_per_unit": 31.564012845405788,
+     "win_rate": 0.45774647887323944,
+     "max_loss_ret": -0.887784691504911,
+     "max_loss_usd_per_unit": -1110.3097,
+     "best_ret": 1.5069461912330413,
+     "avg_hold_days": 10.514084507042254,
+     "unit_cost_median": 621.652,
+     "kelly": 0.245,
+     "log_growth_half_kelly_per_year": 0.21257262066061602,
+     "sharpe_per_trade": 0.13630799416067513
+    },
+    "oos": {
+     "n": 96,
+     "trades_per_year": 24.35,
+     "ev_ret": 0.06119679725856967,
+     "ev_ret_ci": [
+      -0.061524495423165494,
+      0.19279300593633583
+     ],
+     "median_ret": -0.14694741726820126,
+     "ev_usd_per_unit": 20.652182812500076,
+     "win_rate": 0.4270833333333333,
+     "max_loss_ret": -0.7647890180399984,
+     "max_loss_usd_per_unit": -1772.3262,
+     "best_ret": 1.610388714270549,
+     "avg_hold_days": 10.864583333333334,
+     "unit_cost_median": 1310.152,
+     "kelly": 0.155,
+     "log_growth_half_kelly_per_year": 0.08567003868778975,
+     "sharpe_per_trade": 0.09439467404852311
+    }
+   }
+  ]
+ },
+ "vix_regime:SPY": {
+  "name": "vix_regime",
+  "symbol": "SPY",
+  "chosen": {},
+  "chosen_variant": 0,
+  "deflated_sharpe_is": 0.981745041384536,
+  "is": {
+   "n": 115,
+   "trades_per_year": 23.028371710526315,
+   "ev_ret": 0.14838483692579932,
+   "ev_ret_ci": [
+    0.04576416546399826,
+    0.2538946543094444
+   ],
+   "median_ret": -0.024734680862457736,
+   "ev_usd_per_unit": 92.50889724948242,
+   "win_rate": 0.48695652173913045,
+   "max_loss_ret": -0.7270277455435976,
+   "max_loss_usd_per_unit": -875.3173,
+   "best_ret": 1.2913059425157856,
+   "avg_hold_days": 13.365217391304348,
+   "unit_cost_median": 736.652,
+   "kelly": 0.525,
+   "log_growth_half_kelly_per_year": 0.6457842751837963,
+   "sharpe_per_trade": 0.2577605219630129
+  },
+  "oos": {
+   "n": 87,
+   "trades_per_year": 22.0671875,
+   "ev_ret": 0.042978268042070736,
+   "ev_ret_ci": [
+    -0.07057492566251468,
+    0.1542823254967555
+   ],
+   "median_ret": -0.12956084941535248,
+   "ev_usd_per_unit": 46.35535402298856,
+   "win_rate": 0.40229885057471265,
+   "max_loss_ret": -0.6708097477409957,
+   "max_loss_usd_per_unit": -963.3209999999999,
+   "best_ret": 1.3183634035591627,
+   "avg_hold_days": 12.517241379310345,
+   "unit_cost_median": 1223.652,
+   "kelly": 0.165,
+   "log_growth_half_kelly_per_year": 0.057530539061495904,
+   "sharpe_per_trade": 0.08034408628513817
+  },
+  "sizing_5k": {
+   "kelly": 0.165,
+   "kelly_boot_p25": 0.045,
+   "kelly_boot_p50": 0.17,
+   "kelly_boot_p75": 0.33,
+   "p_mean_positive": 0.77,
+   "edge_proven": false,
+   "recommended_fraction": 0.0,
+   "half_kelly_fraction": 0.0825,
+   "min_fraction_for_one_contract": 0.3467304,
+   "unit_cost": 1733.652,
+   "recommended": {
+    "fraction": 0.0,
+    "risk_per_trade": 0.0,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 0.0,
+    "growth_per_trade": 0.0,
+    "median_growth_per_year": 0.0
+   },
+   "half_kelly": {
+    "fraction": 0.0825,
+    "risk_per_trade": 412.5,
+    "contracts_at_5k": 0,
+    "ev_per_trade_usd": 17.72853556735418,
+    "growth_per_trade": 0.002607062592888011,
+    "median_growth_per_year": 0.059217617672769673
+   }
+  },
+  "unit_cost_today": 1733.652,
+  "unit_cost_pct_of_5k": 0.3467304,
+  "affordable": {
+   "variant": 0,
+   "overrides": {},
+   "unit_cost_today": 1733.652,
+   "is": {
+    "n": 115,
+    "trades_per_year": 23.028371710526315,
+    "ev_ret": 0.14838483692579932,
+    "ev_ret_ci": [
+     0.04576416546399826,
+     0.2538946543094444
+    ],
+    "median_ret": -0.024734680862457736,
+    "ev_usd_per_unit": 92.50889724948242,
+    "win_rate": 0.48695652173913045,
+    "max_loss_ret": -0.7270277455435976,
+    "max_loss_usd_per_unit": -875.3173,
+    "best_ret": 1.2913059425157856,
+    "avg_hold_days": 13.365217391304348,
+    "unit_cost_median": 736.652,
+    "kelly": 0.525,
+    "log_growth_half_kelly_per_year": 0.6457842751837963,
+    "sharpe_per_trade": 0.2577605219630129
+   },
+   "oos": {
+    "n": 87,
+    "trades_per_year": 22.0671875,
+    "ev_ret": 0.042978268042070736,
+    "ev_ret_ci": [
+     -0.07057492566251468,
+     0.1542823254967555
+    ],
+    "median_ret": -0.12956084941535248,
+    "ev_usd_per_unit": 46.35535402298856,
+    "win_rate": 0.40229885057471265,
+    "max_loss_ret": -0.6708097477409957,
+    "max_loss_usd_per_unit": -963.3209999999999,
+    "best_ret": 1.3183634035591627,
+    "avg_hold_days": 12.517241379310345,
+    "unit_cost_median": 1223.652,
+    "kelly": 0.165,
+    "log_growth_half_kelly_per_year": 0.057530539061495904,
+    "sharpe_per_trade": 0.08034408628513817
+   }
+  },
+  "baselines": [],
+  "variants": [
+   {
+    "variant": 0,
+    "overrides": {},
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1733.652,
+    "is": {
+     "n": 115,
+     "trades_per_year": 23.028371710526315,
+     "ev_ret": 0.14838483692579932,
+     "ev_ret_ci": [
+      0.04576416546399826,
+      0.2538946543094444
+     ],
+     "median_ret": -0.024734680862457736,
+     "ev_usd_per_unit": 92.50889724948242,
+     "win_rate": 0.48695652173913045,
+     "max_loss_ret": -0.7270277455435976,
+     "max_loss_usd_per_unit": -875.3173,
+     "best_ret": 1.2913059425157856,
+     "avg_hold_days": 13.365217391304348,
+     "unit_cost_median": 736.652,
+     "kelly": 0.525,
+     "log_growth_half_kelly_per_year": 0.6457842751837963,
+     "sharpe_per_trade": 0.2577605219630129
+    },
+    "oos": {
+     "n": 87,
+     "trades_per_year": 22.0671875,
+     "ev_ret": 0.042978268042070736,
+     "ev_ret_ci": [
+      -0.07057492566251468,
+      0.1542823254967555
+     ],
+     "median_ret": -0.12956084941535248,
+     "ev_usd_per_unit": 46.35535402298856,
+     "win_rate": 0.40229885057471265,
+     "max_loss_ret": -0.6708097477409957,
+     "max_loss_usd_per_unit": -963.3209999999999,
+     "best_ret": 1.3183634035591627,
+     "avg_hold_days": 12.517241379310345,
+     "unit_cost_median": 1223.652,
+     "kelly": 0.165,
+     "log_growth_half_kelly_per_year": 0.057530539061495904,
+     "sharpe_per_trade": 0.08034408628513817
+    }
+   },
+   {
+    "variant": 1,
+    "overrides": {
+     "risk_off": "put"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1892.152,
+    "is": {
+     "n": 183,
+     "trades_per_year": 36.64514802631579,
+     "ev_ret": 0.06951870764463167,
+     "ev_ret_ci": [
+      -0.019636445459404083,
+      0.15862570947202237
+     ],
+     "median_ret": -0.1590266061367368,
+     "ev_usd_per_unit": 23.252776896955528,
+     "win_rate": 0.34972677595628415,
+     "max_loss_ret": -0.7357177135544418,
+     "max_loss_usd_per_unit": -1346.3327999999995,
+     "best_ret": 1.7183905422676646,
+     "avg_hold_days": 10.33879781420765,
+     "unit_cost_median": 765.652,
+     "kelly": 0.20500000000000002,
+     "log_growth_half_kelly_per_year": 0.19101977081508567,
+     "sharpe_per_trade": 0.11282626165665569
+    },
+    "oos": {
+     "n": 130,
+     "trades_per_year": 32.973958333333336,
+     "ev_ret": -0.01585137131889665,
+     "ev_ret_ci": [
+      -0.11298377122158772,
+      0.08097661290860889
+     ],
+     "median_ret": -0.1898423523294943,
+     "ev_usd_per_unit": -51.304746538461515,
+     "win_rate": 0.3153846153846154,
+     "max_loss_ret": -0.6822400569449751,
+     "max_loss_usd_per_unit": -1970.3340000000003,
+     "best_ret": 2.589389839353396,
+     "avg_hold_days": 9.076923076923077,
+     "unit_cost_median": 1294.152,
+     "kelly": 0.0,
+     "log_growth_half_kelly_per_year": 0.0,
+     "sharpe_per_trade": -0.0271757905726661
+    }
+   },
+   {
+    "variant": 2,
+    "overrides": {
+     "structure": "debit_spread"
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1271.31725,
+    "is": {
+     "n": 109,
+     "trades_per_year": 21.82689144736842,
+     "ev_ret": 0.10936455246998743,
+     "ev_ret_ci": [
+      0.025994507687979403,
+      0.1923311038604785
+     ],
+     "median_ret": 0.004941301292273123,
+     "ev_usd_per_unit": 44.97631953691574,
+     "win_rate": 0.5045871559633027,
+     "max_loss_ret": -0.6445730870031554,
+     "max_loss_usd_per_unit": -533.6335999999999,
+     "best_ret": 1.1907974562982693,
+     "avg_hold_days": 14.155963302752294,
+     "unit_cost_median": 507.31185,
+     "kelly": 0.595,
+     "log_growth_half_kelly_per_year": 0.5168779344258461,
+     "sharpe_per_trade": 0.23977801050845912
+    },
+    "oos": {
+     "n": 81,
+     "trades_per_year": 20.5453125,
+     "ev_ret": 0.03446834691737183,
+     "ev_ret_ci": [
+      -0.06249955750488586,
+      0.13327301433211117
+     ],
+     "median_ret": -0.07136583879243173,
+     "ev_usd_per_unit": 27.664930864197625,
+     "win_rate": 0.4074074074074074,
+     "max_loss_ret": -0.6892694163509586,
+     "max_loss_usd_per_unit": -654.9747000000001,
+     "best_ret": 1.1340271876372894,
+     "avg_hold_days": 13.45679012345679,
+     "unit_cost_median": 915.3134,
+     "kelly": 0.18,
+     "log_growth_half_kelly_per_year": 0.04727772957392528,
+     "sharpe_per_trade": 0.07636119534464414
+    }
+   },
+   {
+    "variant": 3,
+    "overrides": {
+     "contango_max": 0.85
+    },
+    "errors": [],
+    "baseline": false,
+    "unit_cost_today": 1733.652,
+    "is": {
+     "n": 115,
+     "trades_per_year": 23.028371710526315,
+     "ev_ret": 0.14838483687389006,
+     "ev_ret_ci": [
+      0.04576416749740957,
+      0.25389465587734017
+     ],
+     "median_ret": -0.024734680862457736,
+     "ev_usd_per_unit": 92.5088972898551,
+     "win_rate": 0.48695652173913045,
+     "max_loss_ret": -0.7270277455435976,
+     "max_loss_usd_per_unit": -875.3173,
+     "best_ret": 1.2913059425157856,
+     "avg_hold_days": 13.365217391304348,
+     "unit_cost_median": 736.652,
+     "kelly": 0.525,
+     "log_growth_half_kelly_per_year": 0.6457842735859529,
+     "sharpe_per_trade": 0.25776052115208486
+    },
+    "oos": {
+     "n": 87,
+     "trades_per_year": 22.0671875,
+     "ev_ret": 0.04297826795999284,
+     "ev_ret_ci": [
+      -0.0705749240319427,
+      0.1542823253847176
+     ],
+     "median_ret": -0.12956084941535248,
+     "ev_usd_per_unit": 46.35535402298856,
+     "win_rate": 0.40229885057471265,
+     "max_loss_ret": -0.6708097477409957,
+     "max_loss_usd_per_unit": -963.3209999999999,
+     "best_ret": 1.3183634035591627,
+     "avg_hold_days": 12.517241379310345,
+     "unit_cost_median": 1223.652,
+     "kelly": 0.165,
+     "log_growth_half_kelly_per_year": 0.057530538891441836,
+     "sharpe_per_trade": 0.08034408609241082
+    }
+   }
+  ]
+ }
+}

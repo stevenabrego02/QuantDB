@@ -176,6 +176,9 @@ class Slice:
     chains: dict[str, OptionChain] = field(default_factory=dict)
     # every quote the engine knows about this step (unfiltered chains + held contracts)
     quotes: dict[OptionContract, OptionQuote] = field(default_factory=dict, repr=False)
+    # "close" (the normal end-of-day step) or "open" (an extra step at the open, only for
+    # algorithms that set ``trade_at_open``; its bars hold the open price only, nothing later)
+    session: str = "close"
 
     def option_quote(self, contract: OptionContract) -> OptionQuote | None:
         q = self.quotes.get(contract)

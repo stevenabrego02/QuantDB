@@ -25,7 +25,7 @@ def opens(result):
 
 def test_registry_and_param_space_are_json():
     listing = L.list_strategies(include_out_of_scope=True)
-    assert len(listing) == len(L.ALL_STRATEGIES) == 15
+    assert len(listing) == len(L.ALL_STRATEGIES) == 24
     json.dumps(listing)
     for cls in L.ALL_STRATEGIES.values():
         for name, spec in cls.param_space().items():
@@ -285,7 +285,9 @@ def test_pre_earnings_runup_exits_before_event():
 
 def test_list_strategies_filters_by_premium():
     longs = {s["name"] for s in L.list_strategies(premium="long", include_out_of_scope=True)}
-    assert longs == {"long_straddle", "debit_spread", "pre_earnings_runup"}
+    assert longs == {"long_straddle", "debit_spread", "pre_earnings_runup", "momentum", "mean_reversion",
+                     "overnight_drift", "calendar_spread", "dealer_gamma", "tail_hedge", "vix_regime",
+                     "seasonality", "spy_qqq_stat_arb"}
 
 
 def test_universe_is_spy_and_qqq():
@@ -293,7 +295,8 @@ def test_universe_is_spy_and_qqq():
     assert set(L.ALL_STRATEGIES) - set(L.REGISTRY) == out
     assert {s["name"] for s in L.list_strategies()} == set(L.REGISTRY)
     for cls in L.REGISTRY.values():
-        assert cls.param_space()["symbol"]["choices"] == ["SPY", "QQQ"]
+        want = ["SPY,QQQ"] if cls.NAME == "spy_qqq_stat_arb" else ["SPY", "QQQ"]
+        assert cls.param_space()["symbol"]["choices"] == want
     with pytest.raises(ValueError):
         L.IronCondor.with_params(symbol="AAPL")
 

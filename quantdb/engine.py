@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import time as _time
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, time
 from typing import Callable
 
 from .algorithm import Algorithm
@@ -111,6 +111,8 @@ class BacktestEngine:
             if self.should_stop and self.should_stop():
                 algo._engine = None
                 raise BacktestCancelled(f"cancelled at {d}")
+            if getattr(algo, "trade_at_open", False):
+                self._open_session(d, bars)
             sl = self._build_slice(d, bars)
             self._slice = sl
             algo.time = sl.time
@@ -170,10 +172,25 @@ class BacktestEngine:
             (self.algo.time.isoformat() if self.algo.time else "", float(value)))
 
     # ------------------------------------------------------------------ internals
-    def _build_slice(self, d: date, bars: dict[str, dict[date, Bar]]) -> Slice:
+    def _open_session(self, d: date, bars: dict[str, dict[date, Bar]]) -> None:
+        """Extra step at the open for algorithms with ``trade_at_open``: on_data sees a slice whose
+        bars carry only the open price and whose chains are priced at the open, and orders fill
+        there. Nothing from later in the day leaks in; no expiry handling or equity point here."""
+        algo = self.algo
+        sl = self._build_slice(d, bars, session="open")
+        self._slice = sl
+        algo.time = sl.time
+        self._update_marks(sl)
+        self._process_open_orders(sl)
+        algo.on_data(sl)
+
+    def _build_slice(self, d: date, bars: dict[str, dict[date, Bar]], session: str = "close") -> Slice:
         day_bars = {s: b[d] for s, b in bars.items() if d in b}
+        if session == "open":
+            t_open = datetime.combine(d, time(9, 30))
+            day_bars = {s: Bar(t_open, b.open, b.open, b.open, b.open, 0.0) for s, b in day_bars.items()}
         t = max(b.time for b in day_bars.values())
-        sl = Slice(t, day_bars)
+        sl = Slice(t, day_bars, session=session)
         for und, flt in self.algo.option_filters.items():
             if und not in day_bars or self.chains is None:
                 continue
@@ -200,8 +217,10 @@ class BacktestEngine:
         return sl
 
     def _model_quote(self, c: OptionContract, t: datetime, spot: float) -> OptionQuote | None:
-        if isinstance(self.chains, SyntheticChainSource):
-            return self.chains.quote(c, t, spot)
+        if isinstance(self.chains, SyntheticChainSource) or callable(getattr(self.chains, "quote", None)):
+            q = self.chains.quote(c, t, spot)
+            if q is not None:
+                return q
         iv = self._last_iv.get(c, 0.25)
         tt = max((c.expiry - t.date()).days, 0) / 365
         g = bs_greeks(spot, c.strike, tt, self.algo.risk_free_rate, iv, c.is_call)

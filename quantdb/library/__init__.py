@@ -15,11 +15,15 @@ from .strategies.classic import CoveredCall, CreditSpread, IronButterfly, IronCo
 from .strategies.cross_asset import Dispersion, EarningsVol
 from .strategies.long_premium import DebitSpread, LongStraddle, PreEarningsRunup
 from .strategies.relative_value import ImpliedVsRealized, SkewTrade, TermStructure
+from .strategies.systematic import (CalendarSpread, DealerGamma, MeanReversion, OvernightDrift, Seasonality,
+                                    SpyQqqStatArb, TailHedge, TimeSeriesMomentum, VixRegime)
 from .strategies.vol_premium import DeltaHedgedStraddle, VolRiskPremium
 
 _ALL = [VolRiskPremium, DeltaHedgedStraddle, ImpliedVsRealized, TermStructure, SkewTrade,
         Dispersion, EarningsVol, IronCondor, IronButterfly, CreditSpread, CoveredCall, Wheel,
-        LongStraddle, DebitSpread, PreEarningsRunup]
+        LongStraddle, DebitSpread, PreEarningsRunup,
+        TimeSeriesMomentum, MeanReversion, OvernightDrift, CalendarSpread, DealerGamma, TailHedge, VixRegime,
+        Seasonality, SpyQqqStatArb]
 
 UNIVERSE = ("SPY", "QQQ")
 

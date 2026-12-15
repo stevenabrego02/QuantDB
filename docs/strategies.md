@@ -1,6 +1,6 @@
 # Strategy library (`quantdb.library`)
 
-Fifteen options strategies in the style of systematic volatility desks, written for the
+Twenty-four options strategies in the style of systematic volatility desks, written for the
 QuantDB engine and **daily end-of-day data** (DoltHub `post-no-preference/options`, 2019+,
 or Schwab snapshots). Every strategy exposes its knobs as typed, bounded parameters so the
 optimizer can search them.
@@ -15,7 +15,7 @@ optimizer can search them.
 
 The project trades **SPY and QQQ only**, to keep the options database small and fast. Every
 in-scope strategy takes `symbol` as a choice of `SPY` or `QQQ` (default SPY), and
-`quantdb.library.REGISTRY` holds only those 12 strategies, so the optimizer sees just them.
+`quantdb.library.REGISTRY` holds only those 21 strategies, so the optimizer sees just them.
 
 Three strategies need single stocks and are **parked, not deleted**: `dispersion` (index vs
 components), `earnings_vol` and `pre_earnings_runup` (index ETFs have no earnings). They are in
@@ -83,6 +83,47 @@ short-premium strategies open nothing in these modes, by design.
 On a $5K account one SPY straddle costs $1,500 to $2,000, so position counts are small and
 results lumpy. QQQ straddles cost a bit less than SPY's at similar vol.
 
+## Systematic long-premium strategies (buy to open, sell to close)
+
+Nine more strategies built for the project's style: SPY/QQQ, ~$5K, debit trades only
+(`premium_mode="debit_only"`), always sold before expiry. They are price, calendar and regime
+signals rather than vol-premium harvesting. Code: `quantdb/library/strategies/systematic.py`.
+
+| Name | Idea | Main knobs |
+| --- | --- | --- |
+| `momentum` | Time-series momentum: calls when the 12-1 month return is positive (puts when negative), checked monthly, sold on a flip | `lookback`, `skip`, `min_strength`, `direction`, `structure`, `long_delta`, `target_dte` |
+| `mean_reversion` | Buy a short-dated call debit spread after an RSI(2) or 5-day z-score selloff in an up-trend (mirror for puts); sell on the bounce or after `max_hold_days` | `signal`, `entry_low`, `entry_high`, `exit_level`, `entry_z`, `trend_ma`, `structure`, `max_hold_days` |
+| `overnight_drift` | Buy a call at the close, sell at the next open (skips weekends/holidays) | `long_delta`, `target_dte`, `trend_ma`, `max_iv_pct`, `structure` |
+| `calendar_spread` | Sell the near expiry, buy a later one (calendar or diagonal) when front IV / back IV is high | `structure`, `option_type`, `front_dte`, `back_dte`, `min_term_ratio`, `long_delta`, `short_delta` |
+| `dealer_gamma` | 0DTE: at the open, follow the gap when dealers are short gamma, fade it when long; sold by the close. Uses open-interest GEX when the chain has OI (Schwab), else a moving-average/IV-percentile proxy | `mode`, `min_gap`, `ma_days`, `long_delta`, `max_dte` |
+| `tail_hedge` | Buy ~10-delta puts 90 days out when IV is in the bottom 30% of its year; roll at 30 DTE; sell into a vol spike | `put_delta`, `target_dte`, `exit_dte`, `max_iv_pct`, `spike_pct`, `profit_take` |
+| `vix_regime` | Hold calls while the vol curve is in contango (half size in the caution band); go flat or buy puts when it inverts | `contango_max`, `invert_min`, `max_iv_pct`, `risk_off`, `structure` |
+| `seasonality` | Calls into the turn of the month, OPEX week and the day before FOMC (sold at the FOMC open or close) | `windows`, `tom_before`, `tom_after`, `fomc_exit`, `trend_ma`, `structure` |
+| `spy_qqq_stat_arb` | When the beta-hedged QQQ/SPY log spread is beyond `entry_z`, buy the cheap side's calls and the rich side's puts (dollar-delta matched); close both on reversion | `lookback`, `entry_z`, `exit_z`, `max_hold_days`, `structure` |
+
+`overnight_drift`, `dealer_gamma` and `seasonality` set `TRADE_AT_OPEN`: the engine then also
+calls `on_data` at each day's open (`data.session == "open"`), with bars holding only the open
+price and chains priced at the open, so close-to-open and open-to-close holds are testable on daily
+data. Library strategies get it as an `on_open()` hook. Other strategies are unaffected.
+
+### Backtests on real prices: `quantdb.research.strategy_backtest`
+
+```bash
+pip install -e .[optimize]
+python -m quantdb.research.strategy_backtest --data <folder with SPY/QQQ/VIX/VIX9D/VXN/IRX csv> --out research/strategies
+```
+
+It runs every variant in `VARIANTS` through the engine on real daily SPY/QQQ bars with option
+chains rebuilt from the real VIX, VIX9D and VXN (`quantdb.data.vix_chain.VixChainSource`, the
+model calibrated against 479 real DoltHub SPY quotes), Schwab fees, buying at the ask and selling at
+the bid. The variant is chosen on 2018-2022 (2017 is warm-up) by half-Kelly log growth, then scored
+on 2023-2026. It reports EV per trade, bootstrap CI, win rate, max loss, deflated Sharpe of the
+in-sample pick, and Kelly sizing for $5K. Results: `research/strategies/REPORT.md`.
+
+Caveats: QQQ option prices are modelled without real QQQ quotes to check them; the vol curve is
+flat beyond 30 days (calendars' back legs); 0DTE intraday paths are not modelled (only open and
+close); the dealer-gamma regime in backtests is a proxy, not real GEX.
+
 ## The strategies
 
 | Name | Style | Idea | Main knobs |
@@ -118,7 +159,8 @@ Signals live in `quantdb/library/signals.py`: close-to-close, Parkinson, Yang-Zh
 
 **Not feasible without intraday or order-book data**
 * Market making, quoting the spread, order-flow internalization (how HRT and Citadel Securities mostly earn).
-* Intraday gamma scalping, 0DTE strategies, trading the announcement minute.
+* Intraday gamma scalping, trading the announcement minute. (Open-to-close 0DTE and close-to-open
+  holds are testable with the engine's open step; anything in between is not.)
 * Realistic fills for illiquid strikes: fills are mid plus a fraction of the quoted EOD spread.
 
 Upgrade path for intraday: Databento OPRA or ThetaData.

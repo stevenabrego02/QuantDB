@@ -66,6 +66,7 @@ class StrategyAllocationEnv(gym.Env):
         include_cash: bool = True,
         cash_rate: float = 0.04,
         discrete: bool = False,
+        decision_every: int = 1,
         seed: int | None = None,
     ):
         super().__init__()
@@ -93,6 +94,7 @@ class StrategyAllocationEnv(gym.Env):
         self.cost = cost_bps / 1e4
         self.max_leverage = max_leverage
         self.discrete = discrete
+        self.decision_every = max(1, int(decision_every))  # rebalance only every k days; hold in between
 
         obs_dim = self.F.shape[1] + self.K + 1  # features, current weights, drawdown
         self.observation_space = spaces.Box(-np.inf, np.inf, shape=(obs_dim,), dtype=np.float32)
@@ -132,7 +134,10 @@ class StrategyAllocationEnv(gym.Env):
         return self._obs(), {"date": self.dates[self.t]}
 
     def step(self, action):
-        w_new = self.action_to_weights(action)
+        if (self.t - self.t0) % self.decision_every == 0 or self.w.sum() == 0:
+            w_new = self.action_to_weights(action)
+        else:
+            w_new = self.w.copy()
         turnover = float(np.abs(w_new - self.w).sum())
         self.t += 1
         sleeve_r = self.R[self.t]

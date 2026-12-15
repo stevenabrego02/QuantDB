@@ -90,3 +90,10 @@ with its realized P&L. A large shortfall means the EV inputs are too optimistic,
 the sizes. In the example on synthetic data, a vol forecast that used only the last 21 days predicted +$331 per
 trade and realized -$220 (t = -1.8). Using the higher of 21-day and 1-year vol cut the gap but still fell short.
 That is the check to run on DoltHub data before scaling.
+
+## RL strategy-switching study (`quantdb.research.rl_sleeves`, `quantdb.research.rl_allocator`)
+
+A purged walk-forward test of an RL agent that moves a $5K account between the systematic SPY/QQQ strategies.
+`rl/fast.py` steps a whole population of policies at once, so the agent can be retrained in every fold; a test checks it
+matches the Gymnasium env exactly. Results and method are in `research/rl/REPORT.md`. The verdict: it did not beat
+holding a call out of sample, and the overfitting checks caught it.

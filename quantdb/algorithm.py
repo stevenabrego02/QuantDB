@@ -38,6 +38,9 @@ class Algorithm:
         #   "cash"     - ITM options settle for intrinsic value
         self.settlement = "close"
         self.close_days_before_expiry = 0
+        # True: the engine also calls on_data at each day's open (``data.session == "open"``),
+        # with open prices only, so strategies can trade overnight or open-to-close (0DTE) holds
+        self.trade_at_open = False
         self.portfolio = Portfolio(self.starting_cash)
         self.time: datetime | None = None
         self.parameters: dict = {}
